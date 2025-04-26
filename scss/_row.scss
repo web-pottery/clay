@@ -1,0 +1,11 @@
+@use "mixins" as *;
+
+.row {
+  display: flex;
+  align-items: center;
+}
+
+@mixin row-utilities($prefix: null) {
+  @include utility("wrap", (flex-wrap: wrap), $prefix);
+  @include utility("full", (width: 100%), $prefix);
+}

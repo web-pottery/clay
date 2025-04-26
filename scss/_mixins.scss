@@ -1,0 +1,44 @@
+@use "sass:map";
+@use "variables" as *;
+
+@mixin respond-to($name) {
+  @if map.has-key($breakpoints, $name) {
+    @media (min-width: map.get($breakpoints, $name)) {
+      @content;
+    }
+  }
+}
+
+@mixin utility($name, $props, $prefix: null) {
+  $sel: ".#{$name}";
+  @if $prefix {
+    $sel: ".#{$prefix}\\:#{$name}";
+  }
+  #{$sel} {
+    @each $prop, $val in $props {
+      #{$prop}: #{$val};
+    }
+  }
+}
+
+@mixin axis-utility($name, $row-props, $col-props, $grid-props, $prefix: null) {
+  $sel: ".#{$name}";
+  @if $prefix {
+    $sel: ".#{$prefix}\\:#{$name}";
+  }
+  .row#{$sel} {
+    @each $prop, $val in $row-props {
+      #{$prop}: #{$val};
+    }
+  }
+  .col#{$sel} {
+    @each $prop, $val in $col-props {
+      #{$prop}: #{$val};
+    }
+  }
+  .grid#{$sel} {
+    @each $prop, $val in $grid-props {
+      #{$prop}: #{$val};
+    }
+  }
+}

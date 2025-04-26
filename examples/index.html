@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clay — Examples</title>
+  <link rel="stylesheet" href="../clay.css">
+  <style>
+    /* Demo styling only — not part of Clay */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: system-ui, sans-serif; color: #1a1a2e; background: #f8f9fa; padding: 2rem; }
+    h1 { font-size: 1.75rem; margin-bottom: 0.25rem; }
+    h2 { font-size: 1.25rem; margin-top: 2.5rem; margin-bottom: 0.75rem; border-bottom: 2px solid #e0e0e0; padding-bottom: 0.25rem; }
+    h3 { font-size: 1rem; margin-bottom: 0.5rem; color: #555; }
+    p.note { font-size: 0.85rem; color: #777; margin-bottom: 0.75rem; }
+    code { background: #e8e8e8; padding: 0.1em 0.35em; border-radius: 3px; font-size: 0.85em; }
+    .box {
+      background: #4a6fa5;
+      color: white;
+      padding: 0.75rem 1rem;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      white-space: nowrap;
+    }
+    .box-alt {
+      background: #6b8cae;
+      color: white;
+      padding: 0.75rem 1rem;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      white-space: nowrap;
+    }
+    .demo {
+      background: white;
+      border: 1px solid #e0e0e0;
+      border-radius: 6px;
+      padding: 1rem;
+      margin-bottom: 1rem;
+    }
+    .demo-grid-item {
+      background: #4a6fa5;
+      color: white;
+      padding: 1rem;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      text-align: center;
+    }
+    .demo-grid-item:nth-child(even) {
+      background: #6b8cae;
+    }
+    .tall-box {
+      background: #4a6fa5;
+      color: white;
+      padding: 0.75rem 1rem;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      height: 80px;
+      line-height: 80px;
+    }
+    .short-box {
+      background: #6b8cae;
+      color: white;
+      padding: 0.75rem 1rem;
+      border-radius: 4px;
+      font-size: 0.85rem;
+    }
+    section { margin-bottom: 2rem; }
+  </style>
+</head>
+<body>
+
+<h1>Clay — Composable Layout Engine</h1>
+<p class="note">Resize the browser to see responsive utilities in action.</p>
+
+<!-- ============================================ -->
+<h2>Row</h2>
+<!-- ============================================ -->
+
+<section>
+  <h3>Basic row <code>.row .gap-md</code></h3>
+  <div class="demo">
+    <div class="row gap-md">
+      <div class="box">One</div>
+      <div class="box">Two</div>
+      <div class="box">Three</div>
+    </div>
+  </div>
+
+  <h3>Centered <code>.row .center-x .gap-md</code></h3>
+  <div class="demo">
+    <div class="row center-x gap-md">
+      <div class="box">One</div>
+      <div class="box">Two</div>
+      <div class="box">Three</div>
+    </div>
+  </div>
+
+  <h3>Space between <code>.row .between</code></h3>
+  <div class="demo">
+    <div class="row between">
+      <div class="box">Left</div>
+      <div class="box">Right</div>
+    </div>
+  </div>
+
+  <h3>End-aligned <code>.row .end-x .gap-sm</code></h3>
+  <div class="demo">
+    <div class="row end-x gap-sm">
+      <div class="box">One</div>
+      <div class="box">Two</div>
+    </div>
+  </div>
+
+  <h3>Wrap <code>.row .wrap .gap-sm</code></h3>
+  <div class="demo" style="max-width: 300px;">
+    <div class="row wrap gap-sm">
+      <div class="box">Alpha</div>
+      <div class="box">Bravo</div>
+      <div class="box">Charlie</div>
+      <div class="box">Delta</div>
+      <div class="box">Echo</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<h2>Col</h2>
+<!-- ============================================ -->
+
+<section>
+  <h3>Basic column <code>.col .gap-md</code></h3>
+  <div class="demo" style="max-width: 300px;">
+    <div class="col gap-md">
+      <div class="box">First</div>
+      <div class="box">Second</div>
+      <div class="box">Third</div>
+    </div>
+  </div>
+
+  <h3>Centered horizontally <code>.col .center-x .gap-sm</code></h3>
+  <div class="demo">
+    <div class="col center-x gap-sm">
+      <div class="box">Narrow</div>
+      <div class="box">Items</div>
+      <div class="box">Centered</div>
+    </div>
+  </div>
+
+  <h3>End-aligned vertically <code>.col .end-y .gap-sm</code></h3>
+  <div class="demo" style="height: 200px;">
+    <div class="col end-y gap-sm" style="height: 100%;">
+      <div class="box">Pushed</div>
+      <div class="box">To bottom</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<h2>Gap Sizes</h2>
+<!-- ============================================ -->
+
+<section>
+  <h3><code>.gap-xs</code> (0.25rem)</h3>
+  <div class="demo">
+    <div class="row gap-xs">
+      <div class="box">A</div><div class="box">B</div><div class="box">C</div>
+    </div>
+  </div>
+
+  <h3><code>.gap-sm</code> (0.5rem)</h3>
+  <div class="demo">
+    <div class="row gap-sm">
+      <div class="box">A</div><div class="box">B</div><div class="box">C</div>
+    </div>
+  </div>
+
+  <h3><code>.gap-md</code> (1rem)</h3>
+  <div class="demo">
+    <div class="row gap-md">
+      <div class="box">A</div><div class="box">B</div><div class="box">C</div>
+    </div>
+  </div>
+
+  <h3><code>.gap-lg</code> (2rem)</h3>
+  <div class="demo">
+    <div class="row gap-lg">
+      <div class="box">A</div><div class="box">B</div><div class="box">C</div>
+    </div>
+  </div>
+
+  <h3><code>.gap-xl</code> (4rem)</h3>
+  <div class="demo">
+    <div class="row gap-xl">
+      <div class="box">A</div><div class="box">B</div><div class="box">C</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<h2>Alignment (Axis-Based)</h2>
+<!-- ============================================ -->
+
+<section>
+  <h3>Cross-axis centering <code>.row .center-y .gap-md</code></h3>
+  <div class="demo">
+    <div class="row center-y gap-md">
+      <div class="tall-box">Tall</div>
+      <div class="short-box">Short</div>
+      <div class="short-box">Short</div>
+    </div>
+  </div>
+
+  <h3>Stretch (default for col) <code>.row .stretch .gap-md</code></h3>
+  <div class="demo">
+    <div class="row stretch gap-md" style="height: 100px;">
+      <div class="box">Fills</div>
+      <div class="box">Height</div>
+    </div>
+  </div>
+
+  <h3>Self alignment <code>.self-end</code> on middle item</h3>
+  <div class="demo">
+    <div class="row gap-md" style="height: 100px;">
+      <div class="box">Default</div>
+      <div class="box self-end">self-end</div>
+      <div class="box">Default</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<h2>Sizing (Flex Grow/Shrink)</h2>
+<!-- ============================================ -->
+
+<section>
+  <h3><code>.grow</code> — fill available space</h3>
+  <div class="demo">
+    <div class="row gap-md">
+      <div class="box">Fixed</div>
+      <div class="box grow">Grows to fill</div>
+      <div class="box">Fixed</div>
+    </div>
+  </div>
+
+  <h3>Proportional: <code>.grow</code> vs <code>.grow-2</code></h3>
+  <div class="demo">
+    <div class="row gap-md">
+      <div class="box grow">1 part</div>
+      <div class="box-alt grow-2">2 parts</div>
+    </div>
+  </div>
+
+  <h3>Proportional: <code>.grow</code> vs <code>.grow-2</code> vs <code>.grow-3</code></h3>
+  <div class="demo">
+    <div class="row gap-md">
+      <div class="box grow">1</div>
+      <div class="box-alt grow-2">2</div>
+      <div class="box grow-3">3</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<h2>Grid (12-Column)</h2>
+<!-- ============================================ -->
+
+<section>
+  <h3>Equal columns <code>.grid .cols-3 .gap-md</code></h3>
+  <div class="demo">
+    <div class="grid cols-3 gap-md">
+      <div class="demo-grid-item">1</div>
+      <div class="demo-grid-item">2</div>
+      <div class="demo-grid-item">3</div>
+    </div>
+  </div>
+
+  <h3>4 columns <code>.grid .cols-4 .gap-sm</code></h3>
+  <div class="demo">
+    <div class="grid cols-4 gap-sm">
+      <div class="demo-grid-item">1</div>
+      <div class="demo-grid-item">2</div>
+      <div class="demo-grid-item">3</div>
+      <div class="demo-grid-item">4</div>
+    </div>
+  </div>
+
+  <h3>Column spanning <code>.grid .cols-12 .gap-sm</code></h3>
+  <p class="note">Using <code>.col-span-*</code> for variable widths</p>
+  <div class="demo">
+    <div class="grid cols-12 gap-sm">
+      <div class="demo-grid-item col-span-8">span 8</div>
+      <div class="demo-grid-item col-span-4">span 4</div>
+      <div class="demo-grid-item col-span-3">span 3</div>
+      <div class="demo-grid-item col-span-6">span 6</div>
+      <div class="demo-grid-item col-span-3">span 3</div>
+      <div class="demo-grid-item col-span-12">span 12 (full width)</div>
+    </div>
+  </div>
+
+  <h3>Column start <code>.col-start-*</code></h3>
+  <div class="demo">
+    <div class="grid cols-12 gap-sm">
+      <div class="demo-grid-item col-span-4">1-4</div>
+      <div class="demo-grid-item col-start-9 col-span-4">9-12</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<h2>Container</h2>
+<!-- ============================================ -->
+
+<section>
+  <h3><code>.container .container-sm</code> (768px)</h3>
+  <div class="demo" style="padding: 0; background: #eee;">
+    <div class="container container-sm" style="background: white; padding: 1rem;">
+      Centered, max 768px wide, with responsive padding.
+    </div>
+  </div>
+
+  <h3><code>.container .container-md</code> (1024px)</h3>
+  <div class="demo" style="padding: 0; background: #eee;">
+    <div class="container container-md" style="background: white; padding: 1rem;">
+      Centered, max 1024px wide.
+    </div>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<h2>Responsive Utilities</h2>
+<!-- ============================================ -->
+
+<section>
+  <p class="note">Resize the browser window to see these change.</p>
+
+  <h3>Responsive gap: <code>.gap-sm .md:gap-lg .xl:gap-xl</code></h3>
+  <div class="demo">
+    <div class="row gap-sm md:gap-lg xl:gap-xl">
+      <div class="box">A</div>
+      <div class="box">B</div>
+      <div class="box">C</div>
+    </div>
+  </div>
+
+  <h3>Responsive grid columns: <code>.cols-1 .sm:cols-2 .lg:cols-4</code></h3>
+  <div class="demo">
+    <div class="grid cols-1 sm:cols-2 lg:cols-4 gap-sm">
+      <div class="demo-grid-item">One</div>
+      <div class="demo-grid-item">Two</div>
+      <div class="demo-grid-item">Three</div>
+      <div class="demo-grid-item">Four</div>
+    </div>
+  </div>
+
+  <h3>Responsive alignment: <code>.row .center-x .lg:end-x .gap-md</code></h3>
+  <p class="note">Centered on small screens, right-aligned on large.</p>
+  <div class="demo">
+    <div class="row center-x lg:end-x gap-md">
+      <div class="box">A</div>
+      <div class="box">B</div>
+    </div>
+  </div>
+
+  <h3>Responsive sizing: sidebar layout at <code>md:</code></h3>
+  <p class="note"><code>.col .md:cols-12 .gap-md</code> — stacked on mobile, sidebar + content on md+</p>
+  <div class="demo">
+    <div class="grid cols-1 md:cols-12 gap-md">
+      <div class="demo-grid-item md:col-span-3">Sidebar</div>
+      <div class="demo-grid-item md:col-span-9">Main Content</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<h2>Composed Layouts</h2>
+<!-- ============================================ -->
+
+<section>
+  <h3>Header pattern: <code>.row .between .center-y .full</code></h3>
+  <div class="demo">
+    <header class="row between center-y full" style="padding: 0.5rem 0;">
+      <div class="box">Logo</div>
+      <nav class="row gap-sm">
+        <div class="box-alt">Home</div>
+        <div class="box-alt">About</div>
+        <div class="box-alt">Contact</div>
+      </nav>
+    </header>
+  </div>
+
+  <h3>Card grid: responsive <code>.grid .cols-1 .sm:cols-2 .lg:cols-3 .gap-md</code></h3>
+  <div class="demo">
+    <div class="grid cols-1 sm:cols-2 lg:cols-3 gap-md">
+      <div class="col gap-sm" style="background: white; border: 1px solid #ddd; border-radius: 6px; padding: 1rem;">
+        <div style="background: #ddd; height: 100px; border-radius: 4px;"></div>
+        <strong>Card Title</strong>
+        <span style="color: #777; font-size: 0.85rem;">Description text goes here.</span>
+      </div>
+      <div class="col gap-sm" style="background: white; border: 1px solid #ddd; border-radius: 6px; padding: 1rem;">
+        <div style="background: #ddd; height: 100px; border-radius: 4px;"></div>
+        <strong>Card Title</strong>
+        <span style="color: #777; font-size: 0.85rem;">Description text goes here.</span>
+      </div>
+      <div class="col gap-sm" style="background: white; border: 1px solid #ddd; border-radius: 6px; padding: 1rem;">
+        <div style="background: #ddd; height: 100px; border-radius: 4px;"></div>
+        <strong>Card Title</strong>
+        <span style="color: #777; font-size: 0.85rem;">Description text goes here.</span>
+      </div>
+    </div>
+  </div>
+
+  <h3>Holy grail layout</h3>
+  <p class="note">Stacked on mobile, sidebar layout on md+</p>
+  <div class="demo" style="min-height: 300px;">
+    <div class="col gap-md" style="min-height: 280px;">
+      <header class="row between center-y" style="background: #2a3d5c; color: white; padding: 0.75rem 1rem; border-radius: 4px;">
+        <strong>App</strong>
+        <nav class="row gap-sm">
+          <span>Nav 1</span>
+          <span>Nav 2</span>
+        </nav>
+      </header>
+      <div class="grid cols-1 md:cols-12 gap-md grow">
+        <aside class="md:col-span-3" style="background: #e8ecf1; padding: 1rem; border-radius: 4px;">Sidebar</aside>
+        <main class="md:col-span-9 grow" style="background: #f0f4f8; padding: 1rem; border-radius: 4px;">Main content area</main>
+      </div>
+      <footer style="background: #2a3d5c; color: white; padding: 0.75rem 1rem; border-radius: 4px; text-align: center;">
+        Footer
+      </footer>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

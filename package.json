@@ -1,0 +1,12 @@
+{
+  "name": "clay",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Composable layout engine — minimal CSS utility framework",
+  "scripts": {
+    "build": "sass scss/clay.scss clay.css --no-source-map"
+  },
+  "devDependencies": {
+    "sass": "^1.87.0"
+  }
+}

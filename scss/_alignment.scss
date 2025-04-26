@@ -1,0 +1,47 @@
+@use "mixins" as *;
+
+@mixin alignment-utilities($prefix: null) {
+  @include axis-utility("center-x",
+    (justify-content: center),
+    (align-items: center),
+    (justify-items: center),
+    $prefix
+  );
+  @include axis-utility("center-y",
+    (align-items: center),
+    (justify-content: center),
+    (align-items: center),
+    $prefix
+  );
+  @include axis-utility("start-x",
+    (justify-content: flex-start),
+    (align-items: flex-start),
+    (justify-items: start),
+    $prefix
+  );
+  @include axis-utility("start-y",
+    (align-items: flex-start),
+    (justify-content: flex-start),
+    (align-items: start),
+    $prefix
+  );
+  @include axis-utility("end-x",
+    (justify-content: flex-end),
+    (align-items: flex-end),
+    (justify-items: end),
+    $prefix
+  );
+  @include axis-utility("end-y",
+    (align-items: flex-end),
+    (justify-content: flex-end),
+    (align-items: end),
+    $prefix
+  );
+
+  @include utility("between", (justify-content: space-between), $prefix);
+  @include utility("stretch", (align-items: stretch), $prefix);
+
+  @include utility("self-start", (align-self: flex-start), $prefix);
+  @include utility("self-center", (align-self: center), $prefix);
+  @include utility("self-end", (align-self: flex-end), $prefix);
+}
