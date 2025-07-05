@@ -5,6 +5,15 @@
   display: grid;
 }
 
+.grid-auto {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(var(--min-col-size, 16rem), 100%), 1fr));
+
+  &.auto-fill {
+    grid-template-columns: repeat(auto-fill, minmax(min(var(--min-col-size, 16rem), 100%), 1fr));
+  }
+}
+
 @mixin grid-utilities($prefix: null) {
   @for $i from 1 through $grid-columns {
     @include utility("cols-#{$i}", (grid-template-columns: repeat(#{$i}, minmax(0, 1fr))), $prefix);
