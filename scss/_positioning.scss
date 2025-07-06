@@ -1,0 +1,17 @@
+.abs {
+  position: absolute;
+}
+
+.rel {
+  position: relative;
+}
+
+.center:not(.abs) {
+  display: grid;
+  place-content: center;
+}
+
+.abs.center {
+  inset: 0;
+  margin: auto;
+}
