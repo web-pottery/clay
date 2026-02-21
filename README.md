@@ -13,3 +13,15 @@ Clay handles **layout** — the spatial relationship between elements. Not how e
 **Why no padding?** Padding is internal to an element — it's styling, not layout. A card's internal padding is the card's concern, not the layout system's. Use your own CSS for padding.
 
 If you need spacing that isn't gap, you're styling, not laying out. That's intentional — Clay stays small by drawing a clear line.
+
+## Browser Support
+
+Clay targets evergreen browsers only:
+
+- Chrome / Edge ≥ 129
+- Safari ≥ 18
+- Firefox ≥ 125
+
+Legacy mobile browsers (UC, Opera Mini, KaiOS) explicitly excluded. Full target list in `package.json` under `browserslist`.
+
+Run `bun run lint` to verify CSS output against target browsers via `stylelint-no-unsupported-browser-features`.

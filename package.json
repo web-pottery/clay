@@ -4,9 +4,23 @@
   "private": true,
   "description": "Composable layout engine — minimal CSS utility framework",
   "scripts": {
-    "build": "sass scss/clay.scss clay.css --no-source-map"
+    "build": "sass scss/clay.scss clay.css --no-source-map",
+    "lint": "stylelint clay.css"
   },
+  "browserslist": [
+    ">0.5%",
+    "not dead",
+    "not UCAndroid > 0",
+    "not OperaMini all",
+    "not KaiOS > 0",
+    "Chrome >= 129",
+    "Safari >= 18",
+    "Firefox >= 125",
+    "Edge >= 129"
+  ],
   "devDependencies": {
-    "sass": "^1.87.0"
+    "sass": "1.87.0",
+    "stylelint": "17.3.0",
+    "stylelint-no-unsupported-browser-features": "8.1.1"
   }
 }
