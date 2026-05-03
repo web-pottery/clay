@@ -15,8 +15,10 @@
   }
 
   // Standalone centering primitive — grid trick. Centers single child both axes.
-  // Excludes `.abs` since absolute centering uses different mechanism.
-  .center:not(.abs) {
+  // Excludes `.abs` (absolute centering uses different mechanism) and layout
+  // primitives (`.row`/`.col`/`.grid` own their own `display`; `.center` on
+  // them would clobber flex/grid).
+  .center:not(.abs):not(.row):not(.col):not(.grid) {
     display: grid;
     place-content: center;
   }

@@ -3,11 +3,11 @@
 // Visibility utilities — show/hide pattern that preserves primitive display values.
 //
 // Pattern: `<div class="row hide md:show">` — hidden mobile, row layout md+.
-// Plain `<div class="hide md:show">` works too (display reverts to UA default).
+// Plain `<div class="hide md:show">` works too.
 //
-// Implementation: `.show` flat uses `display: revert` for non-primitives.
-// Compound rules (.row.show etc.) override via specificity, restoring the
-// correct flex/grid display for primitives.
+// Implementation: `.show` uses `display: revert-layer`. Falls back through
+// utilities → base → reset, restoring `.row`'s `display: flex`, Clay's
+// `img { display: block }`, etc. Lands on UA default if nothing layered.
 @mixin visibility-utilities($prefix: null) {
   $hide: ".hide";
   $show: ".show";
@@ -19,11 +19,6 @@
   // Hide — removes element from layout entirely.
   #{$hide} { display: none; }
 
-  // Show fallback — restores UA default (block for div, inline for span, etc.).
-  #{$show} { display: revert; }
-
-  // Compound overrides — higher specificity wins, restoring primitive display.
-  .row#{$show} { display: flex; }
-  .col#{$show} { display: flex; }   // flex-direction: column stays on .col base
-  .grid#{$show} { display: grid; }
+  // Show — revert through cascade layers to recover layered display value.
+  #{$show} { display: revert-layer; }
 }

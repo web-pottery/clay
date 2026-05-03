@@ -92,7 +92,7 @@
   .rel {
     position: relative;
   }
-  .center:not(.abs) {
+  .center:not(.abs):not(.row):not(.col):not(.grid) {
     display: grid;
     place-content: center;
   }
@@ -383,16 +383,7 @@
     display: none;
   }
   .show {
-    display: revert;
-  }
-  .row.show {
-    display: flex;
-  }
-  .col.show {
-    display: flex;
-  }
-  .grid.show {
-    display: grid;
+    display: revert-layer;
   }
   @media (min-width: 640px) {
     .sm\:gap-xs {
@@ -672,16 +663,7 @@
       display: none;
     }
     .sm\:show {
-      display: revert;
-    }
-    .row.sm\:show {
-      display: flex;
-    }
-    .col.sm\:show {
-      display: flex;
-    }
-    .grid.sm\:show {
-      display: grid;
+      display: revert-layer;
     }
   }
   @media (min-width: 768px) {
@@ -962,16 +944,7 @@
       display: none;
     }
     .md\:show {
-      display: revert;
-    }
-    .row.md\:show {
-      display: flex;
-    }
-    .col.md\:show {
-      display: flex;
-    }
-    .grid.md\:show {
-      display: grid;
+      display: revert-layer;
     }
   }
   @media (min-width: 1024px) {
@@ -1252,16 +1225,7 @@
       display: none;
     }
     .lg\:show {
-      display: revert;
-    }
-    .row.lg\:show {
-      display: flex;
-    }
-    .col.lg\:show {
-      display: flex;
-    }
-    .grid.lg\:show {
-      display: grid;
+      display: revert-layer;
     }
   }
   @media (min-width: 1280px) {
@@ -1542,16 +1506,7 @@
       display: none;
     }
     .xl\:show {
-      display: revert;
-    }
-    .row.xl\:show {
-      display: flex;
-    }
-    .col.xl\:show {
-      display: flex;
-    }
-    .grid.xl\:show {
-      display: grid;
+      display: revert-layer;
     }
   }
 }
