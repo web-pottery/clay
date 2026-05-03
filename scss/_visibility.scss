@@ -9,16 +9,6 @@
 // utilities → base → reset, restoring `.row`'s `display: flex`, Clay's
 // `img { display: block }`, etc. Lands on UA default if nothing layered.
 @mixin visibility-utilities($prefix: null) {
-  $hide: ".hide";
-  $show: ".show";
-  @if $prefix {
-    $hide: ".#{$prefix}\\:hide";
-    $show: ".#{$prefix}\\:show";
-  }
-
-  // Hide — removes element from layout entirely.
-  #{$hide} { display: none; }
-
-  // Show — revert through cascade layers to recover layered display value.
-  #{$show} { display: revert-layer; }
+  @include utility("hide", (display: none), $prefix);
+  @include utility("show", (display: revert-layer), $prefix);
 }
