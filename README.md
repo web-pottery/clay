@@ -23,7 +23,7 @@ Clay handles common flex/grid quirks for you, so you don't need to know about th
 **Context-aware classes.** Some utilities adapt to the layout primitive they sit on:
 
 - `.full` — fills the main axis. On `.row` → `width: 100%`. On `.col` → `height: 100%`. On `.grid` → `width: 100%`. Must be combined with a layout primitive class; standalone `.full` has no effect.
-- `.center-x` / `.center-y` — center along an axis regardless of whether the parent is row, column, or grid. The CSS property changes (`justify-content` vs `align-items`); the meaning stays consistent.
+- `.center-x` / `.center-y` — center along an axis regardless of whether the parent is row, column, or grid. Clay picks the right CSS property (`justify-content`, `align-items`, or `justify-items`) based on the parent.
 
 The rule: you say what you want, Clay picks the right CSS.
 
