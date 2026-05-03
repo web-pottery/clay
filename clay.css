@@ -117,6 +117,11 @@ select {
   margin: auto;
 }
 
+:where(.row, .col, .grid) > * {
+  min-width: 0;
+  min-height: 0;
+}
+
 .gap-xs {
   gap: 0.25rem;
 }
@@ -251,6 +256,18 @@ select {
 
 .shrink-0 {
   flex-shrink: 0;
+}
+
+.row.full {
+  width: 100%;
+}
+
+.col.full {
+  height: 100%;
+}
+
+.grid.full {
+  width: 100%;
 }
 
 .cols-1 {
@@ -405,10 +422,6 @@ select {
   flex-wrap: wrap;
 }
 
-.full {
-  width: 100%;
-}
-
 @media (min-width: 640px) {
   .sm\:gap-xs {
     gap: 0.25rem;
@@ -511,6 +524,15 @@ select {
   }
   .sm\:shrink-0 {
     flex-shrink: 0;
+  }
+  .row.sm\:full {
+    width: 100%;
+  }
+  .col.sm\:full {
+    height: 100%;
+  }
+  .grid.sm\:full {
+    width: 100%;
   }
   .sm\:cols-1 {
     grid-template-columns: repeat(1, minmax(0, 1fr));
@@ -626,9 +648,6 @@ select {
   .sm\:wrap {
     flex-wrap: wrap;
   }
-  .sm\:full {
-    width: 100%;
-  }
 }
 @media (min-width: 768px) {
   .md\:gap-xs {
@@ -732,6 +751,15 @@ select {
   }
   .md\:shrink-0 {
     flex-shrink: 0;
+  }
+  .row.md\:full {
+    width: 100%;
+  }
+  .col.md\:full {
+    height: 100%;
+  }
+  .grid.md\:full {
+    width: 100%;
   }
   .md\:cols-1 {
     grid-template-columns: repeat(1, minmax(0, 1fr));
@@ -847,9 +875,6 @@ select {
   .md\:wrap {
     flex-wrap: wrap;
   }
-  .md\:full {
-    width: 100%;
-  }
 }
 @media (min-width: 1024px) {
   .lg\:gap-xs {
@@ -953,6 +978,15 @@ select {
   }
   .lg\:shrink-0 {
     flex-shrink: 0;
+  }
+  .row.lg\:full {
+    width: 100%;
+  }
+  .col.lg\:full {
+    height: 100%;
+  }
+  .grid.lg\:full {
+    width: 100%;
   }
   .lg\:cols-1 {
     grid-template-columns: repeat(1, minmax(0, 1fr));
@@ -1068,9 +1102,6 @@ select {
   .lg\:wrap {
     flex-wrap: wrap;
   }
-  .lg\:full {
-    width: 100%;
-  }
 }
 @media (min-width: 1280px) {
   .xl\:gap-xs {
@@ -1174,6 +1205,15 @@ select {
   }
   .xl\:shrink-0 {
     flex-shrink: 0;
+  }
+  .row.xl\:full {
+    width: 100%;
+  }
+  .col.xl\:full {
+    height: 100%;
+  }
+  .grid.xl\:full {
+    width: 100%;
   }
   .xl\:cols-1 {
     grid-template-columns: repeat(1, minmax(0, 1fr));
@@ -1288,8 +1328,5 @@ select {
   }
   .xl\:wrap {
     flex-wrap: wrap;
-  }
-  .xl\:full {
-    width: 100%;
   }
 }
