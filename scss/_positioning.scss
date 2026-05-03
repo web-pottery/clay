@@ -1,17 +1,19 @@
-.abs {
-  position: absolute;
-}
+@mixin base {
+  .abs {
+    position: absolute;
+  }
 
-.rel {
-  position: relative;
-}
+  .rel {
+    position: relative;
+  }
 
-.center:not(.abs) {
-  display: grid;
-  place-content: center;
-}
+  .center:not(.abs) {
+    display: grid;
+    place-content: center;
+  }
 
-.abs.center {
-  inset: 0;
-  margin: auto;
+  .abs.center {
+    inset: 0;
+    margin: auto;
+  }
 }

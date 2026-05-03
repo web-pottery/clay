@@ -9,28 +9,52 @@
 @use "alignment";
 @use "sizing";
 
-// Auto-fix flex/grid item min-size gotcha. Default `min-width: auto` (content size)
-// causes overflow with long content; setting to 0 enables shrink + ellipsis as expected.
-// :where() = zero specificity, easy override.
-:where(.row, .col, .grid) > * {
-  min-width: 0;
-  min-height: 0;
+// Cascade layers — declared order: reset (lowest priority) → base → utilities (highest).
+// Later layers win for normal rules. `revert-layer` from utilities falls back through base → reset.
+//
+// Consumer note: unlayered author CSS beats ALL layered CSS regardless of specificity.
+// App CSS overrides Clay by default — usually desired. To make Clay win, put app CSS in a
+// lower-priority layer, e.g. `@layer app, reset, base, utilities;` then write app rules in
+// `@layer app { ... }`.
+//
+// External resets (e.g. wedge.css) should be imported into the reset layer:
+//   @import url("wedge.css") layer(reset);
+@layer reset, base, utilities;
+
+@layer reset {
+  @include reset.reset;
 }
 
-// Base utilities
-@include gap.gap-utilities();
-@include alignment.alignment-utilities();
-@include sizing.sizing-utilities();
-@include grid.grid-utilities();
-@include row.row-utilities();
+@layer base {
+  @include row.base;
+  @include col.base;
+  @include grid.base;
+  @include container.base;
+  @include positioning.base;
 
-// Responsive variants
-@each $bp-name, $bp-value in $breakpoints {
-  @media (min-width: $bp-value) {
-    @include gap.gap-utilities($bp-name);
-    @include alignment.alignment-utilities($bp-name);
-    @include sizing.sizing-utilities($bp-name);
-    @include grid.grid-utilities($bp-name);
-    @include row.row-utilities($bp-name);
+  // Auto-fix flex/grid item min-size gotcha. Default `min-width: auto` (content size)
+  // causes overflow with long content; setting to 0 enables shrink + ellipsis as expected.
+  // :where() = zero specificity, easy override.
+  :where(.row, .col, .grid) > * {
+    min-width: 0;
+    min-height: 0;
+  }
+}
+
+@layer utilities {
+  @include gap.gap-utilities();
+  @include alignment.alignment-utilities();
+  @include sizing.sizing-utilities();
+  @include grid.grid-utilities();
+  @include row.row-utilities();
+
+  @each $bp-name, $bp-value in $breakpoints {
+    @media (min-width: $bp-value) {
+      @include gap.gap-utilities($bp-name);
+      @include alignment.alignment-utilities($bp-name);
+      @include sizing.sizing-utilities($bp-name);
+      @include grid.grid-utilities($bp-name);
+      @include row.row-utilities($bp-name);
+    }
   }
 }
