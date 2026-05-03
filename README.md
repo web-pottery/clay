@@ -27,6 +27,28 @@ Clay handles common flex/grid quirks for you, so you don't need to know about th
 
 The rule: you say what you want, Clay picks the right CSS.
 
+## Cascade Layers
+
+Clay emits all CSS into three [cascade layers](https://developer.mozilla.org/en-US/docs/Web/CSS/@layer): `reset` → `base` → `utilities` (lowest to highest priority). This makes override behavior predictable and lets future utilities use `revert-layer` to fall back cleanly through the chain.
+
+**Important precedence rule:** unlayered author CSS beats ALL layered CSS, regardless of specificity. Your app's regular (unlayered) styles override Clay by default — usually what you want.
+
+To make Clay win over your app CSS, declare a lower-priority layer for your app and put app styles inside it:
+
+```css
+@layer app, reset, base, utilities;
+
+@layer app {
+  /* your styles — Clay utilities now override these */
+}
+```
+
+External resets pair into the reset layer:
+
+```css
+@import url("wedge.css") layer(reset);
+```
+
 ## Browser Support
 
 Clay targets evergreen browsers only:

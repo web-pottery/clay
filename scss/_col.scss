@@ -1,4 +1,6 @@
-.col {
-  display: flex;
-  flex-direction: column;
+@mixin base {
+  .col {
+    display: flex;
+    flex-direction: column;
+  }
 }
