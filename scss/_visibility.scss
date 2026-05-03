@@ -1,0 +1,14 @@
+@use "mixins" as *;
+
+// Visibility utilities — show/hide pattern that preserves primitive display values.
+//
+// Pattern: `<div class="row hide md:show">` — hidden mobile, row layout md+.
+// Plain `<div class="hide md:show">` works too.
+//
+// Implementation: `.show` uses `display: revert-layer`. Falls back through
+// utilities → base → reset, restoring `.row`'s `display: flex`, Clay's
+// `img { display: block }`, etc. Lands on UA default if nothing layered.
+@mixin visibility-utilities($prefix: null) {
+  @include utility("hide", (display: none), $prefix);
+  @include utility("show", (display: revert-layer), $prefix);
+}
