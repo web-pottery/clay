@@ -4,7 +4,9 @@
   "private": true,
   "description": "Composable layout engine — minimal CSS utility framework",
   "scripts": {
-    "build": "sass scss/clay.scss clay.css --no-source-map",
+    "build": "bun run build:expanded && bun run build:min",
+    "build:expanded": "sass scss/clay.scss clay.css --no-source-map --style=expanded",
+    "build:min": "sass scss/clay.scss clay.min.css --no-source-map --style=compressed",
     "lint": "stylelint clay.css"
   },
   "browserslist": [
@@ -19,8 +21,8 @@
     "Edge >= 129"
   ],
   "devDependencies": {
-    "sass": "1.87.0",
-    "stylelint": "17.3.0",
+    "sass": "1.99.0",
+    "stylelint": "17.10.0",
     "stylelint-no-unsupported-browser-features": "8.1.1"
   }
 }
