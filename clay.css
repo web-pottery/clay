@@ -54,12 +54,10 @@ select {
 .grid {
   display: grid;
 }
-
-.grid-auto {
-  display: grid;
+.grid.fit {
   grid-template-columns: repeat(auto-fit, minmax(min(var(--min-col-size, 16rem), 100%), 1fr));
 }
-.grid-auto.auto-fill {
+.grid.fill {
   grid-template-columns: repeat(auto-fill, minmax(min(var(--min-col-size, 16rem), 100%), 1fr));
 }
 

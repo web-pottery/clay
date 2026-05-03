@@ -3,13 +3,14 @@
 
 .grid {
   display: grid;
-}
 
-.grid-auto {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(var(--min-col-size, 16rem), 100%), 1fr));
+  // Intrinsic responsive grids — no breakpoints needed.
+  // Override --min-col-size (default 16rem) to tune column threshold.
+  &.fit {
+    grid-template-columns: repeat(auto-fit, minmax(min(var(--min-col-size, 16rem), 100%), 1fr));
+  }
 
-  &.auto-fill {
+  &.fill {
     grid-template-columns: repeat(auto-fill, minmax(min(var(--min-col-size, 16rem), 100%), 1fr));
   }
 }
