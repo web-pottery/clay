@@ -9,6 +9,14 @@
 @use "alignment";
 @use "sizing";
 
+// Auto-fix flex/grid item min-size gotcha. Default `min-width: auto` (content size)
+// causes overflow with long content; setting to 0 enables shrink + ellipsis as expected.
+// :where() = zero specificity, easy override.
+:where(.row, .col, .grid) > * {
+  min-width: 0;
+  min-height: 0;
+}
+
 // Base utilities
 @include gap.gap-utilities();
 @include alignment.alignment-utilities();

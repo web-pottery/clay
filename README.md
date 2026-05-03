@@ -14,6 +14,19 @@ Clay handles **layout** — the spatial relationship between elements. Not how e
 
 If you need spacing that isn't gap, you're styling, not laying out. That's intentional — Clay stays small by drawing a clear line.
 
+## Smart Defaults
+
+Clay handles common flex/grid quirks for you, so you don't need to know about them:
+
+**Auto min-size on flex/grid children.** Default `min-width: auto` causes overflow when content exceeds allocated space (long text breaks `text-overflow: ellipsis` inside flex containers). Clay auto-applies `min-width: 0` and `min-height: 0` to all direct children of `.row`, `.col`, and `.grid`. Just works.
+
+**Context-aware classes.** Some utilities adapt to the layout primitive they sit on:
+
+- `.full` — fills the main axis. On `.row` → `width: 100%`. On `.col` → `height: 100%`. On `.grid` → `width: 100%`. Must be combined with a layout primitive class; standalone `.full` has no effect.
+- `.center-x` / `.center-y` — center along an axis regardless of whether the parent is row, column, or grid. Clay picks the right CSS property (`justify-content`, `align-items`, or `justify-items`) based on the parent.
+
+The rule: you say what you want, Clay picks the right CSS.
+
 ## Browser Support
 
 Clay targets evergreen browsers only:
