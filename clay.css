@@ -268,6 +268,26 @@ select {
   width: 100%;
 }
 
+.w-full {
+  width: 100%;
+}
+
+.w-auto {
+  width: auto;
+}
+
+.h-full {
+  height: 100%;
+}
+
+.h-auto {
+  height: auto;
+}
+
+.h-screen {
+  height: 100svh;
+}
+
 .cols-1 {
   grid-template-columns: repeat(1, minmax(0, 1fr));
 }
@@ -420,6 +440,70 @@ select {
   flex-wrap: wrap;
 }
 
+.clip {
+  overflow: hidden;
+}
+
+.clip-x {
+  overflow-x: hidden;
+}
+
+.clip-y {
+  overflow-y: hidden;
+}
+
+.scroll {
+  overflow: auto;
+}
+
+.scroll-x {
+  overflow-x: auto;
+}
+
+.scroll-y {
+  overflow-y: auto;
+}
+
+.inset-top {
+  top: 0;
+}
+
+.inset-right {
+  right: 0;
+}
+
+.inset-bottom {
+  bottom: 0;
+}
+
+.inset-left {
+  left: 0;
+}
+
+.inset {
+  inset: 0;
+}
+
+.hide {
+  display: none;
+}
+
+.show {
+  display: revert;
+}
+
+.row.show {
+  display: flex;
+}
+
+.col.show {
+  display: flex;
+}
+
+.grid.show {
+  display: grid;
+}
+
 @media (min-width: 640px) {
   .sm\:gap-xs {
     gap: 0.25rem;
@@ -531,6 +615,21 @@ select {
   }
   .grid.sm\:full {
     width: 100%;
+  }
+  .sm\:w-full {
+    width: 100%;
+  }
+  .sm\:w-auto {
+    width: auto;
+  }
+  .sm\:h-full {
+    height: 100%;
+  }
+  .sm\:h-auto {
+    height: auto;
+  }
+  .sm\:h-screen {
+    height: 100svh;
   }
   .sm\:cols-1 {
     grid-template-columns: repeat(1, minmax(0, 1fr));
@@ -646,6 +745,54 @@ select {
   .sm\:wrap {
     flex-wrap: wrap;
   }
+  .sm\:clip {
+    overflow: hidden;
+  }
+  .sm\:clip-x {
+    overflow-x: hidden;
+  }
+  .sm\:clip-y {
+    overflow-y: hidden;
+  }
+  .sm\:scroll {
+    overflow: auto;
+  }
+  .sm\:scroll-x {
+    overflow-x: auto;
+  }
+  .sm\:scroll-y {
+    overflow-y: auto;
+  }
+  .sm\:inset-top {
+    top: 0;
+  }
+  .sm\:inset-right {
+    right: 0;
+  }
+  .sm\:inset-bottom {
+    bottom: 0;
+  }
+  .sm\:inset-left {
+    left: 0;
+  }
+  .sm\:inset {
+    inset: 0;
+  }
+  .sm\:hide {
+    display: none;
+  }
+  .sm\:show {
+    display: revert;
+  }
+  .row.sm\:show {
+    display: flex;
+  }
+  .col.sm\:show {
+    display: flex;
+  }
+  .grid.sm\:show {
+    display: grid;
+  }
 }
 @media (min-width: 768px) {
   .md\:gap-xs {
@@ -758,6 +905,21 @@ select {
   }
   .grid.md\:full {
     width: 100%;
+  }
+  .md\:w-full {
+    width: 100%;
+  }
+  .md\:w-auto {
+    width: auto;
+  }
+  .md\:h-full {
+    height: 100%;
+  }
+  .md\:h-auto {
+    height: auto;
+  }
+  .md\:h-screen {
+    height: 100svh;
   }
   .md\:cols-1 {
     grid-template-columns: repeat(1, minmax(0, 1fr));
@@ -873,6 +1035,54 @@ select {
   .md\:wrap {
     flex-wrap: wrap;
   }
+  .md\:clip {
+    overflow: hidden;
+  }
+  .md\:clip-x {
+    overflow-x: hidden;
+  }
+  .md\:clip-y {
+    overflow-y: hidden;
+  }
+  .md\:scroll {
+    overflow: auto;
+  }
+  .md\:scroll-x {
+    overflow-x: auto;
+  }
+  .md\:scroll-y {
+    overflow-y: auto;
+  }
+  .md\:inset-top {
+    top: 0;
+  }
+  .md\:inset-right {
+    right: 0;
+  }
+  .md\:inset-bottom {
+    bottom: 0;
+  }
+  .md\:inset-left {
+    left: 0;
+  }
+  .md\:inset {
+    inset: 0;
+  }
+  .md\:hide {
+    display: none;
+  }
+  .md\:show {
+    display: revert;
+  }
+  .row.md\:show {
+    display: flex;
+  }
+  .col.md\:show {
+    display: flex;
+  }
+  .grid.md\:show {
+    display: grid;
+  }
 }
 @media (min-width: 1024px) {
   .lg\:gap-xs {
@@ -985,6 +1195,21 @@ select {
   }
   .grid.lg\:full {
     width: 100%;
+  }
+  .lg\:w-full {
+    width: 100%;
+  }
+  .lg\:w-auto {
+    width: auto;
+  }
+  .lg\:h-full {
+    height: 100%;
+  }
+  .lg\:h-auto {
+    height: auto;
+  }
+  .lg\:h-screen {
+    height: 100svh;
   }
   .lg\:cols-1 {
     grid-template-columns: repeat(1, minmax(0, 1fr));
@@ -1100,6 +1325,54 @@ select {
   .lg\:wrap {
     flex-wrap: wrap;
   }
+  .lg\:clip {
+    overflow: hidden;
+  }
+  .lg\:clip-x {
+    overflow-x: hidden;
+  }
+  .lg\:clip-y {
+    overflow-y: hidden;
+  }
+  .lg\:scroll {
+    overflow: auto;
+  }
+  .lg\:scroll-x {
+    overflow-x: auto;
+  }
+  .lg\:scroll-y {
+    overflow-y: auto;
+  }
+  .lg\:inset-top {
+    top: 0;
+  }
+  .lg\:inset-right {
+    right: 0;
+  }
+  .lg\:inset-bottom {
+    bottom: 0;
+  }
+  .lg\:inset-left {
+    left: 0;
+  }
+  .lg\:inset {
+    inset: 0;
+  }
+  .lg\:hide {
+    display: none;
+  }
+  .lg\:show {
+    display: revert;
+  }
+  .row.lg\:show {
+    display: flex;
+  }
+  .col.lg\:show {
+    display: flex;
+  }
+  .grid.lg\:show {
+    display: grid;
+  }
 }
 @media (min-width: 1280px) {
   .xl\:gap-xs {
@@ -1212,6 +1485,21 @@ select {
   }
   .grid.xl\:full {
     width: 100%;
+  }
+  .xl\:w-full {
+    width: 100%;
+  }
+  .xl\:w-auto {
+    width: auto;
+  }
+  .xl\:h-full {
+    height: 100%;
+  }
+  .xl\:h-auto {
+    height: auto;
+  }
+  .xl\:h-screen {
+    height: 100svh;
   }
   .xl\:cols-1 {
     grid-template-columns: repeat(1, minmax(0, 1fr));
@@ -1326,5 +1614,53 @@ select {
   }
   .xl\:wrap {
     flex-wrap: wrap;
+  }
+  .xl\:clip {
+    overflow: hidden;
+  }
+  .xl\:clip-x {
+    overflow-x: hidden;
+  }
+  .xl\:clip-y {
+    overflow-y: hidden;
+  }
+  .xl\:scroll {
+    overflow: auto;
+  }
+  .xl\:scroll-x {
+    overflow-x: auto;
+  }
+  .xl\:scroll-y {
+    overflow-y: auto;
+  }
+  .xl\:inset-top {
+    top: 0;
+  }
+  .xl\:inset-right {
+    right: 0;
+  }
+  .xl\:inset-bottom {
+    bottom: 0;
+  }
+  .xl\:inset-left {
+    left: 0;
+  }
+  .xl\:inset {
+    inset: 0;
+  }
+  .xl\:hide {
+    display: none;
+  }
+  .xl\:show {
+    display: revert;
+  }
+  .row.xl\:show {
+    display: flex;
+  }
+  .col.xl\:show {
+    display: flex;
+  }
+  .grid.xl\:show {
+    display: grid;
   }
 }

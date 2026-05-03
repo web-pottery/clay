@@ -1,17 +1,40 @@
+@use "mixins" as *;
+
+// Position primitives — for elements that escape normal flow.
+
+// Absolute positioning. Element removed from flow, positioned relative to
+// nearest positioned ancestor (use with `.rel` on parent).
 .abs {
   position: absolute;
 }
 
+// Relative positioning. Establishes positioning context for absolute children
+// without changing element's own layout.
 .rel {
   position: relative;
 }
 
+// Standalone centering primitive — grid trick. Centers single child both axes.
+// Excludes `.abs` since absolute centering uses different mechanism.
 .center:not(.abs) {
   display: grid;
   place-content: center;
 }
 
+// Absolute centering — `inset: 0` + auto margin centers element of any size
+// in its positioned ancestor without needing parent to be flex/grid.
 .abs.center {
   inset: 0;
   margin: auto;
+}
+
+// Inset offset utilities — pin to edges of positioned ancestor.
+// Pairs with `.abs`. No scale (Clay has gap-only spacing philosophy),
+// so `0` value is the only inset offered.
+@mixin positioning-utilities($prefix: null) {
+  @include utility("inset-top", (top: 0), $prefix);
+  @include utility("inset-right", (right: 0), $prefix);
+  @include utility("inset-bottom", (bottom: 0), $prefix);
+  @include utility("inset-left", (left: 0), $prefix);
+  @include utility("inset", (inset: 0), $prefix);  // shorthand: pin all four edges
 }

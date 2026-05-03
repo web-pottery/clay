@@ -1,0 +1,16 @@
+@use "mixins" as *;
+
+// Overflow utilities — control whether content escapes its container.
+// Naming follows elm-ui (`clip`, `scrollbars`) over CSS verbose `overflow-*`.
+@mixin overflow-utilities($prefix: null) {
+  // Clip — content beyond bounds is hidden. = elm-ui `clip` / `clipX` / `clipY`.
+  @include utility("clip", (overflow: hidden), $prefix);
+  @include utility("clip-x", (overflow-x: hidden), $prefix);
+  @include utility("clip-y", (overflow-y: hidden), $prefix);
+
+  // Scroll — content beyond bounds becomes scrollable. = elm-ui `scrollbars`.
+  // `auto` shows scrollbars only when needed (vs always with `scroll`).
+  @include utility("scroll", (overflow: auto), $prefix);
+  @include utility("scroll-x", (overflow-x: auto), $prefix);
+  @include utility("scroll-y", (overflow-y: auto), $prefix);
+}

@@ -8,6 +8,8 @@
 @use "gap";
 @use "alignment";
 @use "sizing";
+@use "overflow";
+@use "visibility";
 
 // Auto-fix flex/grid item min-size gotcha. Default `min-width: auto` (content size)
 // causes overflow with long content; setting to 0 enables shrink + ellipsis as expected.
@@ -23,6 +25,9 @@
 @include sizing.sizing-utilities();
 @include grid.grid-utilities();
 @include row.row-utilities();
+@include overflow.overflow-utilities();
+@include positioning.positioning-utilities();
+@include visibility.visibility-utilities();
 
 // Responsive variants
 @each $bp-name, $bp-value in $breakpoints {
@@ -32,5 +37,8 @@
     @include sizing.sizing-utilities($bp-name);
     @include grid.grid-utilities($bp-name);
     @include row.row-utilities($bp-name);
+    @include overflow.overflow-utilities($bp-name);
+    @include positioning.positioning-utilities($bp-name);
+    @include visibility.visibility-utilities($bp-name);
   }
 }
