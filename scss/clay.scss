@@ -11,6 +11,12 @@
 
 // Cascade layers — declared order: reset (lowest priority) → base → utilities (highest).
 // Later layers win for normal rules. `revert-layer` from utilities falls back through base → reset.
+//
+// Consumer note: unlayered author CSS beats ALL layered CSS regardless of specificity.
+// App CSS overrides Clay by default — usually desired. To make Clay win, put app CSS in a
+// lower-priority layer, e.g. `@layer app, reset, base, utilities;` then write app rules in
+// `@layer app { ... }`.
+//
 // External resets (e.g. wedge.css) should be imported into the reset layer:
 //   @import url("wedge.css") layer(reset);
 @layer reset, base, utilities;
