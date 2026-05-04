@@ -7,6 +7,8 @@
     "build": "bun run build:expanded && bun run build:min",
     "build:expanded": "sass scss/clay.scss clay.css --no-source-map --style=expanded",
     "build:min": "sass scss/clay.scss clay.min.css --no-source-map --style=compressed",
+    "build:dev": "sass scss/clay.scss clay.css --embed-source-map --style=expanded",
+    "dev": "sass --watch scss/clay.scss:clay.css --embed-source-map --style=expanded",
     "lint": "stylelint clay.css"
   },
   "browserslist": [
