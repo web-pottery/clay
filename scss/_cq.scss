@@ -1,0 +1,20 @@
+// Container query primitive — establishes a query container for descendants.
+//
+// Mark a wrapper with `.cq`, then descendants use `cq-sm:`/`cq-md:`/etc. prefixes
+// to respond to the wrapper's width instead of the viewport's. Anonymous containers
+// (no naming) — `cq-*:` queries resolve against the nearest ancestor with
+// `container-type` set (typically `.cq` or `.cq-2d`, but any styled container counts).
+@mixin base {
+  .cq {
+    container-type: inline-size;
+  }
+
+  // Two-dimensional container — queries respond to both width and height.
+  // CAVEAT: requires an explicit height on the element (or its ancestors), otherwise
+  // height-based queries silently fail. Also applies stricter size containment than
+  // `inline-size` (contains both axes), which can affect descendants — only use when
+  // you actually need height-based queries. Default to `.cq` unless you know you need this.
+  .cq-2d {
+    container-type: size;
+  }
+}
