@@ -46,44 +46,35 @@
   }
 }
 
+// Single source of truth for the utility set. Emit all utilities at the given prefix.
+// Add new utilities here once — they automatically pick up viewport + container variants.
+@mixin all-utilities($prefix: null) {
+  @include gap.gap-utilities($prefix);
+  @include alignment.alignment-utilities($prefix);
+  @include sizing.sizing-utilities($prefix);
+  @include grid.grid-utilities($prefix);
+  @include row.row-utilities($prefix);
+  @include overflow.overflow-utilities($prefix);
+  @include positioning.positioning-utilities($prefix);
+  @include visibility.visibility-utilities($prefix);
+  @include aspect.aspect-utilities($prefix);
+}
+
 @layer utilities {
-  @include gap.gap-utilities();
-  @include alignment.alignment-utilities();
-  @include sizing.sizing-utilities();
-  @include grid.grid-utilities();
-  @include row.row-utilities();
-  @include overflow.overflow-utilities();
-  @include positioning.positioning-utilities();
-  @include visibility.visibility-utilities();
-  @include aspect.aspect-utilities();
+  @include all-utilities();
 
   @each $bp-name, $bp-value in $breakpoints {
     @media (min-width: $bp-value) {
-      @include gap.gap-utilities($bp-name);
-      @include alignment.alignment-utilities($bp-name);
-      @include sizing.sizing-utilities($bp-name);
-      @include grid.grid-utilities($bp-name);
-      @include row.row-utilities($bp-name);
-      @include overflow.overflow-utilities($bp-name);
-      @include positioning.positioning-utilities($bp-name);
-      @include visibility.visibility-utilities($bp-name);
-      @include aspect.aspect-utilities($bp-name);
+      @include all-utilities($bp-name);
     }
   }
 
-  // Container query variants — same utility set, but resolve against nearest
-  // `.cq` ancestor instead of viewport. Use `cq-sm:`/`cq-md:`/etc. prefixes.
+  // Container query variants — same utility set, but resolve against the nearest
+  // query container ancestor (any element with `container-type` set, e.g. `.cq` /
+  // `.cq-2d`) instead of the viewport. Use `cq-sm:`/`cq-md:`/etc. prefixes.
   @each $bp-name, $bp-value in $cq-breakpoints {
     @container (min-width: #{$bp-value}) {
-      @include gap.gap-utilities("cq-#{$bp-name}");
-      @include alignment.alignment-utilities("cq-#{$bp-name}");
-      @include sizing.sizing-utilities("cq-#{$bp-name}");
-      @include grid.grid-utilities("cq-#{$bp-name}");
-      @include row.row-utilities("cq-#{$bp-name}");
-      @include overflow.overflow-utilities("cq-#{$bp-name}");
-      @include positioning.positioning-utilities("cq-#{$bp-name}");
-      @include visibility.visibility-utilities("cq-#{$bp-name}");
-      @include aspect.aspect-utilities("cq-#{$bp-name}");
+      @include all-utilities("cq-#{$bp-name}");
     }
   }
 }

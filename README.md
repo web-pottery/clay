@@ -55,7 +55,7 @@ External resets pair into the reset layer:
 
 All utilities support responsive prefixes: `sm:` (640px), `md:` (768px), `lg:` (1024px), `xl:` (1280px). Mobile-first min-width.
 
-Container query prefixes also available: `cq-xs:` (320px), `cq-sm:` (480px), `cq-md:` (640px), `cq-lg:` (800px). These resolve against the nearest `.cq` ancestor instead of the viewport — useful for component-level responsive layouts where viewport breakpoints don't fit. Mark a wrapper with `.cq` to make it a query container.
+Container query prefixes also available: `cq-xs:` (320px), `cq-sm:` (480px), `cq-md:` (640px), `cq-lg:` (800px). These resolve against the nearest ancestor query container (any element with `container-type` set) instead of the viewport — useful for component-level responsive layouts where viewport breakpoints don't fit. Mark a wrapper with `.cq` to establish a query container.
 
 ### Layout primitives
 

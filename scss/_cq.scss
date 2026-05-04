@@ -1,8 +1,9 @@
 // Container query primitive — establishes a query container for descendants.
 //
 // Mark a wrapper with `.cq`, then descendants use `cq-sm:`/`cq-md:`/etc. prefixes
-// to respond to the wrapper's width instead of the viewport's. Anonymous container
-// (no naming) — queries resolve against the nearest `.cq` ancestor.
+// to respond to the wrapper's width instead of the viewport's. Anonymous containers
+// (no naming) — `cq-*:` queries resolve against the nearest ancestor with
+// `container-type` set (typically `.cq` or `.cq-2d`, but any styled container counts).
 @mixin base {
   .cq {
     container-type: inline-size;
