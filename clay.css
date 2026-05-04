@@ -385,6 +385,15 @@
   .show {
     display: revert-layer;
   }
+  .aspect-square {
+    aspect-ratio: 1 / 1;
+  }
+  .aspect-video {
+    aspect-ratio: 16 / 9;
+  }
+  .aspect-photo {
+    aspect-ratio: 4 / 3;
+  }
   @media (min-width: 640px) {
     .sm\:gap-xs {
       gap: 0.25rem;
@@ -664,6 +673,15 @@
     }
     .sm\:show {
       display: revert-layer;
+    }
+    .sm\:aspect-square {
+      aspect-ratio: 1 / 1;
+    }
+    .sm\:aspect-video {
+      aspect-ratio: 16 / 9;
+    }
+    .sm\:aspect-photo {
+      aspect-ratio: 4 / 3;
     }
   }
   @media (min-width: 768px) {
@@ -946,6 +964,15 @@
     .md\:show {
       display: revert-layer;
     }
+    .md\:aspect-square {
+      aspect-ratio: 1 / 1;
+    }
+    .md\:aspect-video {
+      aspect-ratio: 16 / 9;
+    }
+    .md\:aspect-photo {
+      aspect-ratio: 4 / 3;
+    }
   }
   @media (min-width: 1024px) {
     .lg\:gap-xs {
@@ -1227,6 +1254,15 @@
     .lg\:show {
       display: revert-layer;
     }
+    .lg\:aspect-square {
+      aspect-ratio: 1 / 1;
+    }
+    .lg\:aspect-video {
+      aspect-ratio: 16 / 9;
+    }
+    .lg\:aspect-photo {
+      aspect-ratio: 4 / 3;
+    }
   }
   @media (min-width: 1280px) {
     .xl\:gap-xs {
@@ -1507,6 +1543,15 @@
     }
     .xl\:show {
       display: revert-layer;
+    }
+    .xl\:aspect-square {
+      aspect-ratio: 1 / 1;
+    }
+    .xl\:aspect-video {
+      aspect-ratio: 16 / 9;
+    }
+    .xl\:aspect-photo {
+      aspect-ratio: 4 / 3;
     }
   }
 }

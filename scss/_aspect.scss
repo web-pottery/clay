@@ -1,0 +1,9 @@
+@use "mixins" as *;
+
+// Aspect ratio utilities — reserve space before content loads.
+// Layout concern: prevents layout shift for images, embeds, media.
+@mixin aspect-utilities($prefix: null) {
+  @include utility("aspect-square", (aspect-ratio: "1 / 1"), $prefix);
+  @include utility("aspect-video", (aspect-ratio: "16 / 9"), $prefix);
+  @include utility("aspect-photo", (aspect-ratio: "4 / 3"), $prefix);
+}

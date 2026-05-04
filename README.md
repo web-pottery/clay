@@ -49,6 +49,85 @@ External resets pair into the reset layer:
 @import url("wedge.css") layer(reset);
 ```
 
+## Cheat Sheet
+
+All utilities support responsive prefixes: `sm:` (640px), `md:` (768px), `lg:` (1024px), `xl:` (1280px). Mobile-first min-width.
+
+### Layout primitives
+
+| Class | Effect |
+|---|---|
+| `.row` | flex row, vertically centered children |
+| `.col` | flex column |
+| `.grid` | CSS grid |
+| `.grid.fit` | intrinsic responsive grid (auto-fit, `--min-col-size` default 16rem) |
+| `.grid.fill` | same as `.fit` but auto-fill |
+| `.container` | centered, padded wrapper. Set `--clay-max-width` or use `.container-{xs,sm,md,lg,xl}` |
+
+### Gap (parent-owned spacing)
+
+`.gap-xs` (0.25rem) · `.gap-sm` (0.5rem) · `.gap-md` (1rem) · `.gap-lg` (2rem) · `.gap-xl` (4rem)
+
+### Alignment (axis-based, context-aware)
+
+| Class | row | col | grid |
+|---|---|---|---|
+| `.center-x` | justify center | align center | justify-items center |
+| `.center-y` | align center | justify center | align-items center |
+| `.start-x` / `.start-y` | start | start | start |
+| `.end-x` / `.end-y` | end | end | end |
+| `.between` | `justify-content: space-between` |
+| `.stretch` | `align-items: stretch` |
+| `.self-start` / `.self-center` / `.self-end` | per-child override |
+
+### Sizing
+
+| Class | Effect |
+|---|---|
+| `.grow` / `.grow-2` / `.grow-3` | `flex-grow: 1/2/3` (= elm-ui `fill`/`fillPortion`) |
+| `.grow-0` | `flex-grow: 0` |
+| `.shrink` / `.shrink-0` | shrink toggle |
+| `.full` | fills main axis. row→width, col→height, grid→width (compound only) |
+| `.w-full` / `.w-auto` | flat width |
+| `.h-full` / `.h-auto` / `.h-screen` | flat height (`100svh`) |
+
+### Grid columns
+
+`.cols-1` … `.cols-12` · `.col-span-1` … `.col-span-12` · `.col-start-1` … `.col-start-13`
+
+### Row
+
+`.wrap` — `flex-wrap: wrap`
+
+### Overflow
+
+`.clip` / `.clip-x` / `.clip-y` (= hidden) · `.scroll` / `.scroll-x` / `.scroll-y` (= auto)
+
+### Positioning
+
+`.abs` · `.rel` · `.center` (standalone grid centering) · `.abs.center` (centered in positioned ancestor)
+
+Insets (pair with `.abs`): `.inset-top` · `.inset-right` · `.inset-bottom` · `.inset-left` · `.inset` (all four)
+
+### Visibility
+
+`.hide` (`display: none`) · `.show` (`display: revert-layer` — restores primitive display)
+
+Pattern: `<div class="row hide md:show">` → hidden mobile, row layout md+.
+
+### Aspect ratio
+
+`.aspect-square` (1/1) · `.aspect-video` (16/9) · `.aspect-photo` (4/3)
+
+## Build
+
+```bash
+bun run build        # clay.css (expanded) + clay.min.css (compressed)
+bun run build:dev    # clay.css with embedded source map
+bun run dev          # watch mode with embedded source map
+bun run lint         # stylelint against browserslist targets
+```
+
 ## Browser Support
 
 Clay targets evergreen browsers only:
