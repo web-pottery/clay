@@ -76,9 +76,8 @@ All utilities support responsive prefixes: `sm:` (640px), `md:` (768px), `lg:` (
 | `.center-y` | align center | justify center | align-items center |
 | `.start-x` / `.start-y` | start | start | start |
 | `.end-x` / `.end-y` | end | end | end |
-| `.between` | `justify-content: space-between` |
-| `.stretch` | `align-items: stretch` |
-| `.self-start` / `.self-center` / `.self-end` | per-child override |
+
+Context-independent: `.between` (`justify-content: space-between`) · `.stretch` (`align-items: stretch`) · `.self-start` / `.self-center` / `.self-end` (per-child override)
 
 ### Sizing
 
