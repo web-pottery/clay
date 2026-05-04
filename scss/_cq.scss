@@ -11,9 +11,9 @@
 
   // Two-dimensional container — queries respond to both width and height.
   // CAVEAT: requires an explicit height on the element (or its ancestors), otherwise
-  // height-based queries silently fail. Also opts out of size containment for
-  // descendants in ways `inline-size` doesn't — only use when you actually need
-  // height-based queries. Default to `.cq` unless you know you need this.
+  // height-based queries silently fail. Also applies stricter size containment than
+  // `inline-size` (contains both axes), which can affect descendants — only use when
+  // you actually need height-based queries. Default to `.cq` unless you know you need this.
   .cq-2d {
     container-type: size;
   }

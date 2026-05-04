@@ -124,7 +124,7 @@ Pattern: `<div class="row hide md:show">` → hidden mobile, row layout md+.
 
 ### Container queries
 
-`.cq` — establishes a query container (`container-type: inline-size`). Descendants then use `cq-xs:` / `cq-sm:` / `cq-md:` / `cq-lg:` prefixes to respond to the container's width. Anonymous container — queries resolve against the nearest `.cq` ancestor.
+`.cq` — establishes a query container (`container-type: inline-size`). Descendants then use `cq-xs:` / `cq-sm:` / `cq-md:` / `cq-lg:` prefixes to respond to the container's width. Anonymous container — queries resolve against the nearest ancestor query container (any element with `container-type` set).
 
 `.cq-2d` — queries both width and height (`container-type: size`). Requires an explicit height on the element, otherwise height-based queries silently fail. Default to `.cq` unless height queries are actually needed.
 
