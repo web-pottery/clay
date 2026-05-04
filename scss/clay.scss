@@ -11,6 +11,7 @@
 @use "overflow";
 @use "visibility";
 @use "aspect";
+@use "cq";
 
 // Cascade layers — declared order: reset (lowest priority) → base → utilities (highest).
 // Later layers win for normal rules. `revert-layer` from utilities falls back through base → reset.
@@ -34,6 +35,7 @@
   @include grid.base;
   @include container.base;
   @include positioning.base;
+  @include cq.base;
 
   // Auto-fix flex/grid item min-size gotcha. Default `min-width: auto` (content size)
   // causes overflow with long content; setting to 0 enables shrink + ellipsis as expected.
@@ -66,6 +68,22 @@
       @include positioning.positioning-utilities($bp-name);
       @include visibility.visibility-utilities($bp-name);
       @include aspect.aspect-utilities($bp-name);
+    }
+  }
+
+  // Container query variants — same utility set, but resolve against nearest
+  // `.cq` ancestor instead of viewport. Use `cq-sm:`/`cq-md:`/etc. prefixes.
+  @each $bp-name, $bp-value in $cq-breakpoints {
+    @container (min-width: #{$bp-value}) {
+      @include gap.gap-utilities("cq-#{$bp-name}");
+      @include alignment.alignment-utilities("cq-#{$bp-name}");
+      @include sizing.sizing-utilities("cq-#{$bp-name}");
+      @include grid.grid-utilities("cq-#{$bp-name}");
+      @include row.row-utilities("cq-#{$bp-name}");
+      @include overflow.overflow-utilities("cq-#{$bp-name}");
+      @include positioning.positioning-utilities("cq-#{$bp-name}");
+      @include visibility.visibility-utilities("cq-#{$bp-name}");
+      @include aspect.aspect-utilities("cq-#{$bp-name}");
     }
   }
 }

@@ -14,6 +14,8 @@ Clay handles **layout** — the spatial relationship between elements. Not how e
 
 If you need spacing that isn't gap, you're styling, not laying out. That's intentional — Clay stays small by drawing a clear line.
 
+**Names favor intent over CSS property.** Where CSS naming is already clear and intent-free (`gap`, `cols`, `aspect`, `inset`, `w-full`), Clay uses it directly. Where CSS forces awkward verbosity or imperative thinking (`overflow-hidden`, `flex-grow`, `display-none`), Clay prefers concise intent-revealing names borrowed from [elm-ui](https://github.com/mdgriffith/elm-ui) — `.clip` instead of `.overflow-hidden`, `.grow` instead of `.flex-grow`, `.hide` instead of `.display-none`, `.row` / `.col` instead of `.flex-row` / `.flex-col`. The goal is classes that read as layout intent, not CSS property dumps.
+
 ## Smart Defaults
 
 Clay handles common flex/grid quirks for you, so you don't need to know about them:
@@ -52,6 +54,8 @@ External resets pair into the reset layer:
 ## Cheat Sheet
 
 All utilities support responsive prefixes: `sm:` (640px), `md:` (768px), `lg:` (1024px), `xl:` (1280px). Mobile-first min-width.
+
+Container query prefixes also available: `cq-xs:` (320px), `cq-sm:` (480px), `cq-md:` (640px), `cq-lg:` (800px). These resolve against the nearest `.cq` ancestor instead of the viewport — useful for component-level responsive layouts where viewport breakpoints don't fit. Mark a wrapper with `.cq` to make it a query container.
 
 ### Layout primitives
 
@@ -117,6 +121,12 @@ Pattern: `<div class="row hide md:show">` → hidden mobile, row layout md+.
 ### Aspect ratio
 
 `.aspect-square` (1/1) · `.aspect-video` (16/9) · `.aspect-photo` (4/3)
+
+### Container queries
+
+`.cq` — establishes a query container (`container-type: inline-size`). Descendants then use `cq-xs:` / `cq-sm:` / `cq-md:` / `cq-lg:` prefixes to respond to the container's width. Anonymous container — queries resolve against the nearest `.cq` ancestor.
+
+`.cq-2d` — queries both width and height (`container-type: size`). Requires an explicit height on the element, otherwise height-based queries silently fail. Default to `.cq` unless height queries are actually needed.
 
 ## Build
 

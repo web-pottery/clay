@@ -5,6 +5,16 @@ $breakpoints: (
   "xl": 1280px,
 );
 
+// Container query breakpoints — tuned for component widths, not viewport.
+// Smaller than $breakpoints since containers nested in layouts (cards in sidebars,
+// items in grids) rarely reach viewport widths.
+$cq-breakpoints: (
+  "xs": 320px,
+  "sm": 480px,
+  "md": 640px,
+  "lg": 800px,
+);
+
 $spacing: (
   "xs": 0.25rem,
   "sm": 0.5rem,
