@@ -4,25 +4,25 @@
 @mixin base {
   .container {
     box-sizing: content-box;
-    width: min(var(--clay-max-width, 100%), 100% - (var(--clay-padding, #{$container-padding-default}) * 2));
+    width: min(var(--clay-max-width, 100%), 100% - (var(--clay-padding, var(--clay-container-padding)) * 2));
     margin-inline: auto;
   }
 
   @include respond-to("sm") {
     .container {
-      --clay-padding: #{$container-padding-sm};
+      --clay-padding: var(--clay-container-padding-sm);
     }
   }
 
   @include respond-to("lg") {
     .container {
-      --clay-padding: #{$container-padding-lg};
+      --clay-padding: var(--clay-container-padding-lg);
     }
   }
 
   @each $name, $width in $containers {
     .container-#{$name} {
-      --clay-max-width: #{$width};
+      --clay-max-width: var(--clay-container-#{$name});
     }
   }
 }

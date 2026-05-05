@@ -29,6 +29,46 @@ Clay handles common flex/grid quirks for you, so you don't need to know about th
 
 The rule: you say what you want, Clay picks the right CSS.
 
+## Configuration
+
+Two tiers, depending on whether you can rebuild Sass.
+
+**Runtime — CSS variables.** Override these in your own CSS to retheme without rebuilding:
+
+```css
+:root {
+  --clay-gap-xs: 0.25rem;
+  --clay-gap-sm: 0.5rem;
+  --clay-gap-md: 1rem;
+  --clay-gap-lg: 2rem;
+  --clay-gap-xl: 4rem;
+
+  --clay-container-xs: 640px;
+  --clay-container-sm: 768px;
+  --clay-container-md: 1024px;
+  --clay-container-lg: 1280px;
+  --clay-container-xl: 1536px;
+
+  --clay-container-padding: 1rem;     /* default */
+  --clay-container-padding-sm: 2rem;  /* applied at sm breakpoint */
+  --clay-container-padding-lg: 3rem;  /* applied at lg breakpoint */
+}
+```
+
+Local overrides work too — set `--clay-gap-md` on a wrapper to retune `gap-md` for that subtree.
+
+**Compile-time — Sass `!default`.** Override breakpoints, the spacing scale, grid column count, etc. when consuming Clay's Sass directly. Required for breakpoints since browsers don't accept CSS variables in `@media` / `@container` queries.
+
+```scss
+@use "clay/scss/variables" with (
+  $breakpoints: ("sm": 600px, "md": 900px, "lg": 1200px),
+  $cq-breakpoints: ("sm": 360px, "md": 560px),
+  $spacing: ("sm": 0.5rem, "md": 1rem, "lg": 2rem),
+  $grid-columns: 16,
+);
+@use "clay/scss/clay";
+```
+
 ## Cascade Layers
 
 Clay emits all CSS into three [cascade layers](https://developer.mozilla.org/en-US/docs/Web/CSS/@layer): `reset` → `base` → `utilities` (lowest to highest priority). This makes override behavior predictable and lets future utilities use `revert-layer` to fall back cleanly through the chain.

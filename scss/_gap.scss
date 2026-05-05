@@ -3,6 +3,6 @@
 
 @mixin gap-utilities($prefix: null) {
   @each $name, $value in $spacing {
-    @include utility("gap-#{$name}", (gap: $value), $prefix);
+    @include utility("gap-#{$name}", (gap: var(--clay-gap-#{$name})), $prefix);
   }
 }
