@@ -2,7 +2,7 @@
 @use "mixins" as *;
 
 @mixin gap-utilities($prefix: null) {
-  @each $name, $value in $spacing {
+  @each $name, $value in $gap-scale {
     @include utility("gap-#{$name}", (gap: var(--clay-gap-#{$name})), $prefix);
   }
 }

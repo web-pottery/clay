@@ -43,11 +43,11 @@ Two tiers, depending on whether you can rebuild Sass.
   --clay-gap-lg: 2rem;
   --clay-gap-xl: 4rem;
 
-  --clay-container-xs: 640px;
-  --clay-container-sm: 768px;
-  --clay-container-md: 1024px;
-  --clay-container-lg: 1280px;
-  --clay-container-xl: 1536px;
+  --clay-container-width-xs: 640px;
+  --clay-container-width-sm: 768px;
+  --clay-container-width-md: 1024px;
+  --clay-container-width-lg: 1280px;
+  --clay-container-width-xl: 1536px;
 
   --clay-container-padding: 1rem;     /* default */
   --clay-container-padding-sm: 2rem;  /* applied at sm breakpoint */
@@ -55,15 +55,15 @@ Two tiers, depending on whether you can rebuild Sass.
 }
 ```
 
-Local overrides work too — set `--clay-gap-md` on a wrapper to retune `gap-md` for that subtree.
+Local overrides work too — set `--clay-gap-md` on a wrapper to retune `gap-md` for that subtree, or `--clay-container-max-width` on a `.container` instance for an ad-hoc width.
 
-**Compile-time — Sass `!default`.** Override breakpoints, the spacing scale, grid column count, etc. when consuming Clay's Sass directly. Required for breakpoints since browsers don't accept CSS variables in `@media` / `@container` queries.
+**Compile-time — Sass `!default`.** Override breakpoints, the gap scale, grid column count, etc. when consuming Clay's Sass directly. Required for breakpoints since browsers don't accept CSS variables in `@media` / `@container` queries.
 
 ```scss
 @use "clay/scss/variables" with (
   $breakpoints: ("sm": 600px, "md": 900px, "lg": 1200px),
   $cq-breakpoints: ("sm": 360px, "md": 560px),
-  $spacing: ("sm": 0.5rem, "md": 1rem, "lg": 2rem),
+  $gap-scale: ("sm": 0.5rem, "md": 1rem, "lg": 2rem),
   $grid-columns: 16,
 );
 @use "clay/scss/clay";
@@ -104,9 +104,9 @@ Container query prefixes also available: `cq-xs:` (320px), `cq-sm:` (480px), `cq
 | `.row` | flex row, vertically centered children |
 | `.col` | flex column |
 | `.grid` | CSS grid |
-| `.grid.fit` | intrinsic responsive grid (auto-fit, `--min-col-size` default 16rem) |
+| `.grid.fit` | intrinsic responsive grid (auto-fit, `--clay-min-col-size` default 16rem) |
 | `.grid.fill` | same as `.fit` but auto-fill |
-| `.container` | centered, padded wrapper. Set `--clay-max-width` or use `.container-{xs,sm,md,lg,xl}` |
+| `.container` | centered, padded wrapper. Set `--clay-container-max-width` or use `.container-{xs,sm,md,lg,xl}` |
 
 ### Gap (parent-owned spacing)
 

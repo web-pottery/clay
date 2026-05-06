@@ -45,11 +45,11 @@
     --clay-gap-md: 1rem;
     --clay-gap-lg: 2rem;
     --clay-gap-xl: 4rem;
-    --clay-container-xs: 640px;
-    --clay-container-sm: 768px;
-    --clay-container-md: 1024px;
-    --clay-container-lg: 1280px;
-    --clay-container-xl: 1536px;
+    --clay-container-width-xs: 640px;
+    --clay-container-width-sm: 768px;
+    --clay-container-width-md: 1024px;
+    --clay-container-width-lg: 1280px;
+    --clay-container-width-xl: 1536px;
     --clay-container-padding: 1rem;
     --clay-container-padding-sm: 2rem;
     --clay-container-padding-lg: 3rem;
@@ -66,40 +66,40 @@
     display: grid;
   }
   .grid.fit {
-    grid-template-columns: repeat(auto-fit, minmax(min(var(--min-col-size, 16rem), 100%), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(var(--clay-min-col-size, 16rem), 100%), 1fr));
   }
   .grid.fill {
-    grid-template-columns: repeat(auto-fill, minmax(min(var(--min-col-size, 16rem), 100%), 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(var(--clay-min-col-size, 16rem), 100%), 1fr));
   }
   .container {
     box-sizing: content-box;
-    width: min(var(--clay-max-width, 100%), 100% - var(--clay-padding, var(--clay-container-padding)) * 2);
+    width: min(var(--clay-container-max-width, 100%), 100% - var(--clay-container-padding) * 2);
     margin-inline: auto;
   }
   @media (min-width: 640px) {
     .container {
-      --clay-padding: var(--clay-container-padding-sm);
+      --clay-container-padding: var(--clay-container-padding-sm);
     }
   }
   @media (min-width: 1024px) {
     .container {
-      --clay-padding: var(--clay-container-padding-lg);
+      --clay-container-padding: var(--clay-container-padding-lg);
     }
   }
   .container-xs {
-    --clay-max-width: var(--clay-container-xs);
+    --clay-container-max-width: var(--clay-container-width-xs);
   }
   .container-sm {
-    --clay-max-width: var(--clay-container-sm);
+    --clay-container-max-width: var(--clay-container-width-sm);
   }
   .container-md {
-    --clay-max-width: var(--clay-container-md);
+    --clay-container-max-width: var(--clay-container-width-md);
   }
   .container-lg {
-    --clay-max-width: var(--clay-container-lg);
+    --clay-container-max-width: var(--clay-container-width-lg);
   }
   .container-xl {
-    --clay-max-width: var(--clay-container-xl);
+    --clay-container-max-width: var(--clay-container-width-xl);
   }
   .abs {
     position: absolute;

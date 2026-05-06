@@ -2,12 +2,12 @@
 // override at compile time:
 //   @use "clay/scss/variables" with (
 //     $breakpoints: (...),
-//     $spacing: (...),
+//     $gap-scale: (...),
 //   );
 //
 // Breakpoints (viewport + container query) MUST stay Sass-only — browsers don't
-// support CSS variables in `@media` / `@container` query expressions. Spacing and
-// container sizes are also exposed as CSS custom properties (see `_tokens.scss`)
+// support CSS variables in `@media` / `@container` query expressions. The gap and
+// container scales are also exposed as CSS custom properties (see `_tokens.scss`)
 // for runtime theming.
 
 $breakpoints: (
@@ -27,7 +27,7 @@ $cq-breakpoints: (
   "lg": 800px,
 ) !default;
 
-$spacing: (
+$gap-scale: (
   "xs": 0.25rem,
   "sm": 0.5rem,
   "md": 1rem,
@@ -37,7 +37,7 @@ $spacing: (
 
 $grid-columns: 12 !default;
 
-$containers: (
+$container-widths: (
   "xs": 640px,
   "sm": 768px,
   "md": 1024px,
