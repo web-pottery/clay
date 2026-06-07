@@ -20,7 +20,7 @@ If you need spacing that isn't gap, you're styling, not laying out. That's inten
 
 Clay handles common flex/grid quirks for you, so you don't need to know about them:
 
-**Auto min-size on flex/grid children.** Default `min-width: auto` causes overflow when content exceeds allocated space (long text breaks `text-overflow: ellipsis` inside flex containers). Clay auto-applies `min-width: 0` and `min-height: 0` to all direct children of `.row`, `.col`, and `.grid`. Just works.
+**Auto min-size on flex/grid children.** Default `min-width: auto` causes overflow when content exceeds allocated space (long text breaks `text-overflow: ellipsis` inside flex containers). Clay auto-applies `min-width: 0` and `min-height: 0` to all direct children of `.row`, `.col`, `.grid`, and `.stack`. Just works.
 
 **Context-aware classes.** Some utilities adapt to the layout primitive they sit on:
 
@@ -63,6 +63,7 @@ Container query prefixes also available: `cq-xs:` (320px), `cq-sm:` (480px), `cq
 |---|---|
 | `.row` | flex row, vertically centered children |
 | `.col` | flex column |
+| `.stack` | z-axis layout — children overlap in same cell, sized to largest |
 | `.grid` | CSS grid |
 | `.grid.fit` | intrinsic responsive grid (auto-fit, `--min-col-size` default 16rem) |
 | `.grid.fill` | same as `.fit` but auto-fill |
@@ -74,7 +75,7 @@ Container query prefixes also available: `cq-xs:` (320px), `cq-sm:` (480px), `cq
 
 ### Alignment (axis-based, context-aware)
 
-| Class | row | col | grid |
+| Class | row | col | grid / stack |
 |---|---|---|---|
 | `.center-x` | justify center | align center | justify-items center |
 | `.center-y` | align center | justify center | align-items center |
