@@ -25,14 +25,10 @@ $spacing: (
 
 $grid-columns: 12;
 
-$containers: (
+$pages: (
   "xs": 640px,
   "sm": 768px,
   "md": 1024px,
   "lg": 1280px,
   "xl": 1536px,
 );
-
-$container-padding-default: 1rem;
-$container-padding-sm: 2rem;
-$container-padding-lg: 3rem;

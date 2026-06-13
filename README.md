@@ -66,7 +66,7 @@ Container query prefixes also available: `cq-xs:` (320px), `cq-sm:` (480px), `cq
 | `.grid` | CSS grid |
 | `.grid.fit` | intrinsic responsive grid (auto-fit, `--min-col-size` default 16rem) |
 | `.grid.fill` | same as `.fit` but auto-fill |
-| `.container` | centered, padded wrapper. Set `--clay-max-width` or use `.container-{xs,sm,md,lg,xl}` |
+| `.page` | centered content pane with gutters. Set `--clay-max` or use `.page-{xs,sm,md,lg,xl}`. Direct children get `.bleed` / `.bleed-left` / `.bleed-right` to break edge-to-edge |
 
 ### Gap (parent-owned spacing)
 
@@ -121,6 +121,28 @@ Pattern: `<div class="row hide md:show">` → hidden mobile, row layout md+.
 ### Aspect ratio
 
 `.aspect-square` (1/1) · `.aspect-video` (16/9) · `.aspect-photo` (4/3)
+
+### Page (centered pane + bleed)
+
+`.page` — centered content pane with responsive gutters. Implemented as a 3-track grid (`gutter | content | gutter`); children flow in the center column by default.
+
+Max-width: set `--clay-max` (default `100%`) or apply a preset — `.page-xs` (640px) · `.page-sm` (768px) · `.page-md` (1024px) · `.page-lg` (1280px) · `.page-xl` (1536px).
+
+Gutters scale with viewport (1rem default → 2rem at sm → 4rem at lg) using the `$spacing` scale. Override per-page with `--clay-gutter`.
+
+Bleed (direct `.page` children only):
+
+- `.bleed` — full-bleed, edge-to-edge
+- `.bleed-left` — extends left through gutter
+- `.bleed-right` — extends right through gutter
+
+```html
+<main class="page page-md">
+  <p>Constrained content.</p>
+  <img class="bleed" src="hero.jpg">
+  <p>Back to constrained.</p>
+</main>
+```
 
 ### Container queries
 
