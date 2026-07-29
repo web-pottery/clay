@@ -238,6 +238,24 @@
   .h-screen {
     height: 100svh;
   }
+  .w-fit {
+    width: fit-content;
+  }
+  .w-max {
+    width: max-content;
+  }
+  .w-min {
+    width: min-content;
+  }
+  .h-fit {
+    height: fit-content;
+  }
+  .h-max {
+    height: max-content;
+  }
+  .h-min {
+    height: min-content;
+  }
   .cols-1 {
     grid-template-columns: repeat(1, minmax(0, 1fr));
   }
@@ -526,6 +544,24 @@
     }
     .sm\:h-screen {
       height: 100svh;
+    }
+    .sm\:w-fit {
+      width: fit-content;
+    }
+    .sm\:w-max {
+      width: max-content;
+    }
+    .sm\:w-min {
+      width: min-content;
+    }
+    .sm\:h-fit {
+      height: fit-content;
+    }
+    .sm\:h-max {
+      height: max-content;
+    }
+    .sm\:h-min {
+      height: min-content;
     }
     .sm\:cols-1 {
       grid-template-columns: repeat(1, minmax(0, 1fr));
@@ -817,6 +853,24 @@
     .md\:h-screen {
       height: 100svh;
     }
+    .md\:w-fit {
+      width: fit-content;
+    }
+    .md\:w-max {
+      width: max-content;
+    }
+    .md\:w-min {
+      width: min-content;
+    }
+    .md\:h-fit {
+      height: fit-content;
+    }
+    .md\:h-max {
+      height: max-content;
+    }
+    .md\:h-min {
+      height: min-content;
+    }
     .md\:cols-1 {
       grid-template-columns: repeat(1, minmax(0, 1fr));
     }
@@ -1106,6 +1160,24 @@
     }
     .lg\:h-screen {
       height: 100svh;
+    }
+    .lg\:w-fit {
+      width: fit-content;
+    }
+    .lg\:w-max {
+      width: max-content;
+    }
+    .lg\:w-min {
+      width: min-content;
+    }
+    .lg\:h-fit {
+      height: fit-content;
+    }
+    .lg\:h-max {
+      height: max-content;
+    }
+    .lg\:h-min {
+      height: min-content;
     }
     .lg\:cols-1 {
       grid-template-columns: repeat(1, minmax(0, 1fr));
@@ -1397,6 +1469,24 @@
     .xl\:h-screen {
       height: 100svh;
     }
+    .xl\:w-fit {
+      width: fit-content;
+    }
+    .xl\:w-max {
+      width: max-content;
+    }
+    .xl\:w-min {
+      width: min-content;
+    }
+    .xl\:h-fit {
+      height: fit-content;
+    }
+    .xl\:h-max {
+      height: max-content;
+    }
+    .xl\:h-min {
+      height: min-content;
+    }
     .xl\:cols-1 {
       grid-template-columns: repeat(1, minmax(0, 1fr));
     }
@@ -1686,6 +1776,24 @@
     }
     .cq-xs\:h-screen {
       height: 100svh;
+    }
+    .cq-xs\:w-fit {
+      width: fit-content;
+    }
+    .cq-xs\:w-max {
+      width: max-content;
+    }
+    .cq-xs\:w-min {
+      width: min-content;
+    }
+    .cq-xs\:h-fit {
+      height: fit-content;
+    }
+    .cq-xs\:h-max {
+      height: max-content;
+    }
+    .cq-xs\:h-min {
+      height: min-content;
     }
     .cq-xs\:cols-1 {
       grid-template-columns: repeat(1, minmax(0, 1fr));
@@ -1977,6 +2085,24 @@
     .cq-sm\:h-screen {
       height: 100svh;
     }
+    .cq-sm\:w-fit {
+      width: fit-content;
+    }
+    .cq-sm\:w-max {
+      width: max-content;
+    }
+    .cq-sm\:w-min {
+      width: min-content;
+    }
+    .cq-sm\:h-fit {
+      height: fit-content;
+    }
+    .cq-sm\:h-max {
+      height: max-content;
+    }
+    .cq-sm\:h-min {
+      height: min-content;
+    }
     .cq-sm\:cols-1 {
       grid-template-columns: repeat(1, minmax(0, 1fr));
     }
@@ -2267,6 +2393,24 @@
     .cq-md\:h-screen {
       height: 100svh;
     }
+    .cq-md\:w-fit {
+      width: fit-content;
+    }
+    .cq-md\:w-max {
+      width: max-content;
+    }
+    .cq-md\:w-min {
+      width: min-content;
+    }
+    .cq-md\:h-fit {
+      height: fit-content;
+    }
+    .cq-md\:h-max {
+      height: max-content;
+    }
+    .cq-md\:h-min {
+      height: min-content;
+    }
     .cq-md\:cols-1 {
       grid-template-columns: repeat(1, minmax(0, 1fr));
     }
@@ -2556,6 +2700,24 @@
     }
     .cq-lg\:h-screen {
       height: 100svh;
+    }
+    .cq-lg\:w-fit {
+      width: fit-content;
+    }
+    .cq-lg\:w-max {
+      width: max-content;
+    }
+    .cq-lg\:w-min {
+      width: min-content;
+    }
+    .cq-lg\:h-fit {
+      height: fit-content;
+    }
+    .cq-lg\:h-max {
+      height: max-content;
+    }
+    .cq-lg\:h-min {
+      height: min-content;
     }
     .cq-lg\:cols-1 {
       grid-template-columns: repeat(1, minmax(0, 1fr));

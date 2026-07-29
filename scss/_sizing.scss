@@ -29,4 +29,14 @@
   @include utility("h-full", (height: 100%), $prefix);
   @include utility("h-auto", (height: auto), $prefix);
   @include utility("h-screen", (height: 100svh), $prefix);  // small viewport height — accounts for mobile UI bars
+
+  // Intrinsic sizing — hug content. `fit-content` acts like `max-content` but
+  // caps at the container, `max-content` is the widest natural size (text won't
+  // wrap), `min-content` is the narrowest possible size (every word wrappable).
+  @include utility("w-fit", (width: fit-content), $prefix);
+  @include utility("w-max", (width: max-content), $prefix);
+  @include utility("w-min", (width: min-content), $prefix);
+  @include utility("h-fit", (height: fit-content), $prefix);
+  @include utility("h-max", (height: max-content), $prefix);
+  @include utility("h-min", (height: min-content), $prefix);
 }
