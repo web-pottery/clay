@@ -12,6 +12,7 @@
 @use "visibility";
 @use "aspect";
 @use "cq";
+@use "tokens";
 
 // Cascade layers — declared order: reset (lowest priority) → base → utilities (highest).
 // Later layers win for normal rules. `revert-layer` from utilities falls back through base → reset.
@@ -30,6 +31,7 @@
 }
 
 @layer base {
+  @include tokens.tokens;
   @include row.base;
   @include col.base;
   @include grid.base;
