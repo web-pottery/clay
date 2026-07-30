@@ -36,7 +36,7 @@
       #{$prop}: #{$val};
     }
   }
-  .grid#{$sel} {
+  :is(.grid, .stack)#{$sel} {
     @each $prop, $val in $grid-props {
       #{$prop}: #{$val};
     }
