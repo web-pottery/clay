@@ -281,6 +281,25 @@
       <div class="box-alt">stretch (default here)</div>
     </div>
   </div>
+
+  <h3>Per-child axis placement <code>.self-*-x</code> / <code>.self-*-y</code></h3>
+  <div class="demo">
+    <div class="grid cols-2 gap-md" style="height: 140px;">
+      <div class="box self-start-x self-start-y">top-left</div>
+      <div class="box self-end-x self-end-y">bottom-right</div>
+      <div class="box self-center-x self-center-y">centered</div>
+      <div class="box self-end-x self-start-y">top-right</div>
+    </div>
+  </div>
+
+  <h3>In a <code>.row</code>, x-axis uses auto margins</h3>
+  <div class="demo">
+    <div class="row gap-md">
+      <div class="box">Logo</div>
+      <div class="box self-end-x">pushed right</div>
+      <div class="box">Menu</div>
+    </div>
+  </div>
 </section>
 
 <!-- ============================================ -->
@@ -485,11 +504,12 @@
     </div>
   </div>
 
-  <h3>Per-layer placement <code>.self-end</code></h3>
+  <h3>Per-layer placement <code>.self-end-x</code> / <code>.self-end-y</code></h3>
   <div class="demo">
-    <div class="stack end-x w-fit">
+    <div class="stack w-fit">
       <div class="layer-base">Corner badge pattern</div>
-      <div class="layer-top self-end">bottom-right</div>
+      <div class="layer-top self-end-x self-end-y">bottom-right</div>
+      <div class="layer-top self-start-x self-start-y">top-left</div>
     </div>
   </div>
 </section>

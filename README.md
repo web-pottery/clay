@@ -119,7 +119,16 @@ Container query prefixes also available: `cq-xs:` (320px), `cq-sm:` (480px), `cq
 | `.start-x` / `.start-y` | start | start | start |
 | `.end-x` / `.end-y` | end | end | end |
 
-Context-independent: `.between` (`justify-content: space-between`) · `.stretch` (`align-items: stretch`) · `.self-start` / `.self-center` / `.self-end` (per-child override)
+Context-independent: `.between` (`justify-content: space-between`) · `.stretch` (`align-items: stretch`) · `.self-start` / `.self-center` / `.self-end` (per-child cross-axis override)
+
+Per-child, explicit axis (class goes on the **child**, resolves against the parent):
+
+| Class | row | col | grid / stack |
+|---|---|---|---|
+| `.self-start-x` / `.self-center-x` / `.self-end-x` | auto margin (inline) | align-self | justify-self |
+| `.self-start-y` / `.self-center-y` / `.self-end-y` | align-self | auto margin (block) | align-self |
+
+On a container's main axis there is no `*-self` property, so these fall back to auto margins — they absorb the free space, which also shifts siblings. On the cross axis and in grid/stack they place only that child.
 
 ### Sizing
 
