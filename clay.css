@@ -71,6 +71,12 @@
   .grid.fill {
     grid-template-columns: repeat(auto-fill, minmax(min(var(--clay-min-col-size, 16rem), 100%), 1fr));
   }
+  .stack {
+    display: grid;
+  }
+  .stack > * {
+    grid-area: 1/1;
+  }
   .container {
     box-sizing: content-box;
     width: min(var(--clay-container-max-width, 100%), 100% - var(--clay-container-padding) * 2);
@@ -121,7 +127,7 @@
   .cq-2d {
     container-type: size;
   }
-  :where(.row, .col, .grid) > * {
+  :where(.row, .col, .grid, .stack) > * {
     min-width: 0;
     min-height: 0;
   }
@@ -148,7 +154,7 @@
   .col.center-x {
     align-items: center;
   }
-  .grid.center-x {
+  :is(.grid, .stack).center-x {
     justify-items: center;
   }
   .row.center-y {
@@ -157,7 +163,7 @@
   .col.center-y {
     justify-content: center;
   }
-  .grid.center-y {
+  :is(.grid, .stack).center-y {
     align-items: center;
   }
   .row.start-x {
@@ -166,7 +172,7 @@
   .col.start-x {
     align-items: flex-start;
   }
-  .grid.start-x {
+  :is(.grid, .stack).start-x {
     justify-items: start;
   }
   .row.start-y {
@@ -175,7 +181,7 @@
   .col.start-y {
     justify-content: flex-start;
   }
-  .grid.start-y {
+  :is(.grid, .stack).start-y {
     align-items: start;
   }
   .row.end-x {
@@ -184,7 +190,7 @@
   .col.end-x {
     align-items: flex-end;
   }
-  .grid.end-x {
+  :is(.grid, .stack).end-x {
     justify-items: end;
   }
   .row.end-y {
@@ -193,7 +199,7 @@
   .col.end-y {
     justify-content: flex-end;
   }
-  .grid.end-y {
+  :is(.grid, .stack).end-y {
     align-items: end;
   }
   .between {
@@ -235,7 +241,7 @@
   .col.full {
     height: 100%;
   }
-  .grid.full {
+  :is(.grid, .stack).full {
     width: 100%;
   }
   .w-full {
@@ -455,7 +461,7 @@
     .col.sm\:center-x {
       align-items: center;
     }
-    .grid.sm\:center-x {
+    :is(.grid, .stack).sm\:center-x {
       justify-items: center;
     }
     .row.sm\:center-y {
@@ -464,7 +470,7 @@
     .col.sm\:center-y {
       justify-content: center;
     }
-    .grid.sm\:center-y {
+    :is(.grid, .stack).sm\:center-y {
       align-items: center;
     }
     .row.sm\:start-x {
@@ -473,7 +479,7 @@
     .col.sm\:start-x {
       align-items: flex-start;
     }
-    .grid.sm\:start-x {
+    :is(.grid, .stack).sm\:start-x {
       justify-items: start;
     }
     .row.sm\:start-y {
@@ -482,7 +488,7 @@
     .col.sm\:start-y {
       justify-content: flex-start;
     }
-    .grid.sm\:start-y {
+    :is(.grid, .stack).sm\:start-y {
       align-items: start;
     }
     .row.sm\:end-x {
@@ -491,7 +497,7 @@
     .col.sm\:end-x {
       align-items: flex-end;
     }
-    .grid.sm\:end-x {
+    :is(.grid, .stack).sm\:end-x {
       justify-items: end;
     }
     .row.sm\:end-y {
@@ -500,7 +506,7 @@
     .col.sm\:end-y {
       justify-content: flex-end;
     }
-    .grid.sm\:end-y {
+    :is(.grid, .stack).sm\:end-y {
       align-items: end;
     }
     .sm\:between {
@@ -542,7 +548,7 @@
     .col.sm\:full {
       height: 100%;
     }
-    .grid.sm\:full {
+    :is(.grid, .stack).sm\:full {
       width: 100%;
     }
     .sm\:w-full {
@@ -763,7 +769,7 @@
     .col.md\:center-x {
       align-items: center;
     }
-    .grid.md\:center-x {
+    :is(.grid, .stack).md\:center-x {
       justify-items: center;
     }
     .row.md\:center-y {
@@ -772,7 +778,7 @@
     .col.md\:center-y {
       justify-content: center;
     }
-    .grid.md\:center-y {
+    :is(.grid, .stack).md\:center-y {
       align-items: center;
     }
     .row.md\:start-x {
@@ -781,7 +787,7 @@
     .col.md\:start-x {
       align-items: flex-start;
     }
-    .grid.md\:start-x {
+    :is(.grid, .stack).md\:start-x {
       justify-items: start;
     }
     .row.md\:start-y {
@@ -790,7 +796,7 @@
     .col.md\:start-y {
       justify-content: flex-start;
     }
-    .grid.md\:start-y {
+    :is(.grid, .stack).md\:start-y {
       align-items: start;
     }
     .row.md\:end-x {
@@ -799,7 +805,7 @@
     .col.md\:end-x {
       align-items: flex-end;
     }
-    .grid.md\:end-x {
+    :is(.grid, .stack).md\:end-x {
       justify-items: end;
     }
     .row.md\:end-y {
@@ -808,7 +814,7 @@
     .col.md\:end-y {
       justify-content: flex-end;
     }
-    .grid.md\:end-y {
+    :is(.grid, .stack).md\:end-y {
       align-items: end;
     }
     .md\:between {
@@ -850,7 +856,7 @@
     .col.md\:full {
       height: 100%;
     }
-    .grid.md\:full {
+    :is(.grid, .stack).md\:full {
       width: 100%;
     }
     .md\:w-full {
@@ -1071,7 +1077,7 @@
     .col.lg\:center-x {
       align-items: center;
     }
-    .grid.lg\:center-x {
+    :is(.grid, .stack).lg\:center-x {
       justify-items: center;
     }
     .row.lg\:center-y {
@@ -1080,7 +1086,7 @@
     .col.lg\:center-y {
       justify-content: center;
     }
-    .grid.lg\:center-y {
+    :is(.grid, .stack).lg\:center-y {
       align-items: center;
     }
     .row.lg\:start-x {
@@ -1089,7 +1095,7 @@
     .col.lg\:start-x {
       align-items: flex-start;
     }
-    .grid.lg\:start-x {
+    :is(.grid, .stack).lg\:start-x {
       justify-items: start;
     }
     .row.lg\:start-y {
@@ -1098,7 +1104,7 @@
     .col.lg\:start-y {
       justify-content: flex-start;
     }
-    .grid.lg\:start-y {
+    :is(.grid, .stack).lg\:start-y {
       align-items: start;
     }
     .row.lg\:end-x {
@@ -1107,7 +1113,7 @@
     .col.lg\:end-x {
       align-items: flex-end;
     }
-    .grid.lg\:end-x {
+    :is(.grid, .stack).lg\:end-x {
       justify-items: end;
     }
     .row.lg\:end-y {
@@ -1116,7 +1122,7 @@
     .col.lg\:end-y {
       justify-content: flex-end;
     }
-    .grid.lg\:end-y {
+    :is(.grid, .stack).lg\:end-y {
       align-items: end;
     }
     .lg\:between {
@@ -1158,7 +1164,7 @@
     .col.lg\:full {
       height: 100%;
     }
-    .grid.lg\:full {
+    :is(.grid, .stack).lg\:full {
       width: 100%;
     }
     .lg\:w-full {
@@ -1379,7 +1385,7 @@
     .col.xl\:center-x {
       align-items: center;
     }
-    .grid.xl\:center-x {
+    :is(.grid, .stack).xl\:center-x {
       justify-items: center;
     }
     .row.xl\:center-y {
@@ -1388,7 +1394,7 @@
     .col.xl\:center-y {
       justify-content: center;
     }
-    .grid.xl\:center-y {
+    :is(.grid, .stack).xl\:center-y {
       align-items: center;
     }
     .row.xl\:start-x {
@@ -1397,7 +1403,7 @@
     .col.xl\:start-x {
       align-items: flex-start;
     }
-    .grid.xl\:start-x {
+    :is(.grid, .stack).xl\:start-x {
       justify-items: start;
     }
     .row.xl\:start-y {
@@ -1406,7 +1412,7 @@
     .col.xl\:start-y {
       justify-content: flex-start;
     }
-    .grid.xl\:start-y {
+    :is(.grid, .stack).xl\:start-y {
       align-items: start;
     }
     .row.xl\:end-x {
@@ -1415,7 +1421,7 @@
     .col.xl\:end-x {
       align-items: flex-end;
     }
-    .grid.xl\:end-x {
+    :is(.grid, .stack).xl\:end-x {
       justify-items: end;
     }
     .row.xl\:end-y {
@@ -1424,7 +1430,7 @@
     .col.xl\:end-y {
       justify-content: flex-end;
     }
-    .grid.xl\:end-y {
+    :is(.grid, .stack).xl\:end-y {
       align-items: end;
     }
     .xl\:between {
@@ -1466,7 +1472,7 @@
     .col.xl\:full {
       height: 100%;
     }
-    .grid.xl\:full {
+    :is(.grid, .stack).xl\:full {
       width: 100%;
     }
     .xl\:w-full {
@@ -1687,7 +1693,7 @@
     .col.cq-xs\:center-x {
       align-items: center;
     }
-    .grid.cq-xs\:center-x {
+    :is(.grid, .stack).cq-xs\:center-x {
       justify-items: center;
     }
     .row.cq-xs\:center-y {
@@ -1696,7 +1702,7 @@
     .col.cq-xs\:center-y {
       justify-content: center;
     }
-    .grid.cq-xs\:center-y {
+    :is(.grid, .stack).cq-xs\:center-y {
       align-items: center;
     }
     .row.cq-xs\:start-x {
@@ -1705,7 +1711,7 @@
     .col.cq-xs\:start-x {
       align-items: flex-start;
     }
-    .grid.cq-xs\:start-x {
+    :is(.grid, .stack).cq-xs\:start-x {
       justify-items: start;
     }
     .row.cq-xs\:start-y {
@@ -1714,7 +1720,7 @@
     .col.cq-xs\:start-y {
       justify-content: flex-start;
     }
-    .grid.cq-xs\:start-y {
+    :is(.grid, .stack).cq-xs\:start-y {
       align-items: start;
     }
     .row.cq-xs\:end-x {
@@ -1723,7 +1729,7 @@
     .col.cq-xs\:end-x {
       align-items: flex-end;
     }
-    .grid.cq-xs\:end-x {
+    :is(.grid, .stack).cq-xs\:end-x {
       justify-items: end;
     }
     .row.cq-xs\:end-y {
@@ -1732,7 +1738,7 @@
     .col.cq-xs\:end-y {
       justify-content: flex-end;
     }
-    .grid.cq-xs\:end-y {
+    :is(.grid, .stack).cq-xs\:end-y {
       align-items: end;
     }
     .cq-xs\:between {
@@ -1774,7 +1780,7 @@
     .col.cq-xs\:full {
       height: 100%;
     }
-    .grid.cq-xs\:full {
+    :is(.grid, .stack).cq-xs\:full {
       width: 100%;
     }
     .cq-xs\:w-full {
@@ -1995,7 +2001,7 @@
     .col.cq-sm\:center-x {
       align-items: center;
     }
-    .grid.cq-sm\:center-x {
+    :is(.grid, .stack).cq-sm\:center-x {
       justify-items: center;
     }
     .row.cq-sm\:center-y {
@@ -2004,7 +2010,7 @@
     .col.cq-sm\:center-y {
       justify-content: center;
     }
-    .grid.cq-sm\:center-y {
+    :is(.grid, .stack).cq-sm\:center-y {
       align-items: center;
     }
     .row.cq-sm\:start-x {
@@ -2013,7 +2019,7 @@
     .col.cq-sm\:start-x {
       align-items: flex-start;
     }
-    .grid.cq-sm\:start-x {
+    :is(.grid, .stack).cq-sm\:start-x {
       justify-items: start;
     }
     .row.cq-sm\:start-y {
@@ -2022,7 +2028,7 @@
     .col.cq-sm\:start-y {
       justify-content: flex-start;
     }
-    .grid.cq-sm\:start-y {
+    :is(.grid, .stack).cq-sm\:start-y {
       align-items: start;
     }
     .row.cq-sm\:end-x {
@@ -2031,7 +2037,7 @@
     .col.cq-sm\:end-x {
       align-items: flex-end;
     }
-    .grid.cq-sm\:end-x {
+    :is(.grid, .stack).cq-sm\:end-x {
       justify-items: end;
     }
     .row.cq-sm\:end-y {
@@ -2040,7 +2046,7 @@
     .col.cq-sm\:end-y {
       justify-content: flex-end;
     }
-    .grid.cq-sm\:end-y {
+    :is(.grid, .stack).cq-sm\:end-y {
       align-items: end;
     }
     .cq-sm\:between {
@@ -2082,7 +2088,7 @@
     .col.cq-sm\:full {
       height: 100%;
     }
-    .grid.cq-sm\:full {
+    :is(.grid, .stack).cq-sm\:full {
       width: 100%;
     }
     .cq-sm\:w-full {
@@ -2303,7 +2309,7 @@
     .col.cq-md\:center-x {
       align-items: center;
     }
-    .grid.cq-md\:center-x {
+    :is(.grid, .stack).cq-md\:center-x {
       justify-items: center;
     }
     .row.cq-md\:center-y {
@@ -2312,7 +2318,7 @@
     .col.cq-md\:center-y {
       justify-content: center;
     }
-    .grid.cq-md\:center-y {
+    :is(.grid, .stack).cq-md\:center-y {
       align-items: center;
     }
     .row.cq-md\:start-x {
@@ -2321,7 +2327,7 @@
     .col.cq-md\:start-x {
       align-items: flex-start;
     }
-    .grid.cq-md\:start-x {
+    :is(.grid, .stack).cq-md\:start-x {
       justify-items: start;
     }
     .row.cq-md\:start-y {
@@ -2330,7 +2336,7 @@
     .col.cq-md\:start-y {
       justify-content: flex-start;
     }
-    .grid.cq-md\:start-y {
+    :is(.grid, .stack).cq-md\:start-y {
       align-items: start;
     }
     .row.cq-md\:end-x {
@@ -2339,7 +2345,7 @@
     .col.cq-md\:end-x {
       align-items: flex-end;
     }
-    .grid.cq-md\:end-x {
+    :is(.grid, .stack).cq-md\:end-x {
       justify-items: end;
     }
     .row.cq-md\:end-y {
@@ -2348,7 +2354,7 @@
     .col.cq-md\:end-y {
       justify-content: flex-end;
     }
-    .grid.cq-md\:end-y {
+    :is(.grid, .stack).cq-md\:end-y {
       align-items: end;
     }
     .cq-md\:between {
@@ -2390,7 +2396,7 @@
     .col.cq-md\:full {
       height: 100%;
     }
-    .grid.cq-md\:full {
+    :is(.grid, .stack).cq-md\:full {
       width: 100%;
     }
     .cq-md\:w-full {
@@ -2611,7 +2617,7 @@
     .col.cq-lg\:center-x {
       align-items: center;
     }
-    .grid.cq-lg\:center-x {
+    :is(.grid, .stack).cq-lg\:center-x {
       justify-items: center;
     }
     .row.cq-lg\:center-y {
@@ -2620,7 +2626,7 @@
     .col.cq-lg\:center-y {
       justify-content: center;
     }
-    .grid.cq-lg\:center-y {
+    :is(.grid, .stack).cq-lg\:center-y {
       align-items: center;
     }
     .row.cq-lg\:start-x {
@@ -2629,7 +2635,7 @@
     .col.cq-lg\:start-x {
       align-items: flex-start;
     }
-    .grid.cq-lg\:start-x {
+    :is(.grid, .stack).cq-lg\:start-x {
       justify-items: start;
     }
     .row.cq-lg\:start-y {
@@ -2638,7 +2644,7 @@
     .col.cq-lg\:start-y {
       justify-content: flex-start;
     }
-    .grid.cq-lg\:start-y {
+    :is(.grid, .stack).cq-lg\:start-y {
       align-items: start;
     }
     .row.cq-lg\:end-x {
@@ -2647,7 +2653,7 @@
     .col.cq-lg\:end-x {
       align-items: flex-end;
     }
-    .grid.cq-lg\:end-x {
+    :is(.grid, .stack).cq-lg\:end-x {
       justify-items: end;
     }
     .row.cq-lg\:end-y {
@@ -2656,7 +2662,7 @@
     .col.cq-lg\:end-y {
       justify-content: flex-end;
     }
-    .grid.cq-lg\:end-y {
+    :is(.grid, .stack).cq-lg\:end-y {
       align-items: end;
     }
     .cq-lg\:between {
@@ -2698,7 +2704,7 @@
     .col.cq-lg\:full {
       height: 100%;
     }
-    .grid.cq-lg\:full {
+    :is(.grid, .stack).cq-lg\:full {
       width: 100%;
     }
     .cq-lg\:w-full {
