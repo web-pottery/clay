@@ -1,9 +1,21 @@
+// Sass-time configuration. All maps and scalars are `!default`, so consumers can
+// override at compile time:
+//   @use "clay/scss/variables" with (
+//     $breakpoints: (...),
+//     $gap-scale: (...),
+//   );
+//
+// Breakpoints (viewport + container query) MUST stay Sass-only — browsers don't
+// support CSS variables in `@media` / `@container` query expressions. The gap and
+// container scales are also exposed as CSS custom properties (see `_tokens.scss`)
+// for runtime theming.
+
 $breakpoints: (
   "sm": 640px,
   "md": 768px,
   "lg": 1024px,
   "xl": 1280px,
-);
+) !default;
 
 // Container query breakpoints — tuned for component widths, not viewport.
 // Smaller than $breakpoints since containers nested in layouts (cards in sidebars,
@@ -13,26 +25,26 @@ $cq-breakpoints: (
   "sm": 480px,
   "md": 640px,
   "lg": 800px,
-);
+) !default;
 
-$spacing: (
+$gap-scale: (
   "xs": 0.25rem,
   "sm": 0.5rem,
   "md": 1rem,
   "lg": 2rem,
   "xl": 4rem,
-);
+) !default;
 
-$grid-columns: 12;
+$grid-columns: 12 !default;
 
-$containers: (
+$container-widths: (
   "xs": 640px,
   "sm": 768px,
   "md": 1024px,
   "lg": 1280px,
   "xl": 1536px,
-);
+) !default;
 
-$container-padding-default: 1rem;
-$container-padding-sm: 2rem;
-$container-padding-lg: 3rem;
+$container-padding-default: 1rem !default;
+$container-padding-sm: 2rem !default;
+$container-padding-lg: 3rem !default;

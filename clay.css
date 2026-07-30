@@ -39,6 +39,21 @@
   }
 }
 @layer base {
+  :root {
+    --clay-gap-xs: 0.25rem;
+    --clay-gap-sm: 0.5rem;
+    --clay-gap-md: 1rem;
+    --clay-gap-lg: 2rem;
+    --clay-gap-xl: 4rem;
+    --clay-container-width-xs: 640px;
+    --clay-container-width-sm: 768px;
+    --clay-container-width-md: 1024px;
+    --clay-container-width-lg: 1280px;
+    --clay-container-width-xl: 1536px;
+    --clay-container-padding: 1rem;
+    --clay-container-padding-sm: 2rem;
+    --clay-container-padding-lg: 3rem;
+  }
   .row {
     display: flex;
     align-items: center;
@@ -51,40 +66,40 @@
     display: grid;
   }
   .grid.fit {
-    grid-template-columns: repeat(auto-fit, minmax(min(var(--min-col-size, 16rem), 100%), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(var(--clay-min-col-size, 16rem), 100%), 1fr));
   }
   .grid.fill {
-    grid-template-columns: repeat(auto-fill, minmax(min(var(--min-col-size, 16rem), 100%), 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(var(--clay-min-col-size, 16rem), 100%), 1fr));
   }
   .container {
     box-sizing: content-box;
-    width: min(var(--clay-max-width, 100%), 100% - var(--clay-padding, 1rem) * 2);
+    width: min(var(--clay-container-max-width, 100%), 100% - var(--clay-container-padding) * 2);
     margin-inline: auto;
   }
   @media (min-width: 640px) {
     .container {
-      --clay-padding: 2rem;
+      --clay-container-padding: var(--clay-container-padding-sm);
     }
   }
   @media (min-width: 1024px) {
     .container {
-      --clay-padding: 3rem;
+      --clay-container-padding: var(--clay-container-padding-lg);
     }
   }
   .container-xs {
-    --clay-max-width: 640px;
+    --clay-container-max-width: var(--clay-container-width-xs);
   }
   .container-sm {
-    --clay-max-width: 768px;
+    --clay-container-max-width: var(--clay-container-width-sm);
   }
   .container-md {
-    --clay-max-width: 1024px;
+    --clay-container-max-width: var(--clay-container-width-md);
   }
   .container-lg {
-    --clay-max-width: 1280px;
+    --clay-container-max-width: var(--clay-container-width-lg);
   }
   .container-xl {
-    --clay-max-width: 1536px;
+    --clay-container-max-width: var(--clay-container-width-xl);
   }
   .abs {
     position: absolute;
@@ -113,19 +128,19 @@
 }
 @layer utilities {
   .gap-xs {
-    gap: 0.25rem;
+    gap: var(--clay-gap-xs);
   }
   .gap-sm {
-    gap: 0.5rem;
+    gap: var(--clay-gap-sm);
   }
   .gap-md {
-    gap: 1rem;
+    gap: var(--clay-gap-md);
   }
   .gap-lg {
-    gap: 2rem;
+    gap: var(--clay-gap-lg);
   }
   .gap-xl {
-    gap: 4rem;
+    gap: var(--clay-gap-xl);
   }
   .row.center-x {
     justify-content: center;
@@ -402,19 +417,19 @@
   }
   @media (min-width: 640px) {
     .sm\:gap-xs {
-      gap: 0.25rem;
+      gap: var(--clay-gap-xs);
     }
     .sm\:gap-sm {
-      gap: 0.5rem;
+      gap: var(--clay-gap-sm);
     }
     .sm\:gap-md {
-      gap: 1rem;
+      gap: var(--clay-gap-md);
     }
     .sm\:gap-lg {
-      gap: 2rem;
+      gap: var(--clay-gap-lg);
     }
     .sm\:gap-xl {
-      gap: 4rem;
+      gap: var(--clay-gap-xl);
     }
     .row.sm\:center-x {
       justify-content: center;
@@ -692,19 +707,19 @@
   }
   @media (min-width: 768px) {
     .md\:gap-xs {
-      gap: 0.25rem;
+      gap: var(--clay-gap-xs);
     }
     .md\:gap-sm {
-      gap: 0.5rem;
+      gap: var(--clay-gap-sm);
     }
     .md\:gap-md {
-      gap: 1rem;
+      gap: var(--clay-gap-md);
     }
     .md\:gap-lg {
-      gap: 2rem;
+      gap: var(--clay-gap-lg);
     }
     .md\:gap-xl {
-      gap: 4rem;
+      gap: var(--clay-gap-xl);
     }
     .row.md\:center-x {
       justify-content: center;
@@ -982,19 +997,19 @@
   }
   @media (min-width: 1024px) {
     .lg\:gap-xs {
-      gap: 0.25rem;
+      gap: var(--clay-gap-xs);
     }
     .lg\:gap-sm {
-      gap: 0.5rem;
+      gap: var(--clay-gap-sm);
     }
     .lg\:gap-md {
-      gap: 1rem;
+      gap: var(--clay-gap-md);
     }
     .lg\:gap-lg {
-      gap: 2rem;
+      gap: var(--clay-gap-lg);
     }
     .lg\:gap-xl {
-      gap: 4rem;
+      gap: var(--clay-gap-xl);
     }
     .row.lg\:center-x {
       justify-content: center;
@@ -1272,19 +1287,19 @@
   }
   @media (min-width: 1280px) {
     .xl\:gap-xs {
-      gap: 0.25rem;
+      gap: var(--clay-gap-xs);
     }
     .xl\:gap-sm {
-      gap: 0.5rem;
+      gap: var(--clay-gap-sm);
     }
     .xl\:gap-md {
-      gap: 1rem;
+      gap: var(--clay-gap-md);
     }
     .xl\:gap-lg {
-      gap: 2rem;
+      gap: var(--clay-gap-lg);
     }
     .xl\:gap-xl {
-      gap: 4rem;
+      gap: var(--clay-gap-xl);
     }
     .row.xl\:center-x {
       justify-content: center;
@@ -1562,19 +1577,19 @@
   }
   @container (min-width: 320px) {
     .cq-xs\:gap-xs {
-      gap: 0.25rem;
+      gap: var(--clay-gap-xs);
     }
     .cq-xs\:gap-sm {
-      gap: 0.5rem;
+      gap: var(--clay-gap-sm);
     }
     .cq-xs\:gap-md {
-      gap: 1rem;
+      gap: var(--clay-gap-md);
     }
     .cq-xs\:gap-lg {
-      gap: 2rem;
+      gap: var(--clay-gap-lg);
     }
     .cq-xs\:gap-xl {
-      gap: 4rem;
+      gap: var(--clay-gap-xl);
     }
     .row.cq-xs\:center-x {
       justify-content: center;
@@ -1852,19 +1867,19 @@
   }
   @container (min-width: 480px) {
     .cq-sm\:gap-xs {
-      gap: 0.25rem;
+      gap: var(--clay-gap-xs);
     }
     .cq-sm\:gap-sm {
-      gap: 0.5rem;
+      gap: var(--clay-gap-sm);
     }
     .cq-sm\:gap-md {
-      gap: 1rem;
+      gap: var(--clay-gap-md);
     }
     .cq-sm\:gap-lg {
-      gap: 2rem;
+      gap: var(--clay-gap-lg);
     }
     .cq-sm\:gap-xl {
-      gap: 4rem;
+      gap: var(--clay-gap-xl);
     }
     .row.cq-sm\:center-x {
       justify-content: center;
@@ -2142,19 +2157,19 @@
   }
   @container (min-width: 640px) {
     .cq-md\:gap-xs {
-      gap: 0.25rem;
+      gap: var(--clay-gap-xs);
     }
     .cq-md\:gap-sm {
-      gap: 0.5rem;
+      gap: var(--clay-gap-sm);
     }
     .cq-md\:gap-md {
-      gap: 1rem;
+      gap: var(--clay-gap-md);
     }
     .cq-md\:gap-lg {
-      gap: 2rem;
+      gap: var(--clay-gap-lg);
     }
     .cq-md\:gap-xl {
-      gap: 4rem;
+      gap: var(--clay-gap-xl);
     }
     .row.cq-md\:center-x {
       justify-content: center;
@@ -2432,19 +2447,19 @@
   }
   @container (min-width: 800px) {
     .cq-lg\:gap-xs {
-      gap: 0.25rem;
+      gap: var(--clay-gap-xs);
     }
     .cq-lg\:gap-sm {
-      gap: 0.5rem;
+      gap: var(--clay-gap-sm);
     }
     .cq-lg\:gap-md {
-      gap: 1rem;
+      gap: var(--clay-gap-md);
     }
     .cq-lg\:gap-lg {
-      gap: 2rem;
+      gap: var(--clay-gap-lg);
     }
     .cq-lg\:gap-xl {
-      gap: 4rem;
+      gap: var(--clay-gap-xl);
     }
     .row.cq-lg\:center-x {
       justify-content: center;
