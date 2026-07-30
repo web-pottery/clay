@@ -1,4 +1,3 @@
-@use "sass:map";
 @use "variables" as *;
 @use "mixins" as *;
 
@@ -11,7 +10,7 @@
 // Bleed only applies to direct children of `.page` — grid placement doesn't reach descendants.
 @mixin base {
   .page {
-    --clay-gutter: #{map.get($spacing, "md")};
+    --clay-gutter: var(--clay-gap-md);
     --clay-max: 100%;
     display: grid;
     grid-template-columns:
@@ -38,19 +37,19 @@
 
   @include respond-to("sm") {
     .page {
-      --clay-gutter: #{map.get($spacing, "lg")};
+      --clay-gutter: var(--clay-gap-lg);
     }
   }
 
   @include respond-to("lg") {
     .page {
-      --clay-gutter: #{map.get($spacing, "xl")};
+      --clay-gutter: var(--clay-gap-xl);
     }
   }
 
   @each $name, $width in $pages {
     .page-#{$name} {
-      --clay-max: #{$width};
+      --clay-max: var(--clay-page-#{$name});
     }
   }
 }

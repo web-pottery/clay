@@ -1,0 +1,22 @@
+@use "variables" as *;
+
+// Runtime-configurable tokens. Override in your own CSS to retheme without rebuilding:
+//   :root {
+//     --clay-gap-md: 1.5rem;
+//     --clay-page-md: 960px;
+//   }
+//
+// Breakpoints are NOT exposed here — browsers don't support CSS vars in
+// `@media`/`@container` queries. Override `$breakpoints` / `$cq-breakpoints`
+// at Sass compile time instead.
+@mixin tokens {
+  :root {
+    @each $name, $value in $gap-scale {
+      --clay-gap-#{$name}: #{$value};
+    }
+
+    @each $name, $value in $pages {
+      --clay-page-#{$name}: #{$value};
+    }
+  }
+}
