@@ -133,6 +133,8 @@ Context-independent: `.between` (`justify-content: space-between`) · `.stretch`
 | `.full` | fills main axis. row→width, col→height, grid→width (compound only) |
 | `.w-full` / `.w-auto` | flat width |
 | `.h-full` / `.h-auto` / `.h-screen` | flat height (`100svh`) |
+| `.w-fit` / `.w-max` / `.w-min` | intrinsic width (hug content) |
+| `.h-fit` / `.h-max` / `.h-min` | intrinsic height (hug content) |
 
 ### Grid columns
 
