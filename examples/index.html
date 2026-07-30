@@ -65,6 +65,44 @@
       font-size: 0.85rem;
     }
     section { margin-bottom: 2rem; }
+    .layer-base {
+      background: #4a6fa5;
+      color: white;
+      border-radius: 4px;
+      padding: 2rem;
+      font-size: 0.85rem;
+      min-width: 260px;
+    }
+    .layer-top {
+      background: rgb(26 26 46 / 85%);
+      color: white;
+      border-radius: 4px;
+      padding: 0.4rem 0.75rem;
+      font-size: 0.8rem;
+    }
+    .frame {
+      background: #eef1f5;
+      border: 1px dashed #b8c2cf;
+      border-radius: 4px;
+    }
+    .long-text {
+      background: #4a6fa5;
+      color: white;
+      padding: 0.75rem 1rem;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      white-space: nowrap;
+    }
+    .cq-card {
+      background: white;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      padding: 1rem;
+    }
+    .themed {
+      --clay-gap-md: 3rem;
+      --clay-page-sm: 400px;
+    }
   </style>
 </head>
 <body>
@@ -218,12 +256,29 @@
     </div>
   </div>
 
-  <h3>Self alignment <code>.self-end</code> on middle item</h3>
+  <h3>Start-aligned <code>.row .start-y</code> / <code>.col .start-x</code></h3>
+  <p class="note"><code>.row</code> centers children on the cross axis by default — <code>.start-y</code> opts out.</p>
   <div class="demo">
-    <div class="row gap-md" style="height: 100px;">
-      <div class="box">Default</div>
+    <div class="row start-y gap-md">
+      <div class="tall-box">Tall</div>
+      <div class="short-box">Top-aligned</div>
+      <div class="short-box">Top-aligned</div>
+    </div>
+  </div>
+  <div class="demo">
+    <div class="col start-x gap-sm">
+      <div class="box">Left</div>
+      <div class="box">Hugged</div>
+    </div>
+  </div>
+
+  <h3>Self alignment <code>.self-start</code> / <code>.self-center</code> / <code>.self-end</code></h3>
+  <div class="demo">
+    <div class="row stretch gap-md" style="height: 100px;">
+      <div class="box self-start">self-start</div>
+      <div class="box self-center">self-center</div>
       <div class="box self-end">self-end</div>
-      <div class="box">Default</div>
+      <div class="box-alt">stretch (default here)</div>
     </div>
   </div>
 </section>
@@ -257,6 +312,68 @@
       <div class="box-alt grow-2">2</div>
       <div class="box grow-3">3</div>
     </div>
+  </div>
+
+  <h3><code>.shrink-0</code> — refuse to shrink below content size</h3>
+  <p class="note">Left item shrinks and clips, right item keeps its natural width.</p>
+  <div class="demo" style="max-width: 340px;">
+    <div class="row gap-md">
+      <div class="long-text clip">shrinks — this text gets cut off</div>
+      <div class="box-alt shrink-0">shrink-0</div>
+    </div>
+  </div>
+
+  <h3><code>.grow-0</code> — opt back out at a breakpoint</h3>
+  <p class="note"><code>.grow .lg:grow-0</code> — grows below <code>lg</code>, natural width above.</p>
+  <div class="demo">
+    <div class="row gap-md">
+      <div class="box grow lg:grow-0">grow → grow-0 at lg</div>
+      <div class="box-alt">Fixed</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<h2>Width &amp; Height</h2>
+<!-- ============================================ -->
+
+<section>
+  <h3>Context-aware <code>.full</code></h3>
+  <p class="note">Fills the main axis: <code>.row.full</code> → width, <code>.col.full</code> → height. Compound only — standalone <code>.full</code> does nothing.</p>
+  <div class="demo frame" style="height: 120px;">
+    <div class="col full between gap-sm">
+      <div class="box">Top</div>
+      <div class="box">Bottom (col.full fills height)</div>
+    </div>
+  </div>
+
+  <h3>Flat <code>.w-full</code> / <code>.h-full</code></h3>
+  <p class="note">For non-primitive elements — cards, images, anything that isn't a row/col/grid.</p>
+  <div class="demo">
+    <div class="box w-full">w-full</div>
+  </div>
+
+  <h3>Responsive <code>.w-full .md:w-auto</code></h3>
+  <div class="demo">
+    <div class="row">
+      <div class="box w-full md:w-auto">Full width on mobile, hugging from md up</div>
+    </div>
+  </div>
+
+  <h3>Intrinsic sizing <code>.w-fit</code> / <code>.w-max</code> / <code>.w-min</code></h3>
+  <p class="note"><code>fit-content</code> hugs but caps at the container · <code>max-content</code> is the widest natural size · <code>min-content</code> is the narrowest wrappable size.</p>
+  <div class="demo" style="max-width: 360px;">
+    <div class="col gap-sm">
+      <div class="box w-fit" style="white-space: normal;">w-fit — hugs content, capped at container width even for long text like this</div>
+      <div class="box w-max">w-max — never wraps</div>
+      <div class="box w-min" style="white-space: normal;">w-min narrowest possible</div>
+    </div>
+  </div>
+
+  <h3><code>.h-screen</code> (<code>100svh</code>)</h3>
+  <p class="note">Small viewport height — accounts for mobile browser UI bars. Not rendered here to keep the page readable: <code>&lt;div class="h-screen"&gt;</code>.</p>
+  <div class="demo">
+    <div class="box h-fit">h-fit — hugs its own content</div>
   </div>
 </section>
 
@@ -307,21 +424,317 @@
 </section>
 
 <!-- ============================================ -->
-<h2>Container</h2>
+<h2>Intrinsic Grids (No Breakpoints)</h2>
 <!-- ============================================ -->
 
 <section>
-  <h3><code>.container .container-sm</code> (768px)</h3>
-  <div class="demo" style="padding: 0; background: #eee;">
-    <div class="container container-sm" style="background: white; padding: 1rem;">
-      Centered, max 768px wide, with responsive padding.
+  <h3><code>.grid .fit .gap-md</code> — auto-fit</h3>
+  <p class="note">Columns wrap on their own. Threshold is <code>--clay-min-col-size</code> (default 16rem). With <code>auto-fit</code>, leftover tracks collapse and items stretch to fill the row.</p>
+  <div class="demo">
+    <div class="grid fit gap-md">
+      <div class="demo-grid-item">One</div>
+      <div class="demo-grid-item">Two</div>
+      <div class="demo-grid-item">Three</div>
+      <div class="demo-grid-item">Four</div>
+      <div class="demo-grid-item">Five</div>
     </div>
   </div>
 
-  <h3><code>.container .container-md</code> (1024px)</h3>
+  <h3><code>.grid .fill</code> — auto-fill</h3>
+  <p class="note">Same, but empty tracks are kept — items stay at the column width instead of stretching.</p>
+  <div class="demo">
+    <div class="grid fill gap-md">
+      <div class="demo-grid-item">One</div>
+      <div class="demo-grid-item">Two</div>
+    </div>
+  </div>
+
+  <h3>Tuned threshold <code>--clay-min-col-size: 8rem</code></h3>
+  <div class="demo">
+    <div class="grid fit gap-sm" style="--clay-min-col-size: 8rem;">
+      <div class="demo-grid-item">1</div>
+      <div class="demo-grid-item">2</div>
+      <div class="demo-grid-item">3</div>
+      <div class="demo-grid-item">4</div>
+      <div class="demo-grid-item">5</div>
+      <div class="demo-grid-item">6</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<h2>Stack (Z-Axis)</h2>
+<!-- ============================================ -->
+
+<section>
+  <h3>Basic overlap <code>.stack</code></h3>
+  <p class="note">All children share one grid cell; the stack sizes to the largest child. No <code>position</code> needed.</p>
+  <div class="demo">
+    <div class="stack w-fit">
+      <div class="layer-base">Base layer sets the size</div>
+      <div class="layer-top">Overlaid</div>
+    </div>
+  </div>
+
+  <h3>Positioned layers <code>.stack .center-x .center-y</code></h3>
+  <p class="note">Alignment classes are grid-aware, so they position every layer at once.</p>
+  <div class="demo">
+    <div class="stack center-x center-y w-fit">
+      <div class="layer-base">Centered overlay</div>
+      <div class="layer-top">Badge</div>
+    </div>
+  </div>
+
+  <h3>Per-layer placement <code>.self-end</code></h3>
+  <div class="demo">
+    <div class="stack end-x w-fit">
+      <div class="layer-base">Corner badge pattern</div>
+      <div class="layer-top self-end">bottom-right</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<h2>Page (Centered Pane + Bleed)</h2>
+<!-- ============================================ -->
+
+<section>
+  <h3><code>.page .page-sm</code> (768px)</h3>
+  <p class="note">A 3-track grid — <code>gutter | content | gutter</code>. Children land in the content column. Gutters scale with the viewport (1rem → 2rem at sm → 4rem at lg).</p>
   <div class="demo" style="padding: 0; background: #eee;">
-    <div class="container container-md" style="background: white; padding: 1rem;">
-      Centered, max 1024px wide.
+    <div class="page page-sm">
+      <div class="box" style="white-space: normal;">Centered, max 768px wide, with responsive gutters.</div>
+    </div>
+  </div>
+
+  <h3><code>.page .page-md</code> (1024px)</h3>
+  <div class="demo" style="padding: 0; background: #eee;">
+    <div class="page page-md">
+      <div class="box" style="white-space: normal;">Centered, max 1024px wide.</div>
+    </div>
+  </div>
+
+  <h3>Bleed <code>.bleed</code> / <code>.bleed-left</code> / <code>.bleed-right</code></h3>
+  <p class="note">Direct children of <code>.page</code> only — grid placement doesn't reach descendants.</p>
+  <div class="demo" style="padding: 0; background: #eee;">
+    <div class="page page-xs col gap-sm">
+      <div class="box">Constrained</div>
+      <div class="box-alt bleed">.bleed — edge to edge</div>
+      <div class="box-alt bleed-left">.bleed-left</div>
+      <div class="box-alt bleed-right">.bleed-right</div>
+      <div class="box">Constrained again</div>
+    </div>
+  </div>
+
+  <h3>Ad-hoc width and gutter <code>--clay-max</code> / <code>--clay-gutter</code></h3>
+  <div class="demo" style="padding: 0; background: #eee;">
+    <div class="page" style="--clay-max: 320px; --clay-gutter: 0;">
+      <div class="box" style="white-space: normal;">max 320px, no gutter</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<h2>Overflow</h2>
+<!-- ============================================ -->
+
+<section>
+  <h3><code>.clip</code> — hide overflowing content</h3>
+  <div class="demo" style="max-width: 300px;">
+    <div class="box clip" style="text-overflow: ellipsis;">
+      A very long single line of text that gets clipped instead of escaping the box
+    </div>
+  </div>
+
+  <h3><code>.scroll-x</code> — horizontal scroll strip</h3>
+  <div class="demo" style="max-width: 300px;">
+    <div class="row gap-sm scroll-x">
+      <div class="box shrink-0">Alpha</div>
+      <div class="box shrink-0">Bravo</div>
+      <div class="box shrink-0">Charlie</div>
+      <div class="box shrink-0">Delta</div>
+      <div class="box shrink-0">Echo</div>
+    </div>
+  </div>
+
+  <h3><code>.scroll-y</code> — vertical scroll pane</h3>
+  <div class="demo">
+    <div class="col gap-sm scroll-y" style="height: 120px;">
+      <div class="box">Row 1</div>
+      <div class="box">Row 2</div>
+      <div class="box">Row 3</div>
+      <div class="box">Row 4</div>
+      <div class="box">Row 5</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<h2>Positioning</h2>
+<!-- ============================================ -->
+
+<section>
+  <h3><code>.center</code> — standalone centering</h3>
+  <p class="note">Grid + <code>place-content: center</code>. No layout primitive needed.</p>
+  <div class="demo">
+    <div class="frame center" style="height: 120px;">
+      <div class="box">Centered both axes</div>
+    </div>
+  </div>
+
+  <h3><code>.rel</code> + <code>.abs.center</code></h3>
+  <div class="demo">
+    <div class="frame rel" style="height: 120px;">
+      <div class="box abs center">Absolutely centered</div>
+    </div>
+  </div>
+
+  <h3>Insets <code>.abs .inset-top .inset-right</code></h3>
+  <div class="demo">
+    <div class="frame rel" style="height: 140px;">
+      <div class="box-alt abs inset-top inset-left">top-left</div>
+      <div class="box-alt abs inset-top inset-right">top-right</div>
+      <div class="box-alt abs inset-bottom inset-left">bottom-left</div>
+      <div class="box-alt abs inset-bottom inset-right">bottom-right</div>
+    </div>
+  </div>
+
+  <h3><code>.abs .inset</code> — pin all four edges</h3>
+  <div class="demo">
+    <div class="frame rel" style="height: 100px;">
+      <div class="abs inset center" style="background: rgb(74 111 165 / 25%); border-radius: 4px;">
+        <div class="box">Overlay fills parent</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<h2>Visibility</h2>
+<!-- ============================================ -->
+
+<section>
+  <h3><code>.hide</code> / <code>.show</code></h3>
+  <p class="note"><code>.show</code> is <code>display: revert-layer</code> — it restores the primitive's own display value instead of forcing <code>block</code>.</p>
+  <div class="demo">
+    <div class="col gap-sm">
+      <div class="box">Always visible</div>
+      <div class="box hide md:show">Hidden below md, visible from md up</div>
+      <div class="box-alt md:hide">Visible below md, hidden from md up</div>
+    </div>
+  </div>
+
+  <h3>Preserving a primitive: <code>.row .hide .md:show</code></h3>
+  <p class="note">From md up this is a flex row again, not a block.</p>
+  <div class="demo">
+    <nav class="row gap-sm hide md:show">
+      <div class="box-alt">Home</div>
+      <div class="box-alt">About</div>
+      <div class="box-alt">Contact</div>
+    </nav>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<h2>Aspect Ratio</h2>
+<!-- ============================================ -->
+
+<section>
+  <h3><code>.aspect-square</code> / <code>.aspect-video</code> / <code>.aspect-photo</code></h3>
+  <p class="note">Reserves space before content loads — prevents layout shift for images and embeds.</p>
+  <div class="demo">
+    <div class="grid cols-3 gap-md">
+      <div class="demo-grid-item aspect-square center">1 / 1</div>
+      <div class="demo-grid-item aspect-video center">16 / 9</div>
+      <div class="demo-grid-item aspect-photo center">4 / 3</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<h2>Container Queries</h2>
+<!-- ============================================ -->
+
+<section>
+  <p class="note">Mark a wrapper with <code>.cq</code>, then use <code>cq-xs:</code> (320px) · <code>cq-sm:</code> (480px) · <code>cq-md:</code> (640px) · <code>cq-lg:</code> (800px). These resolve against the nearest query-container ancestor, not the viewport.</p>
+
+  <h3>Same component, two widths</h3>
+  <p class="note">Identical markup — the card switches from stacked to side-by-side based on <em>its own</em> width, so the narrow column stays stacked no matter how wide the window is.</p>
+  <div class="demo">
+    <div class="grid cols-12 gap-md">
+      <div class="cq col-span-4">
+        <div class="cq-card grid gap-sm cq-sm:cols-3">
+          <div class="demo-grid-item center">Media</div>
+          <div class="col center-y gap-xs cq-sm:col-span-2">
+            <strong>Narrow container</strong>
+            <span style="color: #777; font-size: 0.85rem;">Stays stacked.</span>
+          </div>
+        </div>
+      </div>
+      <div class="cq col-span-8">
+        <div class="cq-card grid gap-sm cq-sm:cols-3">
+          <div class="demo-grid-item center">Media</div>
+          <div class="col center-y gap-xs cq-sm:col-span-2">
+            <strong>Wide container</strong>
+            <span style="color: #777; font-size: 0.85rem;">Side-by-side past 480px of container width.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h3>Container-driven grid <code>.cols-1 .cq-sm:cols-2 .cq-md:cols-4</code></h3>
+  <p class="note">Resize the browser — the grid reacts to the wrapper's width, which here is 60% of the demo box.</p>
+  <div class="demo">
+    <div class="cq" style="width: 60%; outline: 1px dashed #b8c2cf;">
+      <div class="grid cols-1 cq-sm:cols-2 cq-md:cols-4 gap-sm">
+        <div class="demo-grid-item">One</div>
+        <div class="demo-grid-item">Two</div>
+        <div class="demo-grid-item">Three</div>
+        <div class="demo-grid-item">Four</div>
+      </div>
+    </div>
+  </div>
+
+  <h3><code>.cq-2d</code> — width and height queries</h3>
+  <p class="note">Needs an explicit height, otherwise height queries silently fail. Default to <code>.cq</code> unless height matters.</p>
+  <div class="demo">
+    <div class="cq-2d" style="height: 100px;">
+      <div class="row cq-sm:gap-xl gap-xs">
+        <div class="box">A</div>
+        <div class="box">B</div>
+        <div class="box">C</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<h2>Theming (CSS Variables)</h2>
+<!-- ============================================ -->
+
+<section>
+  <h3>Runtime override, local scope</h3>
+  <p class="note">Gap and page scales are CSS custom properties, so they can be retuned per subtree without rebuilding Sass. Breakpoints can't — browsers don't accept CSS variables in <code>@media</code>/<code>@container</code> queries, so those stay Sass-only.</p>
+  <div class="demo">
+    <div class="row gap-md">
+      <div class="box">Default</div>
+      <div class="box">gap-md</div>
+      <div class="box">= 1rem</div>
+    </div>
+  </div>
+  <div class="demo themed">
+    <p class="note"><code>--clay-gap-md: 3rem</code> on this wrapper</p>
+    <div class="row gap-md">
+      <div class="box">Same</div>
+      <div class="box">classes</div>
+      <div class="box">wider gap</div>
+    </div>
+  </div>
+  <div class="demo themed" style="padding: 0; background: #eee;">
+    <p class="note" style="padding: 1rem 1rem 0;"><code>--clay-page-sm: 400px</code> on this wrapper</p>
+    <div class="page page-sm">
+      <div class="box" style="white-space: normal;">.page-sm now caps at 400px</div>
     </div>
   </div>
 </section>
@@ -406,6 +819,21 @@
         <strong>Card Title</strong>
         <span style="color: #777; font-size: 0.85rem;">Description text goes here.</span>
       </div>
+    </div>
+  </div>
+
+  <h3>Hero pattern: <code>.page</code> + <code>.bleed</code> + <code>.stack</code></h3>
+  <p class="note">Full-bleed hero with a text layer over it, then constrained content below.</p>
+  <div class="demo" style="padding: 0; background: #eee;">
+    <div class="page page-sm col gap-md">
+      <div class="bleed stack center-x center-y">
+        <div class="aspect-video w-full" style="background: linear-gradient(135deg, #2a3d5c, #6b8cae);"></div>
+        <div class="col center-x gap-xs" style="color: white; text-align: center;">
+          <strong style="font-size: 1.5rem;">Hero headline</strong>
+          <span style="font-size: 0.9rem;">Layered with <code style="background: rgb(255 255 255 / 20%); color: white;">.stack</code>, no absolute positioning</span>
+        </div>
+      </div>
+      <p style="font-size: 0.9rem; color: #555;">Content back inside the constrained content column.</p>
     </div>
   </div>
 
