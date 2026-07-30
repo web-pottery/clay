@@ -136,7 +136,19 @@ Context-independent: `.between` (`justify-content: space-between`) · `.stretch`
 
 ### Grid columns
 
-`.cols-1` … `.cols-12` · `.col-span-1` … `.col-span-12` · `.col-start-1` … `.col-start-13`
+Parent: `.cols-1` … `.cols-12` (track count)
+
+Child: `.span-1` … `.span-12` (tracks spanned) · `.from-1` … `.from-13` (start line)
+
+```html
+<div class="grid cols-12 gap-md">
+  <div class="span-8">span 8</div>
+  <div class="col gap-sm span-4">a flex column spanning 4</div>
+  <div class="from-9 span-4">columns 9–12</div>
+</div>
+```
+
+Child utilities deliberately avoid a `col-` prefix — `.col` is the flex column primitive, so `.col.col-span-4` would read as one system when it's two. `.from-*` rather than `.start-*` keeps clear of the `.start-x` / `.start-y` alignment pair.
 
 ### Row
 

@@ -22,11 +22,14 @@
     @include utility("cols-#{$i}", (grid-template-columns: repeat(#{$i}, minmax(0, 1fr))), $prefix);
   }
 
+  // Child-side placement. Deliberately not `col-*` — `.col` is the flex column
+  // primitive, and `.col.col-span-4` reads as one system when it's two.
   @for $i from 1 through $grid-columns {
-    @include utility("col-span-#{$i}", (grid-column: span #{$i} / span #{$i}), $prefix);
+    @include utility("span-#{$i}", (grid-column: span #{$i} / span #{$i}), $prefix);
   }
 
+  // `from-*` over `start-*` to keep clear of the `.start-x` / `.start-y` alignment pair.
   @for $i from 1 through ($grid-columns + 1) {
-    @include utility("col-start-#{$i}", (grid-column-start: #{$i}), $prefix);
+    @include utility("from-#{$i}", (grid-column-start: #{$i}), $prefix);
   }
 }

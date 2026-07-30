@@ -323,79 +323,79 @@
   .cols-12 {
     grid-template-columns: repeat(12, minmax(0, 1fr));
   }
-  .col-span-1 {
+  .span-1 {
     grid-column: span 1/span 1;
   }
-  .col-span-2 {
+  .span-2 {
     grid-column: span 2/span 2;
   }
-  .col-span-3 {
+  .span-3 {
     grid-column: span 3/span 3;
   }
-  .col-span-4 {
+  .span-4 {
     grid-column: span 4/span 4;
   }
-  .col-span-5 {
+  .span-5 {
     grid-column: span 5/span 5;
   }
-  .col-span-6 {
+  .span-6 {
     grid-column: span 6/span 6;
   }
-  .col-span-7 {
+  .span-7 {
     grid-column: span 7/span 7;
   }
-  .col-span-8 {
+  .span-8 {
     grid-column: span 8/span 8;
   }
-  .col-span-9 {
+  .span-9 {
     grid-column: span 9/span 9;
   }
-  .col-span-10 {
+  .span-10 {
     grid-column: span 10/span 10;
   }
-  .col-span-11 {
+  .span-11 {
     grid-column: span 11/span 11;
   }
-  .col-span-12 {
+  .span-12 {
     grid-column: span 12/span 12;
   }
-  .col-start-1 {
+  .from-1 {
     grid-column-start: 1;
   }
-  .col-start-2 {
+  .from-2 {
     grid-column-start: 2;
   }
-  .col-start-3 {
+  .from-3 {
     grid-column-start: 3;
   }
-  .col-start-4 {
+  .from-4 {
     grid-column-start: 4;
   }
-  .col-start-5 {
+  .from-5 {
     grid-column-start: 5;
   }
-  .col-start-6 {
+  .from-6 {
     grid-column-start: 6;
   }
-  .col-start-7 {
+  .from-7 {
     grid-column-start: 7;
   }
-  .col-start-8 {
+  .from-8 {
     grid-column-start: 8;
   }
-  .col-start-9 {
+  .from-9 {
     grid-column-start: 9;
   }
-  .col-start-10 {
+  .from-10 {
     grid-column-start: 10;
   }
-  .col-start-11 {
+  .from-11 {
     grid-column-start: 11;
   }
-  .col-start-12 {
+  .from-12 {
     grid-column-start: 12;
   }
-  .col-start-13 {
+  .from-13 {
     grid-column-start: 13;
   }
   .wrap {
@@ -630,79 +630,79 @@
     .sm\:cols-12 {
       grid-template-columns: repeat(12, minmax(0, 1fr));
     }
-    .sm\:col-span-1 {
+    .sm\:span-1 {
       grid-column: span 1/span 1;
     }
-    .sm\:col-span-2 {
+    .sm\:span-2 {
       grid-column: span 2/span 2;
     }
-    .sm\:col-span-3 {
+    .sm\:span-3 {
       grid-column: span 3/span 3;
     }
-    .sm\:col-span-4 {
+    .sm\:span-4 {
       grid-column: span 4/span 4;
     }
-    .sm\:col-span-5 {
+    .sm\:span-5 {
       grid-column: span 5/span 5;
     }
-    .sm\:col-span-6 {
+    .sm\:span-6 {
       grid-column: span 6/span 6;
     }
-    .sm\:col-span-7 {
+    .sm\:span-7 {
       grid-column: span 7/span 7;
     }
-    .sm\:col-span-8 {
+    .sm\:span-8 {
       grid-column: span 8/span 8;
     }
-    .sm\:col-span-9 {
+    .sm\:span-9 {
       grid-column: span 9/span 9;
     }
-    .sm\:col-span-10 {
+    .sm\:span-10 {
       grid-column: span 10/span 10;
     }
-    .sm\:col-span-11 {
+    .sm\:span-11 {
       grid-column: span 11/span 11;
     }
-    .sm\:col-span-12 {
+    .sm\:span-12 {
       grid-column: span 12/span 12;
     }
-    .sm\:col-start-1 {
+    .sm\:from-1 {
       grid-column-start: 1;
     }
-    .sm\:col-start-2 {
+    .sm\:from-2 {
       grid-column-start: 2;
     }
-    .sm\:col-start-3 {
+    .sm\:from-3 {
       grid-column-start: 3;
     }
-    .sm\:col-start-4 {
+    .sm\:from-4 {
       grid-column-start: 4;
     }
-    .sm\:col-start-5 {
+    .sm\:from-5 {
       grid-column-start: 5;
     }
-    .sm\:col-start-6 {
+    .sm\:from-6 {
       grid-column-start: 6;
     }
-    .sm\:col-start-7 {
+    .sm\:from-7 {
       grid-column-start: 7;
     }
-    .sm\:col-start-8 {
+    .sm\:from-8 {
       grid-column-start: 8;
     }
-    .sm\:col-start-9 {
+    .sm\:from-9 {
       grid-column-start: 9;
     }
-    .sm\:col-start-10 {
+    .sm\:from-10 {
       grid-column-start: 10;
     }
-    .sm\:col-start-11 {
+    .sm\:from-11 {
       grid-column-start: 11;
     }
-    .sm\:col-start-12 {
+    .sm\:from-12 {
       grid-column-start: 12;
     }
-    .sm\:col-start-13 {
+    .sm\:from-13 {
       grid-column-start: 13;
     }
     .sm\:wrap {
@@ -938,79 +938,79 @@
     .md\:cols-12 {
       grid-template-columns: repeat(12, minmax(0, 1fr));
     }
-    .md\:col-span-1 {
+    .md\:span-1 {
       grid-column: span 1/span 1;
     }
-    .md\:col-span-2 {
+    .md\:span-2 {
       grid-column: span 2/span 2;
     }
-    .md\:col-span-3 {
+    .md\:span-3 {
       grid-column: span 3/span 3;
     }
-    .md\:col-span-4 {
+    .md\:span-4 {
       grid-column: span 4/span 4;
     }
-    .md\:col-span-5 {
+    .md\:span-5 {
       grid-column: span 5/span 5;
     }
-    .md\:col-span-6 {
+    .md\:span-6 {
       grid-column: span 6/span 6;
     }
-    .md\:col-span-7 {
+    .md\:span-7 {
       grid-column: span 7/span 7;
     }
-    .md\:col-span-8 {
+    .md\:span-8 {
       grid-column: span 8/span 8;
     }
-    .md\:col-span-9 {
+    .md\:span-9 {
       grid-column: span 9/span 9;
     }
-    .md\:col-span-10 {
+    .md\:span-10 {
       grid-column: span 10/span 10;
     }
-    .md\:col-span-11 {
+    .md\:span-11 {
       grid-column: span 11/span 11;
     }
-    .md\:col-span-12 {
+    .md\:span-12 {
       grid-column: span 12/span 12;
     }
-    .md\:col-start-1 {
+    .md\:from-1 {
       grid-column-start: 1;
     }
-    .md\:col-start-2 {
+    .md\:from-2 {
       grid-column-start: 2;
     }
-    .md\:col-start-3 {
+    .md\:from-3 {
       grid-column-start: 3;
     }
-    .md\:col-start-4 {
+    .md\:from-4 {
       grid-column-start: 4;
     }
-    .md\:col-start-5 {
+    .md\:from-5 {
       grid-column-start: 5;
     }
-    .md\:col-start-6 {
+    .md\:from-6 {
       grid-column-start: 6;
     }
-    .md\:col-start-7 {
+    .md\:from-7 {
       grid-column-start: 7;
     }
-    .md\:col-start-8 {
+    .md\:from-8 {
       grid-column-start: 8;
     }
-    .md\:col-start-9 {
+    .md\:from-9 {
       grid-column-start: 9;
     }
-    .md\:col-start-10 {
+    .md\:from-10 {
       grid-column-start: 10;
     }
-    .md\:col-start-11 {
+    .md\:from-11 {
       grid-column-start: 11;
     }
-    .md\:col-start-12 {
+    .md\:from-12 {
       grid-column-start: 12;
     }
-    .md\:col-start-13 {
+    .md\:from-13 {
       grid-column-start: 13;
     }
     .md\:wrap {
@@ -1246,79 +1246,79 @@
     .lg\:cols-12 {
       grid-template-columns: repeat(12, minmax(0, 1fr));
     }
-    .lg\:col-span-1 {
+    .lg\:span-1 {
       grid-column: span 1/span 1;
     }
-    .lg\:col-span-2 {
+    .lg\:span-2 {
       grid-column: span 2/span 2;
     }
-    .lg\:col-span-3 {
+    .lg\:span-3 {
       grid-column: span 3/span 3;
     }
-    .lg\:col-span-4 {
+    .lg\:span-4 {
       grid-column: span 4/span 4;
     }
-    .lg\:col-span-5 {
+    .lg\:span-5 {
       grid-column: span 5/span 5;
     }
-    .lg\:col-span-6 {
+    .lg\:span-6 {
       grid-column: span 6/span 6;
     }
-    .lg\:col-span-7 {
+    .lg\:span-7 {
       grid-column: span 7/span 7;
     }
-    .lg\:col-span-8 {
+    .lg\:span-8 {
       grid-column: span 8/span 8;
     }
-    .lg\:col-span-9 {
+    .lg\:span-9 {
       grid-column: span 9/span 9;
     }
-    .lg\:col-span-10 {
+    .lg\:span-10 {
       grid-column: span 10/span 10;
     }
-    .lg\:col-span-11 {
+    .lg\:span-11 {
       grid-column: span 11/span 11;
     }
-    .lg\:col-span-12 {
+    .lg\:span-12 {
       grid-column: span 12/span 12;
     }
-    .lg\:col-start-1 {
+    .lg\:from-1 {
       grid-column-start: 1;
     }
-    .lg\:col-start-2 {
+    .lg\:from-2 {
       grid-column-start: 2;
     }
-    .lg\:col-start-3 {
+    .lg\:from-3 {
       grid-column-start: 3;
     }
-    .lg\:col-start-4 {
+    .lg\:from-4 {
       grid-column-start: 4;
     }
-    .lg\:col-start-5 {
+    .lg\:from-5 {
       grid-column-start: 5;
     }
-    .lg\:col-start-6 {
+    .lg\:from-6 {
       grid-column-start: 6;
     }
-    .lg\:col-start-7 {
+    .lg\:from-7 {
       grid-column-start: 7;
     }
-    .lg\:col-start-8 {
+    .lg\:from-8 {
       grid-column-start: 8;
     }
-    .lg\:col-start-9 {
+    .lg\:from-9 {
       grid-column-start: 9;
     }
-    .lg\:col-start-10 {
+    .lg\:from-10 {
       grid-column-start: 10;
     }
-    .lg\:col-start-11 {
+    .lg\:from-11 {
       grid-column-start: 11;
     }
-    .lg\:col-start-12 {
+    .lg\:from-12 {
       grid-column-start: 12;
     }
-    .lg\:col-start-13 {
+    .lg\:from-13 {
       grid-column-start: 13;
     }
     .lg\:wrap {
@@ -1554,79 +1554,79 @@
     .xl\:cols-12 {
       grid-template-columns: repeat(12, minmax(0, 1fr));
     }
-    .xl\:col-span-1 {
+    .xl\:span-1 {
       grid-column: span 1/span 1;
     }
-    .xl\:col-span-2 {
+    .xl\:span-2 {
       grid-column: span 2/span 2;
     }
-    .xl\:col-span-3 {
+    .xl\:span-3 {
       grid-column: span 3/span 3;
     }
-    .xl\:col-span-4 {
+    .xl\:span-4 {
       grid-column: span 4/span 4;
     }
-    .xl\:col-span-5 {
+    .xl\:span-5 {
       grid-column: span 5/span 5;
     }
-    .xl\:col-span-6 {
+    .xl\:span-6 {
       grid-column: span 6/span 6;
     }
-    .xl\:col-span-7 {
+    .xl\:span-7 {
       grid-column: span 7/span 7;
     }
-    .xl\:col-span-8 {
+    .xl\:span-8 {
       grid-column: span 8/span 8;
     }
-    .xl\:col-span-9 {
+    .xl\:span-9 {
       grid-column: span 9/span 9;
     }
-    .xl\:col-span-10 {
+    .xl\:span-10 {
       grid-column: span 10/span 10;
     }
-    .xl\:col-span-11 {
+    .xl\:span-11 {
       grid-column: span 11/span 11;
     }
-    .xl\:col-span-12 {
+    .xl\:span-12 {
       grid-column: span 12/span 12;
     }
-    .xl\:col-start-1 {
+    .xl\:from-1 {
       grid-column-start: 1;
     }
-    .xl\:col-start-2 {
+    .xl\:from-2 {
       grid-column-start: 2;
     }
-    .xl\:col-start-3 {
+    .xl\:from-3 {
       grid-column-start: 3;
     }
-    .xl\:col-start-4 {
+    .xl\:from-4 {
       grid-column-start: 4;
     }
-    .xl\:col-start-5 {
+    .xl\:from-5 {
       grid-column-start: 5;
     }
-    .xl\:col-start-6 {
+    .xl\:from-6 {
       grid-column-start: 6;
     }
-    .xl\:col-start-7 {
+    .xl\:from-7 {
       grid-column-start: 7;
     }
-    .xl\:col-start-8 {
+    .xl\:from-8 {
       grid-column-start: 8;
     }
-    .xl\:col-start-9 {
+    .xl\:from-9 {
       grid-column-start: 9;
     }
-    .xl\:col-start-10 {
+    .xl\:from-10 {
       grid-column-start: 10;
     }
-    .xl\:col-start-11 {
+    .xl\:from-11 {
       grid-column-start: 11;
     }
-    .xl\:col-start-12 {
+    .xl\:from-12 {
       grid-column-start: 12;
     }
-    .xl\:col-start-13 {
+    .xl\:from-13 {
       grid-column-start: 13;
     }
     .xl\:wrap {
@@ -1862,79 +1862,79 @@
     .cq-xs\:cols-12 {
       grid-template-columns: repeat(12, minmax(0, 1fr));
     }
-    .cq-xs\:col-span-1 {
+    .cq-xs\:span-1 {
       grid-column: span 1/span 1;
     }
-    .cq-xs\:col-span-2 {
+    .cq-xs\:span-2 {
       grid-column: span 2/span 2;
     }
-    .cq-xs\:col-span-3 {
+    .cq-xs\:span-3 {
       grid-column: span 3/span 3;
     }
-    .cq-xs\:col-span-4 {
+    .cq-xs\:span-4 {
       grid-column: span 4/span 4;
     }
-    .cq-xs\:col-span-5 {
+    .cq-xs\:span-5 {
       grid-column: span 5/span 5;
     }
-    .cq-xs\:col-span-6 {
+    .cq-xs\:span-6 {
       grid-column: span 6/span 6;
     }
-    .cq-xs\:col-span-7 {
+    .cq-xs\:span-7 {
       grid-column: span 7/span 7;
     }
-    .cq-xs\:col-span-8 {
+    .cq-xs\:span-8 {
       grid-column: span 8/span 8;
     }
-    .cq-xs\:col-span-9 {
+    .cq-xs\:span-9 {
       grid-column: span 9/span 9;
     }
-    .cq-xs\:col-span-10 {
+    .cq-xs\:span-10 {
       grid-column: span 10/span 10;
     }
-    .cq-xs\:col-span-11 {
+    .cq-xs\:span-11 {
       grid-column: span 11/span 11;
     }
-    .cq-xs\:col-span-12 {
+    .cq-xs\:span-12 {
       grid-column: span 12/span 12;
     }
-    .cq-xs\:col-start-1 {
+    .cq-xs\:from-1 {
       grid-column-start: 1;
     }
-    .cq-xs\:col-start-2 {
+    .cq-xs\:from-2 {
       grid-column-start: 2;
     }
-    .cq-xs\:col-start-3 {
+    .cq-xs\:from-3 {
       grid-column-start: 3;
     }
-    .cq-xs\:col-start-4 {
+    .cq-xs\:from-4 {
       grid-column-start: 4;
     }
-    .cq-xs\:col-start-5 {
+    .cq-xs\:from-5 {
       grid-column-start: 5;
     }
-    .cq-xs\:col-start-6 {
+    .cq-xs\:from-6 {
       grid-column-start: 6;
     }
-    .cq-xs\:col-start-7 {
+    .cq-xs\:from-7 {
       grid-column-start: 7;
     }
-    .cq-xs\:col-start-8 {
+    .cq-xs\:from-8 {
       grid-column-start: 8;
     }
-    .cq-xs\:col-start-9 {
+    .cq-xs\:from-9 {
       grid-column-start: 9;
     }
-    .cq-xs\:col-start-10 {
+    .cq-xs\:from-10 {
       grid-column-start: 10;
     }
-    .cq-xs\:col-start-11 {
+    .cq-xs\:from-11 {
       grid-column-start: 11;
     }
-    .cq-xs\:col-start-12 {
+    .cq-xs\:from-12 {
       grid-column-start: 12;
     }
-    .cq-xs\:col-start-13 {
+    .cq-xs\:from-13 {
       grid-column-start: 13;
     }
     .cq-xs\:wrap {
@@ -2170,79 +2170,79 @@
     .cq-sm\:cols-12 {
       grid-template-columns: repeat(12, minmax(0, 1fr));
     }
-    .cq-sm\:col-span-1 {
+    .cq-sm\:span-1 {
       grid-column: span 1/span 1;
     }
-    .cq-sm\:col-span-2 {
+    .cq-sm\:span-2 {
       grid-column: span 2/span 2;
     }
-    .cq-sm\:col-span-3 {
+    .cq-sm\:span-3 {
       grid-column: span 3/span 3;
     }
-    .cq-sm\:col-span-4 {
+    .cq-sm\:span-4 {
       grid-column: span 4/span 4;
     }
-    .cq-sm\:col-span-5 {
+    .cq-sm\:span-5 {
       grid-column: span 5/span 5;
     }
-    .cq-sm\:col-span-6 {
+    .cq-sm\:span-6 {
       grid-column: span 6/span 6;
     }
-    .cq-sm\:col-span-7 {
+    .cq-sm\:span-7 {
       grid-column: span 7/span 7;
     }
-    .cq-sm\:col-span-8 {
+    .cq-sm\:span-8 {
       grid-column: span 8/span 8;
     }
-    .cq-sm\:col-span-9 {
+    .cq-sm\:span-9 {
       grid-column: span 9/span 9;
     }
-    .cq-sm\:col-span-10 {
+    .cq-sm\:span-10 {
       grid-column: span 10/span 10;
     }
-    .cq-sm\:col-span-11 {
+    .cq-sm\:span-11 {
       grid-column: span 11/span 11;
     }
-    .cq-sm\:col-span-12 {
+    .cq-sm\:span-12 {
       grid-column: span 12/span 12;
     }
-    .cq-sm\:col-start-1 {
+    .cq-sm\:from-1 {
       grid-column-start: 1;
     }
-    .cq-sm\:col-start-2 {
+    .cq-sm\:from-2 {
       grid-column-start: 2;
     }
-    .cq-sm\:col-start-3 {
+    .cq-sm\:from-3 {
       grid-column-start: 3;
     }
-    .cq-sm\:col-start-4 {
+    .cq-sm\:from-4 {
       grid-column-start: 4;
     }
-    .cq-sm\:col-start-5 {
+    .cq-sm\:from-5 {
       grid-column-start: 5;
     }
-    .cq-sm\:col-start-6 {
+    .cq-sm\:from-6 {
       grid-column-start: 6;
     }
-    .cq-sm\:col-start-7 {
+    .cq-sm\:from-7 {
       grid-column-start: 7;
     }
-    .cq-sm\:col-start-8 {
+    .cq-sm\:from-8 {
       grid-column-start: 8;
     }
-    .cq-sm\:col-start-9 {
+    .cq-sm\:from-9 {
       grid-column-start: 9;
     }
-    .cq-sm\:col-start-10 {
+    .cq-sm\:from-10 {
       grid-column-start: 10;
     }
-    .cq-sm\:col-start-11 {
+    .cq-sm\:from-11 {
       grid-column-start: 11;
     }
-    .cq-sm\:col-start-12 {
+    .cq-sm\:from-12 {
       grid-column-start: 12;
     }
-    .cq-sm\:col-start-13 {
+    .cq-sm\:from-13 {
       grid-column-start: 13;
     }
     .cq-sm\:wrap {
@@ -2478,79 +2478,79 @@
     .cq-md\:cols-12 {
       grid-template-columns: repeat(12, minmax(0, 1fr));
     }
-    .cq-md\:col-span-1 {
+    .cq-md\:span-1 {
       grid-column: span 1/span 1;
     }
-    .cq-md\:col-span-2 {
+    .cq-md\:span-2 {
       grid-column: span 2/span 2;
     }
-    .cq-md\:col-span-3 {
+    .cq-md\:span-3 {
       grid-column: span 3/span 3;
     }
-    .cq-md\:col-span-4 {
+    .cq-md\:span-4 {
       grid-column: span 4/span 4;
     }
-    .cq-md\:col-span-5 {
+    .cq-md\:span-5 {
       grid-column: span 5/span 5;
     }
-    .cq-md\:col-span-6 {
+    .cq-md\:span-6 {
       grid-column: span 6/span 6;
     }
-    .cq-md\:col-span-7 {
+    .cq-md\:span-7 {
       grid-column: span 7/span 7;
     }
-    .cq-md\:col-span-8 {
+    .cq-md\:span-8 {
       grid-column: span 8/span 8;
     }
-    .cq-md\:col-span-9 {
+    .cq-md\:span-9 {
       grid-column: span 9/span 9;
     }
-    .cq-md\:col-span-10 {
+    .cq-md\:span-10 {
       grid-column: span 10/span 10;
     }
-    .cq-md\:col-span-11 {
+    .cq-md\:span-11 {
       grid-column: span 11/span 11;
     }
-    .cq-md\:col-span-12 {
+    .cq-md\:span-12 {
       grid-column: span 12/span 12;
     }
-    .cq-md\:col-start-1 {
+    .cq-md\:from-1 {
       grid-column-start: 1;
     }
-    .cq-md\:col-start-2 {
+    .cq-md\:from-2 {
       grid-column-start: 2;
     }
-    .cq-md\:col-start-3 {
+    .cq-md\:from-3 {
       grid-column-start: 3;
     }
-    .cq-md\:col-start-4 {
+    .cq-md\:from-4 {
       grid-column-start: 4;
     }
-    .cq-md\:col-start-5 {
+    .cq-md\:from-5 {
       grid-column-start: 5;
     }
-    .cq-md\:col-start-6 {
+    .cq-md\:from-6 {
       grid-column-start: 6;
     }
-    .cq-md\:col-start-7 {
+    .cq-md\:from-7 {
       grid-column-start: 7;
     }
-    .cq-md\:col-start-8 {
+    .cq-md\:from-8 {
       grid-column-start: 8;
     }
-    .cq-md\:col-start-9 {
+    .cq-md\:from-9 {
       grid-column-start: 9;
     }
-    .cq-md\:col-start-10 {
+    .cq-md\:from-10 {
       grid-column-start: 10;
     }
-    .cq-md\:col-start-11 {
+    .cq-md\:from-11 {
       grid-column-start: 11;
     }
-    .cq-md\:col-start-12 {
+    .cq-md\:from-12 {
       grid-column-start: 12;
     }
-    .cq-md\:col-start-13 {
+    .cq-md\:from-13 {
       grid-column-start: 13;
     }
     .cq-md\:wrap {
@@ -2786,79 +2786,79 @@
     .cq-lg\:cols-12 {
       grid-template-columns: repeat(12, minmax(0, 1fr));
     }
-    .cq-lg\:col-span-1 {
+    .cq-lg\:span-1 {
       grid-column: span 1/span 1;
     }
-    .cq-lg\:col-span-2 {
+    .cq-lg\:span-2 {
       grid-column: span 2/span 2;
     }
-    .cq-lg\:col-span-3 {
+    .cq-lg\:span-3 {
       grid-column: span 3/span 3;
     }
-    .cq-lg\:col-span-4 {
+    .cq-lg\:span-4 {
       grid-column: span 4/span 4;
     }
-    .cq-lg\:col-span-5 {
+    .cq-lg\:span-5 {
       grid-column: span 5/span 5;
     }
-    .cq-lg\:col-span-6 {
+    .cq-lg\:span-6 {
       grid-column: span 6/span 6;
     }
-    .cq-lg\:col-span-7 {
+    .cq-lg\:span-7 {
       grid-column: span 7/span 7;
     }
-    .cq-lg\:col-span-8 {
+    .cq-lg\:span-8 {
       grid-column: span 8/span 8;
     }
-    .cq-lg\:col-span-9 {
+    .cq-lg\:span-9 {
       grid-column: span 9/span 9;
     }
-    .cq-lg\:col-span-10 {
+    .cq-lg\:span-10 {
       grid-column: span 10/span 10;
     }
-    .cq-lg\:col-span-11 {
+    .cq-lg\:span-11 {
       grid-column: span 11/span 11;
     }
-    .cq-lg\:col-span-12 {
+    .cq-lg\:span-12 {
       grid-column: span 12/span 12;
     }
-    .cq-lg\:col-start-1 {
+    .cq-lg\:from-1 {
       grid-column-start: 1;
     }
-    .cq-lg\:col-start-2 {
+    .cq-lg\:from-2 {
       grid-column-start: 2;
     }
-    .cq-lg\:col-start-3 {
+    .cq-lg\:from-3 {
       grid-column-start: 3;
     }
-    .cq-lg\:col-start-4 {
+    .cq-lg\:from-4 {
       grid-column-start: 4;
     }
-    .cq-lg\:col-start-5 {
+    .cq-lg\:from-5 {
       grid-column-start: 5;
     }
-    .cq-lg\:col-start-6 {
+    .cq-lg\:from-6 {
       grid-column-start: 6;
     }
-    .cq-lg\:col-start-7 {
+    .cq-lg\:from-7 {
       grid-column-start: 7;
     }
-    .cq-lg\:col-start-8 {
+    .cq-lg\:from-8 {
       grid-column-start: 8;
     }
-    .cq-lg\:col-start-9 {
+    .cq-lg\:from-9 {
       grid-column-start: 9;
     }
-    .cq-lg\:col-start-10 {
+    .cq-lg\:from-10 {
       grid-column-start: 10;
     }
-    .cq-lg\:col-start-11 {
+    .cq-lg\:from-11 {
       grid-column-start: 11;
     }
-    .cq-lg\:col-start-12 {
+    .cq-lg\:from-12 {
       grid-column-start: 12;
     }
-    .cq-lg\:col-start-13 {
+    .cq-lg\:from-13 {
       grid-column-start: 13;
     }
     .cq-lg\:wrap {
