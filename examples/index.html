@@ -402,23 +402,23 @@
   </div>
 
   <h3>Column spanning <code>.grid .cols-12 .gap-sm</code></h3>
-  <p class="note">Using <code>.col-span-*</code> for variable widths</p>
+  <p class="note">Using <code>.span-*</code> for variable widths</p>
   <div class="demo">
     <div class="grid cols-12 gap-sm">
-      <div class="demo-grid-item col-span-8">span 8</div>
-      <div class="demo-grid-item col-span-4">span 4</div>
-      <div class="demo-grid-item col-span-3">span 3</div>
-      <div class="demo-grid-item col-span-6">span 6</div>
-      <div class="demo-grid-item col-span-3">span 3</div>
-      <div class="demo-grid-item col-span-12">span 12 (full width)</div>
+      <div class="demo-grid-item span-8">span 8</div>
+      <div class="demo-grid-item span-4">span 4</div>
+      <div class="demo-grid-item span-3">span 3</div>
+      <div class="demo-grid-item span-6">span 6</div>
+      <div class="demo-grid-item span-3">span 3</div>
+      <div class="demo-grid-item span-12">span 12 (full width)</div>
     </div>
   </div>
 
-  <h3>Column start <code>.col-start-*</code></h3>
+  <h3>Column start <code>.from-*</code></h3>
   <div class="demo">
     <div class="grid cols-12 gap-sm">
-      <div class="demo-grid-item col-span-4">1-4</div>
-      <div class="demo-grid-item col-start-9 col-span-4">9-12</div>
+      <div class="demo-grid-item span-4">1-4</div>
+      <div class="demo-grid-item from-9 span-4">9-12</div>
     </div>
   </div>
 </section>
@@ -662,19 +662,19 @@
   <p class="note">Identical markup — the card switches from stacked to side-by-side based on <em>its own</em> width, so the narrow column stays stacked no matter how wide the window is.</p>
   <div class="demo">
     <div class="grid cols-12 gap-md">
-      <div class="cq col-span-4">
+      <div class="cq span-4">
         <div class="cq-card grid gap-sm cq-sm:cols-3">
           <div class="demo-grid-item center">Media</div>
-          <div class="col center-y gap-xs cq-sm:col-span-2">
+          <div class="col center-y gap-xs cq-sm:span-2">
             <strong>Narrow container</strong>
             <span style="color: #777; font-size: 0.85rem;">Stays stacked.</span>
           </div>
         </div>
       </div>
-      <div class="cq col-span-8">
+      <div class="cq span-8">
         <div class="cq-card grid gap-sm cq-sm:cols-3">
           <div class="demo-grid-item center">Media</div>
-          <div class="col center-y gap-xs cq-sm:col-span-2">
+          <div class="col center-y gap-xs cq-sm:span-2">
             <strong>Wide container</strong>
             <span style="color: #777; font-size: 0.85rem;">Side-by-side past 480px of container width.</span>
           </div>
@@ -778,8 +778,8 @@
   <p class="note"><code>.col .md:cols-12 .gap-md</code> — stacked on mobile, sidebar + content on md+</p>
   <div class="demo">
     <div class="grid cols-1 md:cols-12 gap-md">
-      <div class="demo-grid-item md:col-span-3">Sidebar</div>
-      <div class="demo-grid-item md:col-span-9">Main Content</div>
+      <div class="demo-grid-item md:span-3">Sidebar</div>
+      <div class="demo-grid-item md:span-9">Main Content</div>
     </div>
   </div>
 </section>
@@ -849,8 +849,8 @@
         </nav>
       </header>
       <div class="grid cols-1 md:cols-12 gap-md grow">
-        <aside class="md:col-span-3" style="background: #e8ecf1; padding: 1rem; border-radius: 4px;">Sidebar</aside>
-        <main class="md:col-span-9 grow" style="background: #f0f4f8; padding: 1rem; border-radius: 4px;">Main content area</main>
+        <aside class="md:span-3" style="background: #e8ecf1; padding: 1rem; border-radius: 4px;">Sidebar</aside>
+        <main class="md:span-9 grow" style="background: #f0f4f8; padding: 1rem; border-radius: 4px;">Main content area</main>
       </div>
       <footer style="background: #2a3d5c; color: white; padding: 0.75rem 1rem; border-radius: 4px; text-align: center;">
         Footer
