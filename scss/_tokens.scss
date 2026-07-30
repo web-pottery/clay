@@ -3,7 +3,7 @@
 // Runtime-configurable tokens. Override in your own CSS to retheme without rebuilding:
 //   :root {
 //     --clay-gap-md: 1.5rem;
-//     --clay-container-width-md: 960px;
+//     --clay-page-md: 960px;
 //   }
 //
 // Breakpoints are NOT exposed here — browsers don't support CSS vars in
@@ -15,12 +15,8 @@
       --clay-gap-#{$name}: #{$value};
     }
 
-    @each $name, $value in $container-widths {
-      --clay-container-width-#{$name}: #{$value};
+    @each $name, $value in $pages {
+      --clay-page-#{$name}: #{$value};
     }
-
-    --clay-container-padding: #{$container-padding-default};
-    --clay-container-padding-sm: #{$container-padding-sm};
-    --clay-container-padding-lg: #{$container-padding-lg};
   }
 }

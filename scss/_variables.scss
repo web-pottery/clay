@@ -7,7 +7,7 @@
 //
 // Breakpoints (viewport + container query) MUST stay Sass-only — browsers don't
 // support CSS variables in `@media` / `@container` query expressions. The gap and
-// container scales are also exposed as CSS custom properties (see `_tokens.scss`)
+// page scales are also exposed as CSS custom properties (see `_tokens.scss`)
 // for runtime theming.
 
 $breakpoints: (
@@ -37,14 +37,10 @@ $gap-scale: (
 
 $grid-columns: 12 !default;
 
-$container-widths: (
+$pages: (
   "xs": 640px,
   "sm": 768px,
   "md": 1024px,
   "lg": 1280px,
   "xl": 1536px,
 ) !default;
-
-$container-padding-default: 1rem !default;
-$container-padding-sm: 2rem !default;
-$container-padding-lg: 3rem !default;

@@ -4,7 +4,7 @@
 @use "col";
 @use "grid";
 @use "stack";
-@use "container";
+@use "page";
 @use "positioning";
 @use "gap";
 @use "alignment";
@@ -37,7 +37,7 @@
   @include col.base;
   @include grid.base;
   @include stack.base;
-  @include container.base;
+  @include page.base;
   @include positioning.base;
   @include cq.base;
 

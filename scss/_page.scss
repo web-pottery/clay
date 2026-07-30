@@ -1,0 +1,55 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+// Centered content pane with optional full-bleed children.
+//
+// Implemented as a 3-track grid: [full-start] gutter [content-start] content [content-end] gutter [full-end].
+// Children default to `content` column. Add `.bleed` to a DIRECT child to break out edge-to-edge,
+// or `.bleed-left` / `.bleed-right` for one-sided bleed.
+//
+// Bleed only applies to direct children of `.page` — grid placement doesn't reach descendants.
+@mixin base {
+  .page {
+    --clay-gutter: var(--clay-gap-md);
+    --clay-max: 100%;
+    display: grid;
+    grid-template-columns:
+      [full-start] minmax(var(--clay-gutter), 1fr)
+      [content-start] minmax(0, var(--clay-max)) [content-end]
+      minmax(var(--clay-gutter), 1fr) [full-end];
+  }
+
+  .page > * {
+    grid-column: content;
+  }
+
+  .page > .bleed {
+    grid-column: full;
+  }
+
+  .page > .bleed-left {
+    grid-column: full-start / content-end;
+  }
+
+  .page > .bleed-right {
+    grid-column: content-start / full-end;
+  }
+
+  @include respond-to("sm") {
+    .page {
+      --clay-gutter: var(--clay-gap-lg);
+    }
+  }
+
+  @include respond-to("lg") {
+    .page {
+      --clay-gutter: var(--clay-gap-xl);
+    }
+  }
+
+  @each $name, $width in $pages {
+    .page-#{$name} {
+      --clay-max: var(--clay-page-#{$name});
+    }
+  }
+}

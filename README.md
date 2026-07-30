@@ -43,19 +43,15 @@ Two tiers, depending on whether you can rebuild Sass.
   --clay-gap-lg: 2rem;
   --clay-gap-xl: 4rem;
 
-  --clay-container-width-xs: 640px;
-  --clay-container-width-sm: 768px;
-  --clay-container-width-md: 1024px;
-  --clay-container-width-lg: 1280px;
-  --clay-container-width-xl: 1536px;
-
-  --clay-container-padding: 1rem;     /* default */
-  --clay-container-padding-sm: 2rem;  /* applied at sm breakpoint */
-  --clay-container-padding-lg: 3rem;  /* applied at lg breakpoint */
+  --clay-page-xs: 640px;
+  --clay-page-sm: 768px;
+  --clay-page-md: 1024px;
+  --clay-page-lg: 1280px;
+  --clay-page-xl: 1536px;
 }
 ```
 
-Local overrides work too — set `--clay-gap-md` on a wrapper to retune `gap-md` for that subtree, or `--clay-container-max-width` on a `.container` instance for an ad-hoc width.
+Local overrides work too — set `--clay-gap-md` on a wrapper to retune `gap-md` for that subtree, or `--clay-max` / `--clay-gutter` on a `.page` instance for an ad-hoc width or gutter.
 
 **Compile-time — Sass `!default`.** Override breakpoints, the gap scale, grid column count, etc. when consuming Clay's Sass directly. Required for breakpoints since browsers don't accept CSS variables in `@media` / `@container` queries.
 
@@ -64,6 +60,7 @@ Local overrides work too — set `--clay-gap-md` on a wrapper to retune `gap-md`
   $breakpoints: ("sm": 600px, "md": 900px, "lg": 1200px),
   $cq-breakpoints: ("sm": 360px, "md": 560px),
   $gap-scale: ("sm": 0.5rem, "md": 1rem, "lg": 2rem),
+  $pages: ("sm": 720px, "md": 960px, "lg": 1200px),
   $grid-columns: 16,
 );
 @use "clay/scss/clay";
@@ -107,7 +104,7 @@ Container query prefixes also available: `cq-xs:` (320px), `cq-sm:` (480px), `cq
 | `.grid` | CSS grid |
 | `.grid.fit` | intrinsic responsive grid (auto-fit, `--clay-min-col-size` default 16rem) |
 | `.grid.fill` | same as `.fit` but auto-fill |
-| `.container` | centered, padded wrapper. Set `--clay-container-max-width` or use `.container-{xs,sm,md,lg,xl}` |
+| `.page` | centered content pane with gutters. Set `--clay-max` or use `.page-{xs,sm,md,lg,xl}`. Direct children get `.bleed` / `.bleed-left` / `.bleed-right` to break edge-to-edge |
 
 ### Gap (parent-owned spacing)
 
@@ -164,6 +161,28 @@ Pattern: `<div class="row hide md:show">` → hidden mobile, row layout md+.
 ### Aspect ratio
 
 `.aspect-square` (1/1) · `.aspect-video` (16/9) · `.aspect-photo` (4/3)
+
+### Page (centered pane + bleed)
+
+`.page` — centered content pane with responsive gutters. Implemented as a 3-track grid (`gutter | content | gutter`); children flow in the center column by default.
+
+Max-width: set `--clay-max` (default `100%`) or apply a preset — `.page-xs` (640px) · `.page-sm` (768px) · `.page-md` (1024px) · `.page-lg` (1280px) · `.page-xl` (1536px).
+
+Gutters scale with viewport (1rem default → 2rem at sm → 4rem at lg) using the `$spacing` scale. Override per-page with `--clay-gutter`.
+
+Bleed (direct `.page` children only):
+
+- `.bleed` — full-bleed, edge-to-edge
+- `.bleed-left` — extends left through gutter
+- `.bleed-right` — extends right through gutter
+
+```html
+<main class="page page-md">
+  <p>Constrained content.</p>
+  <img class="bleed" src="hero.jpg">
+  <p>Back to constrained.</p>
+</main>
+```
 
 ### Container queries
 
