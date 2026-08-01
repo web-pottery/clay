@@ -205,10 +205,10 @@ Bleed (direct `.page` children only):
 ## Build
 
 ```bash
-bun run build        # clay.css (expanded) + clay.min.css (compressed)
-bun run build:dev    # clay.css with embedded source map
-bun run dev          # watch mode with embedded source map
-bun run lint         # stylelint against browserslist targets
+pnpm run build        # clay.css (expanded) + clay.min.css (compressed)
+pnpm run build:dev    # clay.css with embedded source map
+pnpm run dev          # watch mode with embedded source map
+pnpm run lint         # stylelint against browserslist targets
 ```
 
 ## Browser Support
@@ -221,4 +221,4 @@ Clay targets evergreen browsers only:
 
 Legacy mobile browsers (UC, Opera Mini, KaiOS) explicitly excluded. Full target list in `package.json` under `browserslist`.
 
-Run `bun run lint` to verify CSS output against target browsers via `stylelint-no-unsupported-browser-features`.
+Run `pnpm run lint` to verify CSS output against target browsers via `stylelint-no-unsupported-browser-features`.
