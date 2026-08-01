@@ -102,8 +102,8 @@ Container query prefixes also available: `cq-xs:` (320px), `cq-sm:` (480px), `cq
 | `.col` | flex column |
 | `.stack` | z-axis layout — children overlap in same cell, sized to largest |
 | `.grid` | CSS grid |
-| `.grid.fit` | intrinsic responsive grid (auto-fit, `--clay-min-col-size` default 16rem) |
-| `.grid.fill` | same as `.fit` but auto-fill |
+| `.grid.auto-fit` | intrinsic responsive grid (`auto-fit`, `--clay-min-col-size` default 16rem) — leftover tracks collapse, items stretch |
+| `.grid.auto-fill` | same, but empty tracks are kept — items stay at column width |
 | `.page` | centered content pane with gutters. Set `--clay-max` or use `.page-{xs,sm,md,lg,xl}`. Direct children get `.bleed` / `.bleed-left` / `.bleed-right` to break edge-to-edge |
 
 ### Gap (parent-owned spacing)
