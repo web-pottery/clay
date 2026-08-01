@@ -232,6 +232,29 @@
       <div class="box">A</div><div class="box">B</div><div class="box">C</div>
     </div>
   </div>
+
+  <h3><code>.gap-0</code> — cancels gap (e.g. <code>.gap-md .md:gap-0</code>)</h3>
+  <div class="demo">
+    <div class="row gap-0">
+      <div class="box">A</div><div class="box">B</div><div class="box">C</div>
+    </div>
+  </div>
+
+  <h3>Per-axis <code>.gap-x-lg .gap-y-xs</code> — wide columns, tight rows</h3>
+  <div class="demo">
+    <div class="row wrap gap-x-lg gap-y-xs" style="max-width: 260px;">
+      <div class="box">A</div><div class="box">B</div><div class="box">C</div>
+      <div class="box">D</div><div class="box">E</div><div class="box">F</div>
+    </div>
+  </div>
+
+  <h3>Axis refines shorthand <code>.gap-md .gap-y-0</code></h3>
+  <div class="demo">
+    <div class="grid cols-3 gap-md gap-y-0">
+      <div class="box">A</div><div class="box">B</div><div class="box">C</div>
+      <div class="box">D</div><div class="box">E</div><div class="box">F</div>
+    </div>
+  </div>
 </section>
 
 <!-- ============================================ -->
@@ -550,6 +573,19 @@
   <div class="demo" style="padding: 0; background: #eee;">
     <div class="page" style="--clay-max: 320px; --clay-gutter: 0;">
       <div class="box" style="white-space: normal;">max 320px, no gutter</div>
+    </div>
+  </div>
+
+  <h3>Gutter utilities <code>.gutter-0</code> / <code>.gutter-xl</code></h3>
+  <p class="note">Responsive-prefixable, unlike a raw <code>--clay-gutter</code>: <code>.gutter-0 md:gutter-md</code>.</p>
+  <div class="demo" style="padding: 0; background: #eee;">
+    <div class="page page-xs gutter-0">
+      <div class="box">.gutter-0</div>
+    </div>
+  </div>
+  <div class="demo" style="padding: 0; background: #eee;">
+    <div class="page page-xs gutter-xl">
+      <div class="box">.gutter-xl</div>
     </div>
   </div>
 </section>
