@@ -85,7 +85,7 @@ To make Clay win over your app CSS, declare a lower-priority layer for your app 
 }
 ```
 
-Clay ships no reset of its own — it's layout only. The `reset` layer exists so an external reset lands at the right place in the cascade. Pair it with [wedge](https://github.com/web-devkit/wedge):
+Clay ships no reset of its own — it's layout only. The `reset` layer exists so an external reset lands at the right place in the cascade. Pair it with [wedge](https://github.com/web-pottery/wedge):
 
 ```css
 @import url("wedge.css") layer(reset);
