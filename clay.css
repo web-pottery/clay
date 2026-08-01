@@ -50,6 +50,7 @@
     --clay-page-md: 1024px;
     --clay-page-lg: 1280px;
     --clay-page-xl: 1536px;
+    --clay-min-col-size: 16rem;
   }
   .row {
     display: flex;
@@ -63,10 +64,10 @@
     display: grid;
   }
   .grid.fit {
-    grid-template-columns: repeat(auto-fit, minmax(min(var(--clay-min-col-size, 16rem), 100%), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(var(--clay-min-col-size), 100%), 1fr));
   }
   .grid.fill {
-    grid-template-columns: repeat(auto-fill, minmax(min(var(--clay-min-col-size, 16rem), 100%), 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(var(--clay-min-col-size), 100%), 1fr));
   }
   .stack {
     display: grid;

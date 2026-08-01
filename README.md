@@ -48,6 +48,8 @@ Two tiers, depending on whether you can rebuild Sass.
   --clay-page-md: 1024px;
   --clay-page-lg: 1280px;
   --clay-page-xl: 1536px;
+
+  --clay-min-col-size: 16rem;
 }
 ```
 
@@ -62,6 +64,7 @@ Local overrides work too — set `--clay-gap-md` on a wrapper to retune `gap-md`
   $gap-scale: ("sm": 0.5rem, "md": 1rem, "lg": 2rem),
   $pages: ("sm": 720px, "md": 960px, "lg": 1200px),
   $grid-columns: 16,
+  $min-col-size: 20rem,
 );
 @use "clay/scss/clay";
 ```
