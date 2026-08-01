@@ -37,6 +37,9 @@ $gap-scale: (
 
 $grid-columns: 12 !default;
 
+// Column threshold for `.grid.fit` / `.grid.fill`.
+$min-col-size: 16rem !default;
+
 $pages: (
   "xs": 640px,
   "sm": 768px,

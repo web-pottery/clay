@@ -18,5 +18,7 @@
     @each $name, $value in $pages {
       --clay-page-#{$name}: #{$value};
     }
+
+    --clay-min-col-size: #{$min-col-size};
   }
 }
