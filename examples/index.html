@@ -232,6 +232,29 @@
       <div class="box">A</div><div class="box">B</div><div class="box">C</div>
     </div>
   </div>
+
+  <h3><code>.gap-0</code> — cancels gap (e.g. <code>.gap-md .md:gap-0</code>)</h3>
+  <div class="demo">
+    <div class="row gap-0">
+      <div class="box">A</div><div class="box">B</div><div class="box">C</div>
+    </div>
+  </div>
+
+  <h3>Per-axis <code>.gap-x-lg .gap-y-xs</code> — wide columns, tight rows</h3>
+  <div class="demo">
+    <div class="row wrap gap-x-lg gap-y-xs" style="max-width: 260px;">
+      <div class="box">A</div><div class="box">B</div><div class="box">C</div>
+      <div class="box">D</div><div class="box">E</div><div class="box">F</div>
+    </div>
+  </div>
+
+  <h3>Axis refines shorthand <code>.gap-md .gap-y-0</code></h3>
+  <div class="demo">
+    <div class="grid cols-3 gap-md gap-y-0">
+      <div class="box">A</div><div class="box">B</div><div class="box">C</div>
+      <div class="box">D</div><div class="box">E</div><div class="box">F</div>
+    </div>
+  </div>
 </section>
 
 <!-- ============================================ -->
@@ -279,6 +302,25 @@
       <div class="box self-center">self-center</div>
       <div class="box self-end">self-end</div>
       <div class="box-alt">stretch (default here)</div>
+    </div>
+  </div>
+
+  <h3>Per-child axis placement <code>.self-*-x</code> / <code>.self-*-y</code></h3>
+  <div class="demo">
+    <div class="grid cols-2 gap-md" style="height: 140px;">
+      <div class="box self-start-x self-start-y">top-left</div>
+      <div class="box self-end-x self-end-y">bottom-right</div>
+      <div class="box self-center-x self-center-y">centered</div>
+      <div class="box self-end-x self-start-y">top-right</div>
+    </div>
+  </div>
+
+  <h3>In a <code>.row</code>, x-axis uses auto margins</h3>
+  <div class="demo">
+    <div class="row gap-md">
+      <div class="box">Logo</div>
+      <div class="box self-end-x">pushed right</div>
+      <div class="box">Menu</div>
     </div>
   </div>
 </section>
@@ -485,11 +527,12 @@
     </div>
   </div>
 
-  <h3>Per-layer placement <code>.self-end</code></h3>
+  <h3>Per-layer placement <code>.self-end-x</code> / <code>.self-end-y</code></h3>
   <div class="demo">
-    <div class="stack end-x w-fit">
+    <div class="stack w-fit">
       <div class="layer-base">Corner badge pattern</div>
-      <div class="layer-top self-end">bottom-right</div>
+      <div class="layer-top self-end-x self-end-y">bottom-right</div>
+      <div class="layer-top self-start-x self-start-y">top-left</div>
     </div>
   </div>
 </section>
@@ -530,6 +573,19 @@
   <div class="demo" style="padding: 0; background: #eee;">
     <div class="page" style="--clay-max: 320px; --clay-gutter: 0;">
       <div class="box" style="white-space: normal;">max 320px, no gutter</div>
+    </div>
+  </div>
+
+  <h3>Gutter utilities <code>.gutter-0</code> / <code>.gutter-xl</code></h3>
+  <p class="note">Responsive-prefixable, unlike a raw <code>--clay-gutter</code>: <code>.gutter-0 md:gutter-md</code>.</p>
+  <div class="demo" style="padding: 0; background: #eee;">
+    <div class="page page-xs gutter-0">
+      <div class="box">.gutter-0</div>
+    </div>
+  </div>
+  <div class="demo" style="padding: 0; background: #eee;">
+    <div class="page page-xs gutter-xl">
+      <div class="box">.gutter-xl</div>
     </div>
   </div>
 </section>

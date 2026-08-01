@@ -1,7 +1,8 @@
 @mixin base {
   // Z-axis layout primitive — children overlap in same grid cell.
   // All direct children share `grid-area: 1/1`, sized to the largest child.
-  // Use `.center-x` / `.center-y` (grid-aware) to position layers; `.self-*` per-child.
+  // Use `.center-x` / `.center-y` (grid-aware) to position all layers;
+  // `.self-*-x` / `.self-*-y` to place an individual layer.
   .stack {
     display: grid;
 

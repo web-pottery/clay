@@ -107,11 +107,15 @@ Container query prefixes also available: `cq-xs:` (320px), `cq-sm:` (480px), `cq
 | `.grid` | CSS grid |
 | `.grid.fit` | intrinsic responsive grid (auto-fit, `--clay-min-col-size` default 16rem) |
 | `.grid.fill` | same as `.fit` but auto-fill |
-| `.page` | centered content pane with gutters. Set `--clay-max` or use `.page-{xs,sm,md,lg,xl}`. Direct children get `.bleed` / `.bleed-left` / `.bleed-right` to break edge-to-edge |
+| `.page` | centered content pane with gutters. Set `--clay-max` or use `.page-{xs,sm,md,lg,xl}`, gutter via `.gutter-{0,xs,sm,md,lg,xl}`. Direct children get `.bleed` / `.bleed-left` / `.bleed-right` to break edge-to-edge |
 
 ### Gap (parent-owned spacing)
 
-`.gap-xs` (0.25rem) · `.gap-sm` (0.5rem) · `.gap-md` (1rem) · `.gap-lg` (2rem) · `.gap-xl` (4rem)
+`.gap-0` · `.gap-xs` (0.25rem) · `.gap-sm` (0.5rem) · `.gap-md` (1rem) · `.gap-lg` (2rem) · `.gap-xl` (4rem)
+
+Per-axis: `.gap-x-*` sets column gap, `.gap-y-*` sets row gap — same scale plus `.gap-x-0` / `.gap-y-0`. Axis classes are emitted after the shorthand, so `.gap-md.gap-y-0` reads as written (1rem between columns, none between rows).
+
+`.gap-0` exists so gap can be cancelled at a breakpoint: `.gap-md.md:gap-0`.
 
 ### Alignment (axis-based, context-aware)
 
@@ -122,7 +126,16 @@ Container query prefixes also available: `cq-xs:` (320px), `cq-sm:` (480px), `cq
 | `.start-x` / `.start-y` | start | start | start |
 | `.end-x` / `.end-y` | end | end | end |
 
-Context-independent: `.between` (`justify-content: space-between`) · `.stretch` (`align-items: stretch`) · `.self-start` / `.self-center` / `.self-end` (per-child override)
+Context-independent: `.between` (`justify-content: space-between`) · `.stretch` (`align-items: stretch`) · `.self-start` / `.self-center` / `.self-end` (per-child cross-axis override)
+
+Per-child, explicit axis (class goes on the **child**, resolves against the parent):
+
+| Class | row | col | grid / stack |
+|---|---|---|---|
+| `.self-start-x` / `.self-center-x` / `.self-end-x` | auto margin (inline) | align-self | justify-self |
+| `.self-start-y` / `.self-center-y` / `.self-end-y` | align-self | auto margin (block) | align-self |
+
+On a container's main axis there is no `*-self` property, so these fall back to auto margins — they absorb the free space, which also shifts siblings. On the cross axis and in grid/stack they place only that child.
 
 ### Sizing
 
@@ -183,7 +196,7 @@ Pattern: `<div class="row hide md:show">` → hidden mobile, row layout md+.
 
 Max-width: set `--clay-max` (default `100%`) or apply a preset — `.page-xs` (640px) · `.page-sm` (768px) · `.page-md` (1024px) · `.page-lg` (1280px) · `.page-xl` (1536px).
 
-Gutters scale with viewport (1rem default → 2rem at sm → 4rem at lg) using the `$spacing` scale. Override per-page with `--clay-gutter`.
+Gutters scale with viewport (1rem default → 2rem at sm → 4rem at lg) using the `$spacing` scale. Override per-page with `--clay-gutter`, or pin one with a utility — `.gutter-0` · `.gutter-xs` · `.gutter-sm` · `.gutter-md` · `.gutter-lg` · `.gutter-xl`. Utilities take responsive prefixes, so `.gutter-0 md:gutter-md` opts out of gutters on small screens without hand-written media queries.
 
 Bleed (direct `.page` children only):
 

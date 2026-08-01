@@ -53,3 +53,13 @@
     }
   }
 }
+
+// Gutter overrides. Same effect as setting `--clay-gutter` by hand, but these carry
+// the responsive prefixes — `.gutter-0 md:gutter-md` needs no custom media query.
+@mixin page-utilities($prefix: null) {
+  @include utility("gutter-0", (--clay-gutter: 0), $prefix);
+
+  @each $name, $value in $gap-scale {
+    @include utility("gutter-#{$name}", (--clay-gutter: var(--clay-gap-#{$name})), $prefix);
+  }
+}
