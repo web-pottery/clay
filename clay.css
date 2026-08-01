@@ -1,43 +1,4 @@
 @layer reset, base, utilities;
-@layer reset {
-  *,
-  *::before,
-  *::after {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-  }
-  :root {
-    interpolate-size: allow-keywords;
-  }
-  html {
-    scrollbar-gutter: stable;
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    html {
-      scroll-behavior: smooth;
-    }
-  }
-  body {
-    min-block-size: 100svh;
-    display: grid;
-    grid-template-rows: auto 1fr auto;
-  }
-  img,
-  picture,
-  video,
-  canvas,
-  svg {
-    display: block;
-    max-width: 100%;
-  }
-  input,
-  button,
-  textarea,
-  select {
-    font: inherit;
-  }
-}
 @layer base {
   :root {
     --clay-gap-xs: 0.25rem;
@@ -74,6 +35,17 @@
   }
   .stack > * {
     grid-area: 1/1;
+  }
+  .shell {
+    min-block-size: 100svh;
+    display: grid;
+    grid-template-rows: 1fr;
+  }
+  .shell:has(> :nth-child(2)) {
+    grid-template-rows: auto 1fr;
+  }
+  .shell:has(> :nth-child(3)) {
+    grid-template-rows: auto 1fr auto;
   }
   .page {
     --clay-gutter: var(--clay-gap-md);
@@ -138,7 +110,7 @@
   .cq-2d {
     container-type: size;
   }
-  :where(.row, .col, .grid, .stack) > * {
+  :where(.row, .col, .grid, .stack, .shell) > * {
     min-width: 0;
     min-height: 0;
   }

@@ -538,6 +538,39 @@
 </section>
 
 <!-- ============================================ -->
+<h2>Shell (Viewport Frame)</h2>
+<!-- ============================================ -->
+
+<section>
+  <p class="note">Normally applied to <code>&lt;body&gt;</code> — <code>min-block-size: 100svh</code> plus row tracks picked by child count. Demos below use a fixed-height wrapper instead of the viewport.</p>
+
+  <h3>Three children <code>header / main / footer</code></h3>
+  <div class="demo" style="padding: 0;">
+    <div class="shell" style="min-block-size: 0; height: 220px; background: #eee;">
+      <div class="box-alt">header — auto</div>
+      <div class="box">main — 1fr</div>
+      <div class="box-alt">footer — auto</div>
+    </div>
+  </div>
+
+  <h3>Two children</h3>
+  <div class="demo" style="padding: 0;">
+    <div class="shell" style="min-block-size: 0; height: 160px; background: #eee;">
+      <div class="box-alt">header — auto</div>
+      <div class="box">main — 1fr</div>
+    </div>
+  </div>
+
+  <h3>One child</h3>
+  <p class="note">Single child still fills — the reason tracks are child-count aware rather than a fixed <code>auto 1fr auto</code>.</p>
+  <div class="demo" style="padding: 0;">
+    <div class="shell" style="min-block-size: 0; height: 120px; background: #eee;">
+      <div class="box">only child — 1fr</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================ -->
 <h2>Page (Centered Pane + Bleed)</h2>
 <!-- ============================================ -->
 

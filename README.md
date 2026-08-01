@@ -85,10 +85,11 @@ To make Clay win over your app CSS, declare a lower-priority layer for your app 
 }
 ```
 
-External resets pair into the reset layer:
+Clay ships no reset of its own — it's layout only. The `reset` layer exists so an external reset lands at the right place in the cascade. Pair it with [wedge](https://github.com/web-devkit/wedge):
 
 ```css
 @import url("wedge.css") layer(reset);
+@import url("clay.css");
 ```
 
 ## Cheat Sheet
@@ -107,6 +108,7 @@ Container query prefixes also available: `cq-xs:` (320px), `cq-sm:` (480px), `cq
 | `.grid` | CSS grid |
 | `.grid.auto-fit` | intrinsic responsive grid (`auto-fit`, `--clay-min-col-size` default 16rem) — leftover tracks collapse, items stretch |
 | `.grid.auto-fill` | same, but empty tracks are kept — items stay at column width |
+| `.shell` | full-viewport app frame (usually on `<body>`) — 1 child fills, 2 = header/main, 3 = header/main/footer |
 | `.page` | centered content pane with gutters. Set `--clay-max` or use `.page-{xs,sm,md,lg,xl}`, gutter via `.gutter-{0,xs,sm,md,lg,xl}`. Direct children get `.bleed` / `.bleed-left` / `.bleed-right` to break edge-to-edge |
 
 ### Gap (parent-owned spacing)
