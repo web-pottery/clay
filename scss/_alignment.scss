@@ -41,7 +41,48 @@
   @include utility("between", (justify-content: space-between), $prefix);
   @include utility("stretch", (align-items: stretch), $prefix);
 
+  // Cross-axis shorthand — works in any container, no axis awareness needed.
   @include utility("self-start", (align-self: flex-start), $prefix);
   @include utility("self-center", (align-self: center), $prefix);
   @include utility("self-end", (align-self: flex-end), $prefix);
+
+  // Explicit-axis per-child placement. In `.row` the x-axis is the flex main axis
+  // (and in `.col` the y-axis), where auto margins are the only per-item control —
+  // they consume the free space, so siblings shift accordingly.
+  @include self-axis-utility("self-start-x",
+    (margin-inline-end: auto),
+    (align-self: flex-start),
+    (justify-self: start),
+    $prefix
+  );
+  @include self-axis-utility("self-center-x",
+    (margin-inline: auto),
+    (align-self: center),
+    (justify-self: center),
+    $prefix
+  );
+  @include self-axis-utility("self-end-x",
+    (margin-inline-start: auto),
+    (align-self: flex-end),
+    (justify-self: end),
+    $prefix
+  );
+  @include self-axis-utility("self-start-y",
+    (align-self: flex-start),
+    (margin-block-end: auto),
+    (align-self: start),
+    $prefix
+  );
+  @include self-axis-utility("self-center-y",
+    (align-self: center),
+    (margin-block: auto),
+    (align-self: center),
+    $prefix
+  );
+  @include self-axis-utility("self-end-y",
+    (align-self: flex-end),
+    (margin-block-start: auto),
+    (align-self: end),
+    $prefix
+  );
 }

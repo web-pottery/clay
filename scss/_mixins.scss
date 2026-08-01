@@ -42,3 +42,28 @@
     }
   }
 }
+
+// Same idea as `axis-utility`, but the class sits on the *child*. The parent's
+// class decides which property maps to the requested axis: on the flex main axis
+// there is no `*-self` property, so auto margins do the work instead.
+@mixin self-axis-utility($name, $row-props, $col-props, $grid-props, $prefix: null) {
+  $sel: ".#{$name}";
+  @if $prefix {
+    $sel: ".#{$prefix}\\:#{$name}";
+  }
+  .row > #{$sel} {
+    @each $prop, $val in $row-props {
+      #{$prop}: #{$val};
+    }
+  }
+  .col > #{$sel} {
+    @each $prop, $val in $col-props {
+      #{$prop}: #{$val};
+    }
+  }
+  :is(.grid, .stack) > #{$sel} {
+    @each $prop, $val in $grid-props {
+      #{$prop}: #{$val};
+    }
+  }
+}
