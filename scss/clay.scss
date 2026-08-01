@@ -54,6 +54,7 @@
 // Add new utilities here once — they automatically pick up viewport + container variants.
 @mixin all-utilities($prefix: null) {
   @include gap.gap-utilities($prefix);
+  @include page.page-utilities($prefix);
   @include alignment.alignment-utilities($prefix);
   @include sizing.sizing-utilities($prefix);
   @include grid.grid-utilities($prefix);
