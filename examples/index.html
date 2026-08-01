@@ -470,10 +470,10 @@
 <!-- ============================================ -->
 
 <section>
-  <h3><code>.grid .fit .gap-md</code> — auto-fit</h3>
+  <h3><code>.grid .auto-fit .gap-md</code> — auto-fit</h3>
   <p class="note">Columns wrap on their own. Threshold is <code>--clay-min-col-size</code> (default 16rem). With <code>auto-fit</code>, leftover tracks collapse and items stretch to fill the row.</p>
   <div class="demo">
-    <div class="grid fit gap-md">
+    <div class="grid auto-fit gap-md">
       <div class="demo-grid-item">One</div>
       <div class="demo-grid-item">Two</div>
       <div class="demo-grid-item">Three</div>
@@ -482,10 +482,10 @@
     </div>
   </div>
 
-  <h3><code>.grid .fill</code> — auto-fill</h3>
+  <h3><code>.grid .auto-fill</code> — auto-fill</h3>
   <p class="note">Same, but empty tracks are kept — items stay at the column width instead of stretching.</p>
   <div class="demo">
-    <div class="grid fill gap-md">
+    <div class="grid auto-fill gap-md">
       <div class="demo-grid-item">One</div>
       <div class="demo-grid-item">Two</div>
     </div>
@@ -493,7 +493,7 @@
 
   <h3>Tuned threshold <code>--clay-min-col-size: 8rem</code></h3>
   <div class="demo">
-    <div class="grid fit gap-sm" style="--clay-min-col-size: 8rem;">
+    <div class="grid auto-fit gap-sm" style="--clay-min-col-size: 8rem;">
       <div class="demo-grid-item">1</div>
       <div class="demo-grid-item">2</div>
       <div class="demo-grid-item">3</div>

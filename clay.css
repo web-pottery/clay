@@ -63,10 +63,10 @@
   .grid {
     display: grid;
   }
-  .grid.fit {
+  .grid.auto-fit {
     grid-template-columns: repeat(auto-fit, minmax(min(var(--clay-min-col-size), 100%), 1fr));
   }
-  .grid.fill {
+  .grid.auto-fill {
     grid-template-columns: repeat(auto-fill, minmax(min(var(--clay-min-col-size), 100%), 1fr));
   }
   .stack {
