@@ -6,13 +6,15 @@
     display: grid;
 
     // Intrinsic responsive grids — no breakpoints needed.
-    // Override --clay-min-col-size (default 16rem) to tune column threshold.
-    &.fit {
-      grid-template-columns: repeat(auto-fit, minmax(min(var(--clay-min-col-size, 16rem), 100%), 1fr));
+    // Override --clay-min-col-size to tune column threshold.
+    // Named after the CSS keywords — `.fit` / `.fill` sat one letter from each
+    // other and from `.full`, three different meanings.
+    &.auto-fit {
+      grid-template-columns: repeat(auto-fit, minmax(min(var(--clay-min-col-size), 100%), 1fr));
     }
 
-    &.fill {
-      grid-template-columns: repeat(auto-fill, minmax(min(var(--clay-min-col-size, 16rem), 100%), 1fr));
+    &.auto-fill {
+      grid-template-columns: repeat(auto-fill, minmax(min(var(--clay-min-col-size), 100%), 1fr));
     }
   }
 }

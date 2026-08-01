@@ -1,9 +1,9 @@
 @use "variables" as *;
-@use "reset";
 @use "row";
 @use "col";
 @use "grid";
 @use "stack";
+@use "shell";
 @use "page";
 @use "positioning";
 @use "gap";
@@ -23,13 +23,10 @@
 // lower-priority layer, e.g. `@layer app, reset, base, utilities;` then write app rules in
 // `@layer app { ... }`.
 //
-// External resets (e.g. wedge.css) should be imported into the reset layer:
+// Clay ships NO reset — layout only. The `reset` layer is declared here purely to fix its
+// position in the cascade for an external reset (e.g. wedge.css), imported by the consumer:
 //   @import url("wedge.css") layer(reset);
 @layer reset, base, utilities;
-
-@layer reset {
-  @include reset.reset;
-}
 
 @layer base {
   @include tokens.tokens;
@@ -37,6 +34,7 @@
   @include col.base;
   @include grid.base;
   @include stack.base;
+  @include shell.base;
   @include page.base;
   @include positioning.base;
   @include cq.base;
@@ -44,7 +42,7 @@
   // Auto-fix flex/grid item min-size gotcha. Default `min-width: auto` (content size)
   // causes overflow with long content; setting to 0 enables shrink + ellipsis as expected.
   // :where() = zero specificity, easy override.
-  :where(.row, .col, .grid, .stack) > * {
+  :where(.row, .col, .grid, .stack, .shell) > * {
     min-width: 0;
     min-height: 0;
   }
@@ -54,6 +52,7 @@
 // Add new utilities here once — they automatically pick up viewport + container variants.
 @mixin all-utilities($prefix: null) {
   @include gap.gap-utilities($prefix);
+  @include page.page-utilities($prefix);
   @include alignment.alignment-utilities($prefix);
   @include sizing.sizing-utilities($prefix);
   @include grid.grid-utilities($prefix);

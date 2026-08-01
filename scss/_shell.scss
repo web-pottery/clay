@@ -1,0 +1,21 @@
+// Full-viewport app frame — typically applied to `<body>`, but works on any wrapper.
+//
+// The filling track is always the LAST-BUT-ONE child for 3 children (header/main/footer),
+// the last for 2 (header/main), and the only one for 1. Row templates are selected by
+// child count so a single child still fills the viewport instead of collapsing to `auto`.
+// 4+ children: extra rows fall through to `grid-auto-rows: auto`.
+@mixin base {
+  .shell {
+    min-block-size: 100svh;
+    display: grid;
+    grid-template-rows: 1fr;
+  }
+
+  .shell:has(> :nth-child(2)) {
+    grid-template-rows: auto 1fr;
+  }
+
+  .shell:has(> :nth-child(3)) {
+    grid-template-rows: auto 1fr auto;
+  }
+}

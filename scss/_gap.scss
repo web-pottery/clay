@@ -1,8 +1,21 @@
 @use "variables" as *;
 @use "mixins" as *;
 
+// Shorthand emitted before the axis variants so `.gap-md.gap-x-0` resolves the way
+// it reads — axis always refines the shorthand, never the reverse.
 @mixin gap-utilities($prefix: null) {
+  @include utility("gap-0", (gap: 0), $prefix);
+
   @each $name, $value in $gap-scale {
     @include utility("gap-#{$name}", (gap: var(--clay-gap-#{$name})), $prefix);
+  }
+
+  // Axis names match the alignment pair: x = inline/column gap, y = block/row gap.
+  @include utility("gap-x-0", (column-gap: 0), $prefix);
+  @include utility("gap-y-0", (row-gap: 0), $prefix);
+
+  @each $name, $value in $gap-scale {
+    @include utility("gap-x-#{$name}", (column-gap: var(--clay-gap-#{$name})), $prefix);
+    @include utility("gap-y-#{$name}", (row-gap: var(--clay-gap-#{$name})), $prefix);
   }
 }
