@@ -284,6 +284,60 @@
   .self-end {
     align-self: flex-end;
   }
+  .row > .self-start-x {
+    margin-inline-end: auto;
+  }
+  .col > .self-start-x {
+    align-self: flex-start;
+  }
+  :is(.grid, .stack) > .self-start-x {
+    justify-self: start;
+  }
+  .row > .self-center-x {
+    margin-inline: auto;
+  }
+  .col > .self-center-x {
+    align-self: center;
+  }
+  :is(.grid, .stack) > .self-center-x {
+    justify-self: center;
+  }
+  .row > .self-end-x {
+    margin-inline-start: auto;
+  }
+  .col > .self-end-x {
+    align-self: flex-end;
+  }
+  :is(.grid, .stack) > .self-end-x {
+    justify-self: end;
+  }
+  .row > .self-start-y {
+    align-self: flex-start;
+  }
+  .col > .self-start-y {
+    margin-block-end: auto;
+  }
+  :is(.grid, .stack) > .self-start-y {
+    align-self: start;
+  }
+  .row > .self-center-y {
+    align-self: center;
+  }
+  .col > .self-center-y {
+    margin-block: auto;
+  }
+  :is(.grid, .stack) > .self-center-y {
+    align-self: center;
+  }
+  .row > .self-end-y {
+    align-self: flex-end;
+  }
+  .col > .self-end-y {
+    margin-block-start: auto;
+  }
+  :is(.grid, .stack) > .self-end-y {
+    align-self: end;
+  }
   .grow {
     flex-grow: 1;
   }
@@ -647,6 +701,60 @@
     }
     .sm\:self-end {
       align-self: flex-end;
+    }
+    .row > .sm\:self-start-x {
+      margin-inline-end: auto;
+    }
+    .col > .sm\:self-start-x {
+      align-self: flex-start;
+    }
+    :is(.grid, .stack) > .sm\:self-start-x {
+      justify-self: start;
+    }
+    .row > .sm\:self-center-x {
+      margin-inline: auto;
+    }
+    .col > .sm\:self-center-x {
+      align-self: center;
+    }
+    :is(.grid, .stack) > .sm\:self-center-x {
+      justify-self: center;
+    }
+    .row > .sm\:self-end-x {
+      margin-inline-start: auto;
+    }
+    .col > .sm\:self-end-x {
+      align-self: flex-end;
+    }
+    :is(.grid, .stack) > .sm\:self-end-x {
+      justify-self: end;
+    }
+    .row > .sm\:self-start-y {
+      align-self: flex-start;
+    }
+    .col > .sm\:self-start-y {
+      margin-block-end: auto;
+    }
+    :is(.grid, .stack) > .sm\:self-start-y {
+      align-self: start;
+    }
+    .row > .sm\:self-center-y {
+      align-self: center;
+    }
+    .col > .sm\:self-center-y {
+      margin-block: auto;
+    }
+    :is(.grid, .stack) > .sm\:self-center-y {
+      align-self: center;
+    }
+    .row > .sm\:self-end-y {
+      align-self: flex-end;
+    }
+    .col > .sm\:self-end-y {
+      margin-block-start: auto;
+    }
+    :is(.grid, .stack) > .sm\:self-end-y {
+      align-self: end;
     }
     .sm\:grow {
       flex-grow: 1;
@@ -1013,6 +1121,60 @@
     .md\:self-end {
       align-self: flex-end;
     }
+    .row > .md\:self-start-x {
+      margin-inline-end: auto;
+    }
+    .col > .md\:self-start-x {
+      align-self: flex-start;
+    }
+    :is(.grid, .stack) > .md\:self-start-x {
+      justify-self: start;
+    }
+    .row > .md\:self-center-x {
+      margin-inline: auto;
+    }
+    .col > .md\:self-center-x {
+      align-self: center;
+    }
+    :is(.grid, .stack) > .md\:self-center-x {
+      justify-self: center;
+    }
+    .row > .md\:self-end-x {
+      margin-inline-start: auto;
+    }
+    .col > .md\:self-end-x {
+      align-self: flex-end;
+    }
+    :is(.grid, .stack) > .md\:self-end-x {
+      justify-self: end;
+    }
+    .row > .md\:self-start-y {
+      align-self: flex-start;
+    }
+    .col > .md\:self-start-y {
+      margin-block-end: auto;
+    }
+    :is(.grid, .stack) > .md\:self-start-y {
+      align-self: start;
+    }
+    .row > .md\:self-center-y {
+      align-self: center;
+    }
+    .col > .md\:self-center-y {
+      margin-block: auto;
+    }
+    :is(.grid, .stack) > .md\:self-center-y {
+      align-self: center;
+    }
+    .row > .md\:self-end-y {
+      align-self: flex-end;
+    }
+    .col > .md\:self-end-y {
+      margin-block-start: auto;
+    }
+    :is(.grid, .stack) > .md\:self-end-y {
+      align-self: end;
+    }
     .md\:grow {
       flex-grow: 1;
     }
@@ -1377,6 +1539,60 @@
     }
     .lg\:self-end {
       align-self: flex-end;
+    }
+    .row > .lg\:self-start-x {
+      margin-inline-end: auto;
+    }
+    .col > .lg\:self-start-x {
+      align-self: flex-start;
+    }
+    :is(.grid, .stack) > .lg\:self-start-x {
+      justify-self: start;
+    }
+    .row > .lg\:self-center-x {
+      margin-inline: auto;
+    }
+    .col > .lg\:self-center-x {
+      align-self: center;
+    }
+    :is(.grid, .stack) > .lg\:self-center-x {
+      justify-self: center;
+    }
+    .row > .lg\:self-end-x {
+      margin-inline-start: auto;
+    }
+    .col > .lg\:self-end-x {
+      align-self: flex-end;
+    }
+    :is(.grid, .stack) > .lg\:self-end-x {
+      justify-self: end;
+    }
+    .row > .lg\:self-start-y {
+      align-self: flex-start;
+    }
+    .col > .lg\:self-start-y {
+      margin-block-end: auto;
+    }
+    :is(.grid, .stack) > .lg\:self-start-y {
+      align-self: start;
+    }
+    .row > .lg\:self-center-y {
+      align-self: center;
+    }
+    .col > .lg\:self-center-y {
+      margin-block: auto;
+    }
+    :is(.grid, .stack) > .lg\:self-center-y {
+      align-self: center;
+    }
+    .row > .lg\:self-end-y {
+      align-self: flex-end;
+    }
+    .col > .lg\:self-end-y {
+      margin-block-start: auto;
+    }
+    :is(.grid, .stack) > .lg\:self-end-y {
+      align-self: end;
     }
     .lg\:grow {
       flex-grow: 1;
@@ -1743,6 +1959,60 @@
     .xl\:self-end {
       align-self: flex-end;
     }
+    .row > .xl\:self-start-x {
+      margin-inline-end: auto;
+    }
+    .col > .xl\:self-start-x {
+      align-self: flex-start;
+    }
+    :is(.grid, .stack) > .xl\:self-start-x {
+      justify-self: start;
+    }
+    .row > .xl\:self-center-x {
+      margin-inline: auto;
+    }
+    .col > .xl\:self-center-x {
+      align-self: center;
+    }
+    :is(.grid, .stack) > .xl\:self-center-x {
+      justify-self: center;
+    }
+    .row > .xl\:self-end-x {
+      margin-inline-start: auto;
+    }
+    .col > .xl\:self-end-x {
+      align-self: flex-end;
+    }
+    :is(.grid, .stack) > .xl\:self-end-x {
+      justify-self: end;
+    }
+    .row > .xl\:self-start-y {
+      align-self: flex-start;
+    }
+    .col > .xl\:self-start-y {
+      margin-block-end: auto;
+    }
+    :is(.grid, .stack) > .xl\:self-start-y {
+      align-self: start;
+    }
+    .row > .xl\:self-center-y {
+      align-self: center;
+    }
+    .col > .xl\:self-center-y {
+      margin-block: auto;
+    }
+    :is(.grid, .stack) > .xl\:self-center-y {
+      align-self: center;
+    }
+    .row > .xl\:self-end-y {
+      align-self: flex-end;
+    }
+    .col > .xl\:self-end-y {
+      margin-block-start: auto;
+    }
+    :is(.grid, .stack) > .xl\:self-end-y {
+      align-self: end;
+    }
     .xl\:grow {
       flex-grow: 1;
     }
@@ -2107,6 +2377,60 @@
     }
     .cq-xs\:self-end {
       align-self: flex-end;
+    }
+    .row > .cq-xs\:self-start-x {
+      margin-inline-end: auto;
+    }
+    .col > .cq-xs\:self-start-x {
+      align-self: flex-start;
+    }
+    :is(.grid, .stack) > .cq-xs\:self-start-x {
+      justify-self: start;
+    }
+    .row > .cq-xs\:self-center-x {
+      margin-inline: auto;
+    }
+    .col > .cq-xs\:self-center-x {
+      align-self: center;
+    }
+    :is(.grid, .stack) > .cq-xs\:self-center-x {
+      justify-self: center;
+    }
+    .row > .cq-xs\:self-end-x {
+      margin-inline-start: auto;
+    }
+    .col > .cq-xs\:self-end-x {
+      align-self: flex-end;
+    }
+    :is(.grid, .stack) > .cq-xs\:self-end-x {
+      justify-self: end;
+    }
+    .row > .cq-xs\:self-start-y {
+      align-self: flex-start;
+    }
+    .col > .cq-xs\:self-start-y {
+      margin-block-end: auto;
+    }
+    :is(.grid, .stack) > .cq-xs\:self-start-y {
+      align-self: start;
+    }
+    .row > .cq-xs\:self-center-y {
+      align-self: center;
+    }
+    .col > .cq-xs\:self-center-y {
+      margin-block: auto;
+    }
+    :is(.grid, .stack) > .cq-xs\:self-center-y {
+      align-self: center;
+    }
+    .row > .cq-xs\:self-end-y {
+      align-self: flex-end;
+    }
+    .col > .cq-xs\:self-end-y {
+      margin-block-start: auto;
+    }
+    :is(.grid, .stack) > .cq-xs\:self-end-y {
+      align-self: end;
     }
     .cq-xs\:grow {
       flex-grow: 1;
@@ -2473,6 +2797,60 @@
     .cq-sm\:self-end {
       align-self: flex-end;
     }
+    .row > .cq-sm\:self-start-x {
+      margin-inline-end: auto;
+    }
+    .col > .cq-sm\:self-start-x {
+      align-self: flex-start;
+    }
+    :is(.grid, .stack) > .cq-sm\:self-start-x {
+      justify-self: start;
+    }
+    .row > .cq-sm\:self-center-x {
+      margin-inline: auto;
+    }
+    .col > .cq-sm\:self-center-x {
+      align-self: center;
+    }
+    :is(.grid, .stack) > .cq-sm\:self-center-x {
+      justify-self: center;
+    }
+    .row > .cq-sm\:self-end-x {
+      margin-inline-start: auto;
+    }
+    .col > .cq-sm\:self-end-x {
+      align-self: flex-end;
+    }
+    :is(.grid, .stack) > .cq-sm\:self-end-x {
+      justify-self: end;
+    }
+    .row > .cq-sm\:self-start-y {
+      align-self: flex-start;
+    }
+    .col > .cq-sm\:self-start-y {
+      margin-block-end: auto;
+    }
+    :is(.grid, .stack) > .cq-sm\:self-start-y {
+      align-self: start;
+    }
+    .row > .cq-sm\:self-center-y {
+      align-self: center;
+    }
+    .col > .cq-sm\:self-center-y {
+      margin-block: auto;
+    }
+    :is(.grid, .stack) > .cq-sm\:self-center-y {
+      align-self: center;
+    }
+    .row > .cq-sm\:self-end-y {
+      align-self: flex-end;
+    }
+    .col > .cq-sm\:self-end-y {
+      margin-block-start: auto;
+    }
+    :is(.grid, .stack) > .cq-sm\:self-end-y {
+      align-self: end;
+    }
     .cq-sm\:grow {
       flex-grow: 1;
     }
@@ -2838,6 +3216,60 @@
     .cq-md\:self-end {
       align-self: flex-end;
     }
+    .row > .cq-md\:self-start-x {
+      margin-inline-end: auto;
+    }
+    .col > .cq-md\:self-start-x {
+      align-self: flex-start;
+    }
+    :is(.grid, .stack) > .cq-md\:self-start-x {
+      justify-self: start;
+    }
+    .row > .cq-md\:self-center-x {
+      margin-inline: auto;
+    }
+    .col > .cq-md\:self-center-x {
+      align-self: center;
+    }
+    :is(.grid, .stack) > .cq-md\:self-center-x {
+      justify-self: center;
+    }
+    .row > .cq-md\:self-end-x {
+      margin-inline-start: auto;
+    }
+    .col > .cq-md\:self-end-x {
+      align-self: flex-end;
+    }
+    :is(.grid, .stack) > .cq-md\:self-end-x {
+      justify-self: end;
+    }
+    .row > .cq-md\:self-start-y {
+      align-self: flex-start;
+    }
+    .col > .cq-md\:self-start-y {
+      margin-block-end: auto;
+    }
+    :is(.grid, .stack) > .cq-md\:self-start-y {
+      align-self: start;
+    }
+    .row > .cq-md\:self-center-y {
+      align-self: center;
+    }
+    .col > .cq-md\:self-center-y {
+      margin-block: auto;
+    }
+    :is(.grid, .stack) > .cq-md\:self-center-y {
+      align-self: center;
+    }
+    .row > .cq-md\:self-end-y {
+      align-self: flex-end;
+    }
+    .col > .cq-md\:self-end-y {
+      margin-block-start: auto;
+    }
+    :is(.grid, .stack) > .cq-md\:self-end-y {
+      align-self: end;
+    }
     .cq-md\:grow {
       flex-grow: 1;
     }
@@ -3202,6 +3634,60 @@
     }
     .cq-lg\:self-end {
       align-self: flex-end;
+    }
+    .row > .cq-lg\:self-start-x {
+      margin-inline-end: auto;
+    }
+    .col > .cq-lg\:self-start-x {
+      align-self: flex-start;
+    }
+    :is(.grid, .stack) > .cq-lg\:self-start-x {
+      justify-self: start;
+    }
+    .row > .cq-lg\:self-center-x {
+      margin-inline: auto;
+    }
+    .col > .cq-lg\:self-center-x {
+      align-self: center;
+    }
+    :is(.grid, .stack) > .cq-lg\:self-center-x {
+      justify-self: center;
+    }
+    .row > .cq-lg\:self-end-x {
+      margin-inline-start: auto;
+    }
+    .col > .cq-lg\:self-end-x {
+      align-self: flex-end;
+    }
+    :is(.grid, .stack) > .cq-lg\:self-end-x {
+      justify-self: end;
+    }
+    .row > .cq-lg\:self-start-y {
+      align-self: flex-start;
+    }
+    .col > .cq-lg\:self-start-y {
+      margin-block-end: auto;
+    }
+    :is(.grid, .stack) > .cq-lg\:self-start-y {
+      align-self: start;
+    }
+    .row > .cq-lg\:self-center-y {
+      align-self: center;
+    }
+    .col > .cq-lg\:self-center-y {
+      margin-block: auto;
+    }
+    :is(.grid, .stack) > .cq-lg\:self-center-y {
+      align-self: center;
+    }
+    .row > .cq-lg\:self-end-y {
+      align-self: flex-end;
+    }
+    .col > .cq-lg\:self-end-y {
+      margin-block-start: auto;
+    }
+    :is(.grid, .stack) > .cq-lg\:self-end-y {
+      align-self: end;
     }
     .cq-lg\:grow {
       flex-grow: 1;
