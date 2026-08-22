@@ -55,7 +55,7 @@ Two tiers, depending on whether you can rebuild Sass.
 
 Local overrides work too — set `--clay-gap-md` on a wrapper to retune `gap-md` for that subtree, or `--clay-max` / `--clay-gutter` on a `.page` instance for an ad-hoc width or gutter.
 
-**Compile-time — Sass `!default`.** Override breakpoints, the gap scale, grid column count, etc. when consuming Clay's Sass directly. Required for breakpoints since browsers don't accept CSS variables in `@media` / `@container` queries.
+**Compile-time — Sass `!default`.** Override breakpoints, the gap scale, grid column and row counts, etc. when consuming Clay's Sass directly. Required for breakpoints since browsers don't accept CSS variables in `@media` / `@container` queries.
 
 ```scss
 @use "clay/scss/variables" with (
@@ -64,6 +64,7 @@ Local overrides work too — set `--clay-gap-md` on a wrapper to retune `gap-md`
   $gap-scale: ("sm": 0.5rem, "md": 1rem, "lg": 2rem),
   $pages: ("sm": 720px, "md": 960px, "lg": 1200px),
   $grid-columns: 16,
+  $grid-rows: 8,
   $min-col-size: 20rem,
 );
 @use "clay/scss/clay";
@@ -152,21 +153,47 @@ On a container's main axis there is no `*-self` property, so these fall back to 
 | `.w-fit` / `.w-max` / `.w-min` | intrinsic width (hug content) |
 | `.h-fit` / `.h-max` / `.h-min` | intrinsic height (hug content) |
 
-### Grid columns
+### Grid tracks and placement
 
-Parent: `.cols-1` … `.cols-12` (track count)
+Axis-symmetric, `-x` = columns (inline), `-y` = rows (block) — the same mapping the `-x` / `-y` alignment utilities use inside a grid.
 
-Child: `.span-1` … `.span-12` (tracks spanned) · `.from-1` … `.from-13` (start line)
+| | x (columns) | y (rows) |
+|---|---|---|
+| Parent tracks | `.cols-1` … `.cols-12` | `.rows-1` … `.rows-6` |
+| Child span | `.span-x-1` … `.span-x-12` | `.span-y-1` … `.span-y-6` |
+| Child start line | `.from-x-1` … `.from-x-13` | `.from-y-1` … `.from-y-7` |
 
 ```html
 <div class="grid cols-12 gap-md">
-  <div class="span-8">span 8</div>
-  <div class="col gap-sm span-4">a flex column spanning 4</div>
-  <div class="from-9 span-4">columns 9–12</div>
+  <div class="span-x-8">span 8</div>
+  <div class="col gap-sm span-x-4">a flex column spanning 4</div>
+  <div class="from-x-9 span-x-4">columns 9–12</div>
 </div>
 ```
 
-Child utilities deliberately avoid a `col-` prefix — `.col` is the flex column primitive, so `.col.col-span-4` would read as one system when it's two. `.from-*` rather than `.start-*` keeps clear of the `.start-x` / `.start-y` alignment pair.
+Row scales stop at 6 — deep explicit row grids are rare, and `.rows-*` tracks are `1fr`, so they only divide evenly when the grid has a definite height (`h-full`, `h-screen`, or a spanning parent). Without one, every row takes the height of the tallest content. Row-spanning children don't need `.rows-*` at all: implicit auto rows are what the subgrid pattern below wants.
+
+Child utilities deliberately avoid a `col-` prefix — `.col` is the flex column primitive, so `.col.col-span-4` would read as one system when it's two. `.from-x-*` rather than `.start-*` keeps clear of the `.start-x` / `.start-y` alignment pair.
+
+### Subgrid
+
+`.subgrid-x` / `.subgrid-y` — the child adopts the parent grid's tracks on that axis instead of defining its own, so content inside sibling children lines up.
+
+```html
+<div class="grid auto-fit gap-md">
+  <article class="grid span-y-3 subgrid-y gap-sm">
+    <h3>Title</h3>
+    <p>Body of any length</p>
+    <footer>Footer</footer>
+  </article>
+  <!-- more cards — every title, body and footer aligns across the row -->
+</div>
+```
+
+Two rules to keep in mind:
+
+- Only the tracks the element **spans** are inherited, so `.subgrid-y` needs a `.span-y-*` (and `.subgrid-x` a `.span-x-*` wider than one column) to do anything.
+- Gaps come from the parent. A `gap-*` on the child overrides the gutters for its own subgridded axis — so apply it **uniformly across siblings**. Give one card a different gap than its neighbours and its content is inset differently inside the shared tracks, which undoes the alignment you added subgrid for.
 
 ### Row
 
@@ -229,6 +256,21 @@ pnpm run dev          # watch mode with embedded source map
 pnpm run lint         # stylelint against browserslist targets
 ```
 
+## Migration
+
+Grid placement classes gained axis suffixes when row-axis utilities and subgrid landed. No aliases are emitted — the old names match nothing, so stale markup collapses items into a single track without any build or lint error. Rename with:
+
+```bash
+perl -pi -e 's/\bspan-(?=\d)/span-x-/g; s/\bfrom-(?=\d)/from-x-/g' <your files>
+```
+
+| Old | New |
+|---|---|
+| `.span-1` … `.span-12` | `.span-x-1` … `.span-x-12` |
+| `.from-1` … `.from-13` | `.from-x-1` … `.from-x-13` |
+
+Responsive and container variants rename the same way (`md:span-4` → `md:span-x-4`).
+
 ## Browser Support
 
 Clay targets evergreen browsers only:
@@ -237,6 +279,6 @@ Clay targets evergreen browsers only:
 - Safari ≥ 18
 - Firefox ≥ 125
 
-Legacy mobile browsers (UC, Opera Mini, KaiOS) explicitly excluded. Full target list in `package.json` under `browserslist`.
+Legacy mobile browsers (UC, Opera Mini, KaiOS) explicitly excluded. Chrome 109 — the frozen Windows 7/8.1 build that the `>0.5%` usage query would otherwise pull in — is excluded too; it predates subgrid. Full target list in `package.json` under `browserslist`.
 
 Run `pnpm run lint` to verify CSS output against target browsers via `stylelint-no-unsupported-browser-features`.

@@ -37,6 +37,9 @@ $gap-scale: (
 
 $grid-columns: 12 !default;
 
+// Row spans stay shallow — subgrid card layouts need 2–4 rows, not 12.
+$grid-rows: 6 !default;
+
 // Column threshold for `.grid.fit` / `.grid.fill`.
 $min-col-size: 16rem !default;
 
