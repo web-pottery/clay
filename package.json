@@ -18,6 +18,7 @@
     "not UCAndroid > 0",
     "not OperaMini all",
     "not KaiOS > 0",
+    "not chrome 109",
     "Chrome >= 129",
     "Safari >= 18",
     "Firefox >= 125",
