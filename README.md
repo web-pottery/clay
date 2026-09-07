@@ -261,8 +261,10 @@ pnpm run lint         # stylelint against browserslist targets
 Grid placement classes gained axis suffixes when row-axis utilities and subgrid landed. No aliases are emitted — the old names match nothing, so stale markup collapses items into a single track without any build or lint error. Rename with:
 
 ```bash
-perl -pi -e 's/\bspan-(?=\d)/span-x-/g; s/\bfrom-(?=\d)/from-x-/g' <your files>
+perl -pi.bak -e 's/(?<![-\w])span-(?=\d)/span-x-/g; s/(?<![-\w])from-(?=\d)/from-x-/g' <your files>
 ```
+
+The lookbehind keeps hyphenated tokens of your own (`data-from-2024`, `--gap-from-2`, `slide-from-3`) untouched, and `-i.bak` leaves a backup — review the diff before deleting it.
 
 | Old | New |
 |---|---|

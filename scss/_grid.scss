@@ -35,12 +35,17 @@
   // Child-side placement. Deliberately not `col-*` — `.col` is the flex column
   // primitive, and `.col.col-span-4` reads as one system when it's two.
   // Axis suffixes match the `-x` / `-y` alignment pair.
+  //
+  // `*-end` rather than the `grid-column` / `grid-row` shorthand: the shorthand also
+  // resets the start line, so `from-x-9 md:span-x-4` would drop back to auto-placement
+  // at `md` (the media block is emitted after the base `from-*` rule and wins). Setting
+  // only the end line lets `from-*` and `span-*` compose across breakpoints.
   @for $i from 1 through $grid-columns {
-    @include utility("span-x-#{$i}", (grid-column: span #{$i} / span #{$i}), $prefix);
+    @include utility("span-x-#{$i}", (grid-column-end: span #{$i}), $prefix);
   }
 
   @for $i from 1 through $grid-rows {
-    @include utility("span-y-#{$i}", (grid-row: span #{$i} / span #{$i}), $prefix);
+    @include utility("span-y-#{$i}", (grid-row-end: span #{$i}), $prefix);
   }
 
   // `from-*` over `start-*` to keep clear of the `.start-x` / `.start-y` alignment pair.
