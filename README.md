@@ -20,7 +20,7 @@ If you need spacing that isn't gap, you're styling, not laying out. That's inten
 
 Clay handles common flex/grid quirks for you, so you don't need to know about them:
 
-**Auto min-size on flex/grid children.** Default `min-width: auto` causes overflow when content exceeds allocated space (long text breaks `text-overflow: ellipsis` inside flex containers). Clay auto-applies `min-width: 0` and `min-height: 0` to all direct children of `.row`, `.col`, `.grid`, and `.stack`. Just works.
+**Auto min-size on flex/grid children.** Default `min-width: auto` causes overflow when content exceeds allocated space (long text breaks `text-overflow: ellipsis` inside flex containers). Clay auto-applies `min-width: 0` and `min-height: 0` to all direct children of `.row`, `.col`, `.grid`, `.stack`, `.shell`, and `.masonry`. Just works.
 
 **Context-aware classes.** Some utilities adapt to the layout primitive they sit on:
 
@@ -109,6 +109,7 @@ Container query prefixes also available: `cq-xs:` (320px), `cq-sm:` (480px), `cq
 | `.grid` | CSS grid |
 | `.grid.auto-fit` | intrinsic responsive grid (`auto-fit`, `--clay-min-col-size` default 16rem) — leftover tracks collapse, items stretch |
 | `.grid.auto-fill` | same, but empty tracks are kept — items stay at column width |
+| `.masonry` | multicol masonry — intrinsic column count, children never split. Column-major order |
 | `.shell` | full-viewport app frame (usually on `<body>`) — 1 child fills, 2 = header/main, 3 = header/main/footer |
 | `.page` | centered content pane with gutters. Set `--clay-max` or use `.page-{xs,sm,md,lg,xl}`, gutter via `.gutter-{0,xs,sm,md,lg,xl}`. Direct children get `.bleed` / `.bleed-left` / `.bleed-right` to break edge-to-edge |
 
@@ -194,6 +195,44 @@ Two rules to keep in mind:
 
 - Only the tracks the element **spans** are inherited, so `.subgrid-y` needs a `.span-y-*` (and `.subgrid-x` a `.span-x-*` wider than one column) to do anything.
 - Gaps come from the parent. A `gap-*` on the child overrides the gutters for its own subgridded axis — so apply it **uniformly across siblings**. Give one card a different gap than its neighbours and its content is inset differently inside the shared tracks, which undoes the alignment you added subgrid for.
+
+### Masonry
+
+`.masonry` — variable-height items packed into columns, built on CSS multicol (`column-width` + `break-inside: avoid`). Column count is intrinsic by default, using the same `--clay-min-col-size` threshold as `.grid.auto-fit`, so `.masonry` alone is responsive. Pin a count with `.cols-1` … `.cols-12` (responsive prefixes work: `.cols-1 md:cols-3`).
+
+```html
+<div class="masonry gap-md cols-1 md:cols-3">
+  <img src="a.jpg"><img src="b.jpg"><img src="c.jpg">
+</div>
+```
+
+Media needs `img { max-width: 100% }` from your own CSS — Clay ships no reset, and an image at natural width overflows its column instead of shrinking to it.
+
+**Order is column-major.** Items fill column 1 top-to-bottom, then column 2 — not left-to-right across a row. Use it for galleries and card walls, not for content where sequence matters.
+
+Spacing: `gap-*`, `gap-x-*` and `gap-y-*` all work as usual. Multicol only honours `column-gap` and has no row spacing at all, so on `.masonry` the whole family is remapped onto `--clay-masonry-gap-x` / `--clay-masonry-gap-y`, which drive the column gap and a `margin-block-end` on each child. Both default to `--clay-gap-md`. Consequence of the child margin: each column carries a trailing gap at its foot, so the container is one gap taller than its content. Compensating with a negative margin would corrupt the parent's own gap, so Clay leaves it.
+
+The tokens inherit rather than being declared on `.masonry`, so a nested masonry picks up the outer gap unless it sets its own `gap-*`.
+
+Two things that don't carry over from `.grid`: `--clay-min-col-size` must be a length here (`column-width` rejects percentages — a `%` value collapses the masonry to one column), and the alignment utilities (`.center-x`, `.start-y`, …) are no-ops, since multicol has nothing to align.
+
+**Vertical gap needs a layered reset.** Child margin is the only vertical spacing mechanism multicol offers, so an *unlayered* `* { margin: 0 }` — the usual reset one-liner — outranks Clay's layered rule and flattens the rows (columns still space, since that's `column-gap`). Put your reset in the `reset` layer, which is what Clay's cascade contract expects anyway:
+
+```css
+@import url("your-reset.css") layer(reset);
+/* or, for inline rules */
+@layer reset {
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+}
+```
+
+Alternatively set the child margin yourself in unlayered CSS: `.masonry > * { margin-block-end: var(--clay-masonry-gap-y, 1rem); }`. This constraint disappears on the native path below, which uses real `gap`.
+
+**Native masonry upgrade.** Multicol is the floor, not the ceiling. A `@supports (grid-template-rows: masonry)` block swaps `.masonry` to real grid masonry in engines that have it — row-major order, actual `row-gap`, no trailing column margin. Same classes either way, nothing to opt into.
+
+The query deliberately tests only the WebKit `grid-template-rows: masonry` value, which is masonry-specific. `item-flow: row collapse` — the CSSWG unification of that and Chrome's `display: masonry` — is declared inside the block but not queried: it's a general item-wrapping shorthand, so an engine that ships it for flex before implementing grid masonry would pass a parse test and render a rigid row grid. Such engines stay on the multicol floor, which is the safe outcome.
+
+Today the fast path is flag-gated or unshipped in most of Clay's targets — write for the multicol behaviour and treat the grid path as a bonus.
 
 ### Row
 

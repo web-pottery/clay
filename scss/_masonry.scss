@@ -1,0 +1,120 @@
+@use "sass:map";
+@use "variables" as *;
+
+// Masonry via CSS multicol. Items fill each column top-to-bottom, then wrap — so
+// visual order is column-major, not row-major. Use only where reading order carries
+// no meaning (galleries, card walls), never for ordered content.
+//
+// Multicol is the portable floor: native masonry is either unshipped or flag-gated
+// across the target browsers, and its syntax is still moving. Where it does exist
+// the `@supports` block below upgrades the same classes to real grid masonry.
+//
+// Column count is intrinsic by default — same `--clay-min-col-size` threshold as
+// `.grid.auto-fit` — so `.masonry` alone is already responsive. Note `column-width`
+// only accepts a `<length>`: unlike `.grid.auto-fit`, a percentage in that token
+// invalidates the declaration and collapses the masonry to one column.
+//
+// Alignment utilities (`.center-x`, `.start-y`, …) target `:is(.grid, .stack)` and
+// deliberately do not extend here — they'd be no-ops on the multicol floor and only
+// take effect on the native path, which is worse than not offering them.
+@mixin base {
+  .masonry {
+    column-width: var(--clay-min-col-size);
+    column-gap: var(--clay-masonry-gap-x, var(--clay-gap-md));
+
+    > * {
+      // Without this a card splits across the column break mid-content.
+      break-inside: avoid;
+
+      // Multicol has no `row-gap`, so vertical rhythm has to come from the child.
+      // The trailing margin at the foot of each column is the accepted cost —
+      // compensating with a negative margin on the container would leak into
+      // whatever gap the parent flex/grid layout applies.
+      //
+      // Caveat consumers hit: an *unlayered* `* { margin: 0 }` reset outranks this
+      // (unlayered beats every layer), flattening the rows. Resets belong in the
+      // `reset` layer. Moot on the native path below, which has real `gap`.
+      //
+      // The tokens are read with a fallback rather than declared on `.masonry`
+      // itself — declaring them would reset the inherited value on a *nested*
+      // masonry, so its own box would take the default gap while its siblings
+      // take the outer one.
+      margin-block-end: var(--clay-masonry-gap-y, var(--clay-gap-md));
+    }
+  }
+
+  // Native masonry upgrade — same classes, no API change. Row-major order, real
+  // `row-gap`, no trailing column margin: the three things the multicol floor
+  // can't give. Multicol properties don't apply to grid containers, so
+  // `column-width` above and `column-count` from `.masonry.cols-*` go inert on
+  // their own, and the plain `.cols-*` grid utility takes over the track count.
+  //
+  // The query tests `grid-template-rows: masonry` only. That value is
+  // masonry-specific, so a match means masonry. `item-flow` — the CSSWG
+  // unification of this and Chrome's `display: masonry`, where masonry is
+  // `item-wrap: collapse` — is declared but NOT queried: it's a general
+  // flex/grid item-wrapping shorthand, so an engine shipping it for flex first
+  // would pass a parse test and get a rigid row-aligned grid instead of masonry.
+  // Failing the query costs nothing — such engines stay on the multicol floor.
+  @supports (grid-template-rows: masonry) {
+    .masonry {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(var(--clay-min-col-size), 100%), 1fr));
+      grid-template-rows: masonry;
+      item-flow: row collapse;
+      column-gap: var(--clay-masonry-gap-x, var(--clay-gap-md));
+      row-gap: var(--clay-masonry-gap-y, var(--clay-gap-md));
+
+      > * {
+        margin-block-end: 0;
+      }
+    }
+  }
+}
+
+// Gap utilities set `gap`, but multicol only honours `column-gap` and has no row
+// spacing at all — remap the whole family onto the tokens that drive both the
+// column gap and the child margin, so one class still spaces both axes.
+@mixin gap-token($class, $step, $vars, $prefix) {
+  $sel: ".#{$class}";
+  @if $prefix {
+    $sel: ".#{$prefix}\\:#{$class}";
+  }
+  .masonry#{$sel} {
+    @each $var in $vars {
+      @if $step == "0" {
+        #{$var}: 0;
+      } @else {
+        #{$var}: var(--clay-gap-#{$step});
+      }
+    }
+  }
+}
+
+@mixin masonry-utilities($prefix: null) {
+  $gaps: map.merge(("0": 0), $gap-scale);
+
+  // Shorthand first, axis variants after — same emission order as `_gap.scss`, so
+  // `.masonry.gap-md.gap-y-0` reads the way it's written.
+  @each $name, $value in $gaps {
+    @include gap-token("gap-#{$name}", $name, (--clay-masonry-gap-x, --clay-masonry-gap-y), $prefix);
+  }
+
+  @each $name, $value in $gaps {
+    @include gap-token("gap-x-#{$name}", $name, (--clay-masonry-gap-x,), $prefix);
+    @include gap-token("gap-y-#{$name}", $name, (--clay-masonry-gap-y,), $prefix);
+  }
+
+  // Fixed column counts, reusing the grid's `.cols-*` naming. `column-width: auto`
+  // so the explicit count beats the intrinsic threshold from the base rule.
+  @for $i from 1 through $grid-columns {
+    $sel: ".cols-#{$i}";
+    @if $prefix {
+      $sel: ".#{$prefix}\\:cols-#{$i}";
+    }
+    .masonry#{$sel} {
+      column-count: #{$i};
+      column-width: auto;
+    }
+  }
+}

@@ -30,6 +30,27 @@
   .grid.auto-fill {
     grid-template-columns: repeat(auto-fill, minmax(min(var(--clay-min-col-size), 100%), 1fr));
   }
+  .masonry {
+    column-width: var(--clay-min-col-size);
+    column-gap: var(--clay-masonry-gap-x, var(--clay-gap-md));
+  }
+  .masonry > * {
+    break-inside: avoid;
+    margin-block-end: var(--clay-masonry-gap-y, var(--clay-gap-md));
+  }
+  @supports (grid-template-rows: masonry) {
+    .masonry {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(var(--clay-min-col-size), 100%), 1fr));
+      grid-template-rows: masonry;
+      item-flow: row collapse;
+      column-gap: var(--clay-masonry-gap-x, var(--clay-gap-md));
+      row-gap: var(--clay-masonry-gap-y, var(--clay-gap-md));
+    }
+    .masonry > * {
+      margin-block-end: 0;
+    }
+  }
   .stack {
     display: grid;
   }
@@ -110,7 +131,7 @@
   .cq-2d {
     container-type: size;
   }
-  :where(.row, .col, .grid, .stack, .shell) > * {
+  :where(.row, .col, .grid, .stack, .shell, .masonry) > * {
     min-width: 0;
     min-height: 0;
   }
@@ -544,6 +565,114 @@
   }
   .subgrid-y {
     grid-template-rows: subgrid;
+  }
+  .masonry.gap-0 {
+    --clay-masonry-gap-x: 0;
+    --clay-masonry-gap-y: 0;
+  }
+  .masonry.gap-xs {
+    --clay-masonry-gap-x: var(--clay-gap-xs);
+    --clay-masonry-gap-y: var(--clay-gap-xs);
+  }
+  .masonry.gap-sm {
+    --clay-masonry-gap-x: var(--clay-gap-sm);
+    --clay-masonry-gap-y: var(--clay-gap-sm);
+  }
+  .masonry.gap-md {
+    --clay-masonry-gap-x: var(--clay-gap-md);
+    --clay-masonry-gap-y: var(--clay-gap-md);
+  }
+  .masonry.gap-lg {
+    --clay-masonry-gap-x: var(--clay-gap-lg);
+    --clay-masonry-gap-y: var(--clay-gap-lg);
+  }
+  .masonry.gap-xl {
+    --clay-masonry-gap-x: var(--clay-gap-xl);
+    --clay-masonry-gap-y: var(--clay-gap-xl);
+  }
+  .masonry.gap-x-0 {
+    --clay-masonry-gap-x: 0;
+  }
+  .masonry.gap-y-0 {
+    --clay-masonry-gap-y: 0;
+  }
+  .masonry.gap-x-xs {
+    --clay-masonry-gap-x: var(--clay-gap-xs);
+  }
+  .masonry.gap-y-xs {
+    --clay-masonry-gap-y: var(--clay-gap-xs);
+  }
+  .masonry.gap-x-sm {
+    --clay-masonry-gap-x: var(--clay-gap-sm);
+  }
+  .masonry.gap-y-sm {
+    --clay-masonry-gap-y: var(--clay-gap-sm);
+  }
+  .masonry.gap-x-md {
+    --clay-masonry-gap-x: var(--clay-gap-md);
+  }
+  .masonry.gap-y-md {
+    --clay-masonry-gap-y: var(--clay-gap-md);
+  }
+  .masonry.gap-x-lg {
+    --clay-masonry-gap-x: var(--clay-gap-lg);
+  }
+  .masonry.gap-y-lg {
+    --clay-masonry-gap-y: var(--clay-gap-lg);
+  }
+  .masonry.gap-x-xl {
+    --clay-masonry-gap-x: var(--clay-gap-xl);
+  }
+  .masonry.gap-y-xl {
+    --clay-masonry-gap-y: var(--clay-gap-xl);
+  }
+  .masonry.cols-1 {
+    column-count: 1;
+    column-width: auto;
+  }
+  .masonry.cols-2 {
+    column-count: 2;
+    column-width: auto;
+  }
+  .masonry.cols-3 {
+    column-count: 3;
+    column-width: auto;
+  }
+  .masonry.cols-4 {
+    column-count: 4;
+    column-width: auto;
+  }
+  .masonry.cols-5 {
+    column-count: 5;
+    column-width: auto;
+  }
+  .masonry.cols-6 {
+    column-count: 6;
+    column-width: auto;
+  }
+  .masonry.cols-7 {
+    column-count: 7;
+    column-width: auto;
+  }
+  .masonry.cols-8 {
+    column-count: 8;
+    column-width: auto;
+  }
+  .masonry.cols-9 {
+    column-count: 9;
+    column-width: auto;
+  }
+  .masonry.cols-10 {
+    column-count: 10;
+    column-width: auto;
+  }
+  .masonry.cols-11 {
+    column-count: 11;
+    column-width: auto;
+  }
+  .masonry.cols-12 {
+    column-count: 12;
+    column-width: auto;
   }
   .wrap {
     flex-wrap: wrap;
@@ -1025,6 +1154,114 @@
     }
     .sm\:subgrid-y {
       grid-template-rows: subgrid;
+    }
+    .masonry.sm\:gap-0 {
+      --clay-masonry-gap-x: 0;
+      --clay-masonry-gap-y: 0;
+    }
+    .masonry.sm\:gap-xs {
+      --clay-masonry-gap-x: var(--clay-gap-xs);
+      --clay-masonry-gap-y: var(--clay-gap-xs);
+    }
+    .masonry.sm\:gap-sm {
+      --clay-masonry-gap-x: var(--clay-gap-sm);
+      --clay-masonry-gap-y: var(--clay-gap-sm);
+    }
+    .masonry.sm\:gap-md {
+      --clay-masonry-gap-x: var(--clay-gap-md);
+      --clay-masonry-gap-y: var(--clay-gap-md);
+    }
+    .masonry.sm\:gap-lg {
+      --clay-masonry-gap-x: var(--clay-gap-lg);
+      --clay-masonry-gap-y: var(--clay-gap-lg);
+    }
+    .masonry.sm\:gap-xl {
+      --clay-masonry-gap-x: var(--clay-gap-xl);
+      --clay-masonry-gap-y: var(--clay-gap-xl);
+    }
+    .masonry.sm\:gap-x-0 {
+      --clay-masonry-gap-x: 0;
+    }
+    .masonry.sm\:gap-y-0 {
+      --clay-masonry-gap-y: 0;
+    }
+    .masonry.sm\:gap-x-xs {
+      --clay-masonry-gap-x: var(--clay-gap-xs);
+    }
+    .masonry.sm\:gap-y-xs {
+      --clay-masonry-gap-y: var(--clay-gap-xs);
+    }
+    .masonry.sm\:gap-x-sm {
+      --clay-masonry-gap-x: var(--clay-gap-sm);
+    }
+    .masonry.sm\:gap-y-sm {
+      --clay-masonry-gap-y: var(--clay-gap-sm);
+    }
+    .masonry.sm\:gap-x-md {
+      --clay-masonry-gap-x: var(--clay-gap-md);
+    }
+    .masonry.sm\:gap-y-md {
+      --clay-masonry-gap-y: var(--clay-gap-md);
+    }
+    .masonry.sm\:gap-x-lg {
+      --clay-masonry-gap-x: var(--clay-gap-lg);
+    }
+    .masonry.sm\:gap-y-lg {
+      --clay-masonry-gap-y: var(--clay-gap-lg);
+    }
+    .masonry.sm\:gap-x-xl {
+      --clay-masonry-gap-x: var(--clay-gap-xl);
+    }
+    .masonry.sm\:gap-y-xl {
+      --clay-masonry-gap-y: var(--clay-gap-xl);
+    }
+    .masonry.sm\:cols-1 {
+      column-count: 1;
+      column-width: auto;
+    }
+    .masonry.sm\:cols-2 {
+      column-count: 2;
+      column-width: auto;
+    }
+    .masonry.sm\:cols-3 {
+      column-count: 3;
+      column-width: auto;
+    }
+    .masonry.sm\:cols-4 {
+      column-count: 4;
+      column-width: auto;
+    }
+    .masonry.sm\:cols-5 {
+      column-count: 5;
+      column-width: auto;
+    }
+    .masonry.sm\:cols-6 {
+      column-count: 6;
+      column-width: auto;
+    }
+    .masonry.sm\:cols-7 {
+      column-count: 7;
+      column-width: auto;
+    }
+    .masonry.sm\:cols-8 {
+      column-count: 8;
+      column-width: auto;
+    }
+    .masonry.sm\:cols-9 {
+      column-count: 9;
+      column-width: auto;
+    }
+    .masonry.sm\:cols-10 {
+      column-count: 10;
+      column-width: auto;
+    }
+    .masonry.sm\:cols-11 {
+      column-count: 11;
+      column-width: auto;
+    }
+    .masonry.sm\:cols-12 {
+      column-count: 12;
+      column-width: auto;
     }
     .sm\:wrap {
       flex-wrap: wrap;
@@ -1508,6 +1745,114 @@
     .md\:subgrid-y {
       grid-template-rows: subgrid;
     }
+    .masonry.md\:gap-0 {
+      --clay-masonry-gap-x: 0;
+      --clay-masonry-gap-y: 0;
+    }
+    .masonry.md\:gap-xs {
+      --clay-masonry-gap-x: var(--clay-gap-xs);
+      --clay-masonry-gap-y: var(--clay-gap-xs);
+    }
+    .masonry.md\:gap-sm {
+      --clay-masonry-gap-x: var(--clay-gap-sm);
+      --clay-masonry-gap-y: var(--clay-gap-sm);
+    }
+    .masonry.md\:gap-md {
+      --clay-masonry-gap-x: var(--clay-gap-md);
+      --clay-masonry-gap-y: var(--clay-gap-md);
+    }
+    .masonry.md\:gap-lg {
+      --clay-masonry-gap-x: var(--clay-gap-lg);
+      --clay-masonry-gap-y: var(--clay-gap-lg);
+    }
+    .masonry.md\:gap-xl {
+      --clay-masonry-gap-x: var(--clay-gap-xl);
+      --clay-masonry-gap-y: var(--clay-gap-xl);
+    }
+    .masonry.md\:gap-x-0 {
+      --clay-masonry-gap-x: 0;
+    }
+    .masonry.md\:gap-y-0 {
+      --clay-masonry-gap-y: 0;
+    }
+    .masonry.md\:gap-x-xs {
+      --clay-masonry-gap-x: var(--clay-gap-xs);
+    }
+    .masonry.md\:gap-y-xs {
+      --clay-masonry-gap-y: var(--clay-gap-xs);
+    }
+    .masonry.md\:gap-x-sm {
+      --clay-masonry-gap-x: var(--clay-gap-sm);
+    }
+    .masonry.md\:gap-y-sm {
+      --clay-masonry-gap-y: var(--clay-gap-sm);
+    }
+    .masonry.md\:gap-x-md {
+      --clay-masonry-gap-x: var(--clay-gap-md);
+    }
+    .masonry.md\:gap-y-md {
+      --clay-masonry-gap-y: var(--clay-gap-md);
+    }
+    .masonry.md\:gap-x-lg {
+      --clay-masonry-gap-x: var(--clay-gap-lg);
+    }
+    .masonry.md\:gap-y-lg {
+      --clay-masonry-gap-y: var(--clay-gap-lg);
+    }
+    .masonry.md\:gap-x-xl {
+      --clay-masonry-gap-x: var(--clay-gap-xl);
+    }
+    .masonry.md\:gap-y-xl {
+      --clay-masonry-gap-y: var(--clay-gap-xl);
+    }
+    .masonry.md\:cols-1 {
+      column-count: 1;
+      column-width: auto;
+    }
+    .masonry.md\:cols-2 {
+      column-count: 2;
+      column-width: auto;
+    }
+    .masonry.md\:cols-3 {
+      column-count: 3;
+      column-width: auto;
+    }
+    .masonry.md\:cols-4 {
+      column-count: 4;
+      column-width: auto;
+    }
+    .masonry.md\:cols-5 {
+      column-count: 5;
+      column-width: auto;
+    }
+    .masonry.md\:cols-6 {
+      column-count: 6;
+      column-width: auto;
+    }
+    .masonry.md\:cols-7 {
+      column-count: 7;
+      column-width: auto;
+    }
+    .masonry.md\:cols-8 {
+      column-count: 8;
+      column-width: auto;
+    }
+    .masonry.md\:cols-9 {
+      column-count: 9;
+      column-width: auto;
+    }
+    .masonry.md\:cols-10 {
+      column-count: 10;
+      column-width: auto;
+    }
+    .masonry.md\:cols-11 {
+      column-count: 11;
+      column-width: auto;
+    }
+    .masonry.md\:cols-12 {
+      column-count: 12;
+      column-width: auto;
+    }
     .md\:wrap {
       flex-wrap: wrap;
     }
@@ -1989,6 +2334,114 @@
     }
     .lg\:subgrid-y {
       grid-template-rows: subgrid;
+    }
+    .masonry.lg\:gap-0 {
+      --clay-masonry-gap-x: 0;
+      --clay-masonry-gap-y: 0;
+    }
+    .masonry.lg\:gap-xs {
+      --clay-masonry-gap-x: var(--clay-gap-xs);
+      --clay-masonry-gap-y: var(--clay-gap-xs);
+    }
+    .masonry.lg\:gap-sm {
+      --clay-masonry-gap-x: var(--clay-gap-sm);
+      --clay-masonry-gap-y: var(--clay-gap-sm);
+    }
+    .masonry.lg\:gap-md {
+      --clay-masonry-gap-x: var(--clay-gap-md);
+      --clay-masonry-gap-y: var(--clay-gap-md);
+    }
+    .masonry.lg\:gap-lg {
+      --clay-masonry-gap-x: var(--clay-gap-lg);
+      --clay-masonry-gap-y: var(--clay-gap-lg);
+    }
+    .masonry.lg\:gap-xl {
+      --clay-masonry-gap-x: var(--clay-gap-xl);
+      --clay-masonry-gap-y: var(--clay-gap-xl);
+    }
+    .masonry.lg\:gap-x-0 {
+      --clay-masonry-gap-x: 0;
+    }
+    .masonry.lg\:gap-y-0 {
+      --clay-masonry-gap-y: 0;
+    }
+    .masonry.lg\:gap-x-xs {
+      --clay-masonry-gap-x: var(--clay-gap-xs);
+    }
+    .masonry.lg\:gap-y-xs {
+      --clay-masonry-gap-y: var(--clay-gap-xs);
+    }
+    .masonry.lg\:gap-x-sm {
+      --clay-masonry-gap-x: var(--clay-gap-sm);
+    }
+    .masonry.lg\:gap-y-sm {
+      --clay-masonry-gap-y: var(--clay-gap-sm);
+    }
+    .masonry.lg\:gap-x-md {
+      --clay-masonry-gap-x: var(--clay-gap-md);
+    }
+    .masonry.lg\:gap-y-md {
+      --clay-masonry-gap-y: var(--clay-gap-md);
+    }
+    .masonry.lg\:gap-x-lg {
+      --clay-masonry-gap-x: var(--clay-gap-lg);
+    }
+    .masonry.lg\:gap-y-lg {
+      --clay-masonry-gap-y: var(--clay-gap-lg);
+    }
+    .masonry.lg\:gap-x-xl {
+      --clay-masonry-gap-x: var(--clay-gap-xl);
+    }
+    .masonry.lg\:gap-y-xl {
+      --clay-masonry-gap-y: var(--clay-gap-xl);
+    }
+    .masonry.lg\:cols-1 {
+      column-count: 1;
+      column-width: auto;
+    }
+    .masonry.lg\:cols-2 {
+      column-count: 2;
+      column-width: auto;
+    }
+    .masonry.lg\:cols-3 {
+      column-count: 3;
+      column-width: auto;
+    }
+    .masonry.lg\:cols-4 {
+      column-count: 4;
+      column-width: auto;
+    }
+    .masonry.lg\:cols-5 {
+      column-count: 5;
+      column-width: auto;
+    }
+    .masonry.lg\:cols-6 {
+      column-count: 6;
+      column-width: auto;
+    }
+    .masonry.lg\:cols-7 {
+      column-count: 7;
+      column-width: auto;
+    }
+    .masonry.lg\:cols-8 {
+      column-count: 8;
+      column-width: auto;
+    }
+    .masonry.lg\:cols-9 {
+      column-count: 9;
+      column-width: auto;
+    }
+    .masonry.lg\:cols-10 {
+      column-count: 10;
+      column-width: auto;
+    }
+    .masonry.lg\:cols-11 {
+      column-count: 11;
+      column-width: auto;
+    }
+    .masonry.lg\:cols-12 {
+      column-count: 12;
+      column-width: auto;
     }
     .lg\:wrap {
       flex-wrap: wrap;
@@ -2472,6 +2925,114 @@
     .xl\:subgrid-y {
       grid-template-rows: subgrid;
     }
+    .masonry.xl\:gap-0 {
+      --clay-masonry-gap-x: 0;
+      --clay-masonry-gap-y: 0;
+    }
+    .masonry.xl\:gap-xs {
+      --clay-masonry-gap-x: var(--clay-gap-xs);
+      --clay-masonry-gap-y: var(--clay-gap-xs);
+    }
+    .masonry.xl\:gap-sm {
+      --clay-masonry-gap-x: var(--clay-gap-sm);
+      --clay-masonry-gap-y: var(--clay-gap-sm);
+    }
+    .masonry.xl\:gap-md {
+      --clay-masonry-gap-x: var(--clay-gap-md);
+      --clay-masonry-gap-y: var(--clay-gap-md);
+    }
+    .masonry.xl\:gap-lg {
+      --clay-masonry-gap-x: var(--clay-gap-lg);
+      --clay-masonry-gap-y: var(--clay-gap-lg);
+    }
+    .masonry.xl\:gap-xl {
+      --clay-masonry-gap-x: var(--clay-gap-xl);
+      --clay-masonry-gap-y: var(--clay-gap-xl);
+    }
+    .masonry.xl\:gap-x-0 {
+      --clay-masonry-gap-x: 0;
+    }
+    .masonry.xl\:gap-y-0 {
+      --clay-masonry-gap-y: 0;
+    }
+    .masonry.xl\:gap-x-xs {
+      --clay-masonry-gap-x: var(--clay-gap-xs);
+    }
+    .masonry.xl\:gap-y-xs {
+      --clay-masonry-gap-y: var(--clay-gap-xs);
+    }
+    .masonry.xl\:gap-x-sm {
+      --clay-masonry-gap-x: var(--clay-gap-sm);
+    }
+    .masonry.xl\:gap-y-sm {
+      --clay-masonry-gap-y: var(--clay-gap-sm);
+    }
+    .masonry.xl\:gap-x-md {
+      --clay-masonry-gap-x: var(--clay-gap-md);
+    }
+    .masonry.xl\:gap-y-md {
+      --clay-masonry-gap-y: var(--clay-gap-md);
+    }
+    .masonry.xl\:gap-x-lg {
+      --clay-masonry-gap-x: var(--clay-gap-lg);
+    }
+    .masonry.xl\:gap-y-lg {
+      --clay-masonry-gap-y: var(--clay-gap-lg);
+    }
+    .masonry.xl\:gap-x-xl {
+      --clay-masonry-gap-x: var(--clay-gap-xl);
+    }
+    .masonry.xl\:gap-y-xl {
+      --clay-masonry-gap-y: var(--clay-gap-xl);
+    }
+    .masonry.xl\:cols-1 {
+      column-count: 1;
+      column-width: auto;
+    }
+    .masonry.xl\:cols-2 {
+      column-count: 2;
+      column-width: auto;
+    }
+    .masonry.xl\:cols-3 {
+      column-count: 3;
+      column-width: auto;
+    }
+    .masonry.xl\:cols-4 {
+      column-count: 4;
+      column-width: auto;
+    }
+    .masonry.xl\:cols-5 {
+      column-count: 5;
+      column-width: auto;
+    }
+    .masonry.xl\:cols-6 {
+      column-count: 6;
+      column-width: auto;
+    }
+    .masonry.xl\:cols-7 {
+      column-count: 7;
+      column-width: auto;
+    }
+    .masonry.xl\:cols-8 {
+      column-count: 8;
+      column-width: auto;
+    }
+    .masonry.xl\:cols-9 {
+      column-count: 9;
+      column-width: auto;
+    }
+    .masonry.xl\:cols-10 {
+      column-count: 10;
+      column-width: auto;
+    }
+    .masonry.xl\:cols-11 {
+      column-count: 11;
+      column-width: auto;
+    }
+    .masonry.xl\:cols-12 {
+      column-count: 12;
+      column-width: auto;
+    }
     .xl\:wrap {
       flex-wrap: wrap;
     }
@@ -2953,6 +3514,114 @@
     }
     .cq-xs\:subgrid-y {
       grid-template-rows: subgrid;
+    }
+    .masonry.cq-xs\:gap-0 {
+      --clay-masonry-gap-x: 0;
+      --clay-masonry-gap-y: 0;
+    }
+    .masonry.cq-xs\:gap-xs {
+      --clay-masonry-gap-x: var(--clay-gap-xs);
+      --clay-masonry-gap-y: var(--clay-gap-xs);
+    }
+    .masonry.cq-xs\:gap-sm {
+      --clay-masonry-gap-x: var(--clay-gap-sm);
+      --clay-masonry-gap-y: var(--clay-gap-sm);
+    }
+    .masonry.cq-xs\:gap-md {
+      --clay-masonry-gap-x: var(--clay-gap-md);
+      --clay-masonry-gap-y: var(--clay-gap-md);
+    }
+    .masonry.cq-xs\:gap-lg {
+      --clay-masonry-gap-x: var(--clay-gap-lg);
+      --clay-masonry-gap-y: var(--clay-gap-lg);
+    }
+    .masonry.cq-xs\:gap-xl {
+      --clay-masonry-gap-x: var(--clay-gap-xl);
+      --clay-masonry-gap-y: var(--clay-gap-xl);
+    }
+    .masonry.cq-xs\:gap-x-0 {
+      --clay-masonry-gap-x: 0;
+    }
+    .masonry.cq-xs\:gap-y-0 {
+      --clay-masonry-gap-y: 0;
+    }
+    .masonry.cq-xs\:gap-x-xs {
+      --clay-masonry-gap-x: var(--clay-gap-xs);
+    }
+    .masonry.cq-xs\:gap-y-xs {
+      --clay-masonry-gap-y: var(--clay-gap-xs);
+    }
+    .masonry.cq-xs\:gap-x-sm {
+      --clay-masonry-gap-x: var(--clay-gap-sm);
+    }
+    .masonry.cq-xs\:gap-y-sm {
+      --clay-masonry-gap-y: var(--clay-gap-sm);
+    }
+    .masonry.cq-xs\:gap-x-md {
+      --clay-masonry-gap-x: var(--clay-gap-md);
+    }
+    .masonry.cq-xs\:gap-y-md {
+      --clay-masonry-gap-y: var(--clay-gap-md);
+    }
+    .masonry.cq-xs\:gap-x-lg {
+      --clay-masonry-gap-x: var(--clay-gap-lg);
+    }
+    .masonry.cq-xs\:gap-y-lg {
+      --clay-masonry-gap-y: var(--clay-gap-lg);
+    }
+    .masonry.cq-xs\:gap-x-xl {
+      --clay-masonry-gap-x: var(--clay-gap-xl);
+    }
+    .masonry.cq-xs\:gap-y-xl {
+      --clay-masonry-gap-y: var(--clay-gap-xl);
+    }
+    .masonry.cq-xs\:cols-1 {
+      column-count: 1;
+      column-width: auto;
+    }
+    .masonry.cq-xs\:cols-2 {
+      column-count: 2;
+      column-width: auto;
+    }
+    .masonry.cq-xs\:cols-3 {
+      column-count: 3;
+      column-width: auto;
+    }
+    .masonry.cq-xs\:cols-4 {
+      column-count: 4;
+      column-width: auto;
+    }
+    .masonry.cq-xs\:cols-5 {
+      column-count: 5;
+      column-width: auto;
+    }
+    .masonry.cq-xs\:cols-6 {
+      column-count: 6;
+      column-width: auto;
+    }
+    .masonry.cq-xs\:cols-7 {
+      column-count: 7;
+      column-width: auto;
+    }
+    .masonry.cq-xs\:cols-8 {
+      column-count: 8;
+      column-width: auto;
+    }
+    .masonry.cq-xs\:cols-9 {
+      column-count: 9;
+      column-width: auto;
+    }
+    .masonry.cq-xs\:cols-10 {
+      column-count: 10;
+      column-width: auto;
+    }
+    .masonry.cq-xs\:cols-11 {
+      column-count: 11;
+      column-width: auto;
+    }
+    .masonry.cq-xs\:cols-12 {
+      column-count: 12;
+      column-width: auto;
     }
     .cq-xs\:wrap {
       flex-wrap: wrap;
@@ -3436,6 +4105,114 @@
     .cq-sm\:subgrid-y {
       grid-template-rows: subgrid;
     }
+    .masonry.cq-sm\:gap-0 {
+      --clay-masonry-gap-x: 0;
+      --clay-masonry-gap-y: 0;
+    }
+    .masonry.cq-sm\:gap-xs {
+      --clay-masonry-gap-x: var(--clay-gap-xs);
+      --clay-masonry-gap-y: var(--clay-gap-xs);
+    }
+    .masonry.cq-sm\:gap-sm {
+      --clay-masonry-gap-x: var(--clay-gap-sm);
+      --clay-masonry-gap-y: var(--clay-gap-sm);
+    }
+    .masonry.cq-sm\:gap-md {
+      --clay-masonry-gap-x: var(--clay-gap-md);
+      --clay-masonry-gap-y: var(--clay-gap-md);
+    }
+    .masonry.cq-sm\:gap-lg {
+      --clay-masonry-gap-x: var(--clay-gap-lg);
+      --clay-masonry-gap-y: var(--clay-gap-lg);
+    }
+    .masonry.cq-sm\:gap-xl {
+      --clay-masonry-gap-x: var(--clay-gap-xl);
+      --clay-masonry-gap-y: var(--clay-gap-xl);
+    }
+    .masonry.cq-sm\:gap-x-0 {
+      --clay-masonry-gap-x: 0;
+    }
+    .masonry.cq-sm\:gap-y-0 {
+      --clay-masonry-gap-y: 0;
+    }
+    .masonry.cq-sm\:gap-x-xs {
+      --clay-masonry-gap-x: var(--clay-gap-xs);
+    }
+    .masonry.cq-sm\:gap-y-xs {
+      --clay-masonry-gap-y: var(--clay-gap-xs);
+    }
+    .masonry.cq-sm\:gap-x-sm {
+      --clay-masonry-gap-x: var(--clay-gap-sm);
+    }
+    .masonry.cq-sm\:gap-y-sm {
+      --clay-masonry-gap-y: var(--clay-gap-sm);
+    }
+    .masonry.cq-sm\:gap-x-md {
+      --clay-masonry-gap-x: var(--clay-gap-md);
+    }
+    .masonry.cq-sm\:gap-y-md {
+      --clay-masonry-gap-y: var(--clay-gap-md);
+    }
+    .masonry.cq-sm\:gap-x-lg {
+      --clay-masonry-gap-x: var(--clay-gap-lg);
+    }
+    .masonry.cq-sm\:gap-y-lg {
+      --clay-masonry-gap-y: var(--clay-gap-lg);
+    }
+    .masonry.cq-sm\:gap-x-xl {
+      --clay-masonry-gap-x: var(--clay-gap-xl);
+    }
+    .masonry.cq-sm\:gap-y-xl {
+      --clay-masonry-gap-y: var(--clay-gap-xl);
+    }
+    .masonry.cq-sm\:cols-1 {
+      column-count: 1;
+      column-width: auto;
+    }
+    .masonry.cq-sm\:cols-2 {
+      column-count: 2;
+      column-width: auto;
+    }
+    .masonry.cq-sm\:cols-3 {
+      column-count: 3;
+      column-width: auto;
+    }
+    .masonry.cq-sm\:cols-4 {
+      column-count: 4;
+      column-width: auto;
+    }
+    .masonry.cq-sm\:cols-5 {
+      column-count: 5;
+      column-width: auto;
+    }
+    .masonry.cq-sm\:cols-6 {
+      column-count: 6;
+      column-width: auto;
+    }
+    .masonry.cq-sm\:cols-7 {
+      column-count: 7;
+      column-width: auto;
+    }
+    .masonry.cq-sm\:cols-8 {
+      column-count: 8;
+      column-width: auto;
+    }
+    .masonry.cq-sm\:cols-9 {
+      column-count: 9;
+      column-width: auto;
+    }
+    .masonry.cq-sm\:cols-10 {
+      column-count: 10;
+      column-width: auto;
+    }
+    .masonry.cq-sm\:cols-11 {
+      column-count: 11;
+      column-width: auto;
+    }
+    .masonry.cq-sm\:cols-12 {
+      column-count: 12;
+      column-width: auto;
+    }
     .cq-sm\:wrap {
       flex-wrap: wrap;
     }
@@ -3918,6 +4695,114 @@
     .cq-md\:subgrid-y {
       grid-template-rows: subgrid;
     }
+    .masonry.cq-md\:gap-0 {
+      --clay-masonry-gap-x: 0;
+      --clay-masonry-gap-y: 0;
+    }
+    .masonry.cq-md\:gap-xs {
+      --clay-masonry-gap-x: var(--clay-gap-xs);
+      --clay-masonry-gap-y: var(--clay-gap-xs);
+    }
+    .masonry.cq-md\:gap-sm {
+      --clay-masonry-gap-x: var(--clay-gap-sm);
+      --clay-masonry-gap-y: var(--clay-gap-sm);
+    }
+    .masonry.cq-md\:gap-md {
+      --clay-masonry-gap-x: var(--clay-gap-md);
+      --clay-masonry-gap-y: var(--clay-gap-md);
+    }
+    .masonry.cq-md\:gap-lg {
+      --clay-masonry-gap-x: var(--clay-gap-lg);
+      --clay-masonry-gap-y: var(--clay-gap-lg);
+    }
+    .masonry.cq-md\:gap-xl {
+      --clay-masonry-gap-x: var(--clay-gap-xl);
+      --clay-masonry-gap-y: var(--clay-gap-xl);
+    }
+    .masonry.cq-md\:gap-x-0 {
+      --clay-masonry-gap-x: 0;
+    }
+    .masonry.cq-md\:gap-y-0 {
+      --clay-masonry-gap-y: 0;
+    }
+    .masonry.cq-md\:gap-x-xs {
+      --clay-masonry-gap-x: var(--clay-gap-xs);
+    }
+    .masonry.cq-md\:gap-y-xs {
+      --clay-masonry-gap-y: var(--clay-gap-xs);
+    }
+    .masonry.cq-md\:gap-x-sm {
+      --clay-masonry-gap-x: var(--clay-gap-sm);
+    }
+    .masonry.cq-md\:gap-y-sm {
+      --clay-masonry-gap-y: var(--clay-gap-sm);
+    }
+    .masonry.cq-md\:gap-x-md {
+      --clay-masonry-gap-x: var(--clay-gap-md);
+    }
+    .masonry.cq-md\:gap-y-md {
+      --clay-masonry-gap-y: var(--clay-gap-md);
+    }
+    .masonry.cq-md\:gap-x-lg {
+      --clay-masonry-gap-x: var(--clay-gap-lg);
+    }
+    .masonry.cq-md\:gap-y-lg {
+      --clay-masonry-gap-y: var(--clay-gap-lg);
+    }
+    .masonry.cq-md\:gap-x-xl {
+      --clay-masonry-gap-x: var(--clay-gap-xl);
+    }
+    .masonry.cq-md\:gap-y-xl {
+      --clay-masonry-gap-y: var(--clay-gap-xl);
+    }
+    .masonry.cq-md\:cols-1 {
+      column-count: 1;
+      column-width: auto;
+    }
+    .masonry.cq-md\:cols-2 {
+      column-count: 2;
+      column-width: auto;
+    }
+    .masonry.cq-md\:cols-3 {
+      column-count: 3;
+      column-width: auto;
+    }
+    .masonry.cq-md\:cols-4 {
+      column-count: 4;
+      column-width: auto;
+    }
+    .masonry.cq-md\:cols-5 {
+      column-count: 5;
+      column-width: auto;
+    }
+    .masonry.cq-md\:cols-6 {
+      column-count: 6;
+      column-width: auto;
+    }
+    .masonry.cq-md\:cols-7 {
+      column-count: 7;
+      column-width: auto;
+    }
+    .masonry.cq-md\:cols-8 {
+      column-count: 8;
+      column-width: auto;
+    }
+    .masonry.cq-md\:cols-9 {
+      column-count: 9;
+      column-width: auto;
+    }
+    .masonry.cq-md\:cols-10 {
+      column-count: 10;
+      column-width: auto;
+    }
+    .masonry.cq-md\:cols-11 {
+      column-count: 11;
+      column-width: auto;
+    }
+    .masonry.cq-md\:cols-12 {
+      column-count: 12;
+      column-width: auto;
+    }
     .cq-md\:wrap {
       flex-wrap: wrap;
     }
@@ -4399,6 +5284,114 @@
     }
     .cq-lg\:subgrid-y {
       grid-template-rows: subgrid;
+    }
+    .masonry.cq-lg\:gap-0 {
+      --clay-masonry-gap-x: 0;
+      --clay-masonry-gap-y: 0;
+    }
+    .masonry.cq-lg\:gap-xs {
+      --clay-masonry-gap-x: var(--clay-gap-xs);
+      --clay-masonry-gap-y: var(--clay-gap-xs);
+    }
+    .masonry.cq-lg\:gap-sm {
+      --clay-masonry-gap-x: var(--clay-gap-sm);
+      --clay-masonry-gap-y: var(--clay-gap-sm);
+    }
+    .masonry.cq-lg\:gap-md {
+      --clay-masonry-gap-x: var(--clay-gap-md);
+      --clay-masonry-gap-y: var(--clay-gap-md);
+    }
+    .masonry.cq-lg\:gap-lg {
+      --clay-masonry-gap-x: var(--clay-gap-lg);
+      --clay-masonry-gap-y: var(--clay-gap-lg);
+    }
+    .masonry.cq-lg\:gap-xl {
+      --clay-masonry-gap-x: var(--clay-gap-xl);
+      --clay-masonry-gap-y: var(--clay-gap-xl);
+    }
+    .masonry.cq-lg\:gap-x-0 {
+      --clay-masonry-gap-x: 0;
+    }
+    .masonry.cq-lg\:gap-y-0 {
+      --clay-masonry-gap-y: 0;
+    }
+    .masonry.cq-lg\:gap-x-xs {
+      --clay-masonry-gap-x: var(--clay-gap-xs);
+    }
+    .masonry.cq-lg\:gap-y-xs {
+      --clay-masonry-gap-y: var(--clay-gap-xs);
+    }
+    .masonry.cq-lg\:gap-x-sm {
+      --clay-masonry-gap-x: var(--clay-gap-sm);
+    }
+    .masonry.cq-lg\:gap-y-sm {
+      --clay-masonry-gap-y: var(--clay-gap-sm);
+    }
+    .masonry.cq-lg\:gap-x-md {
+      --clay-masonry-gap-x: var(--clay-gap-md);
+    }
+    .masonry.cq-lg\:gap-y-md {
+      --clay-masonry-gap-y: var(--clay-gap-md);
+    }
+    .masonry.cq-lg\:gap-x-lg {
+      --clay-masonry-gap-x: var(--clay-gap-lg);
+    }
+    .masonry.cq-lg\:gap-y-lg {
+      --clay-masonry-gap-y: var(--clay-gap-lg);
+    }
+    .masonry.cq-lg\:gap-x-xl {
+      --clay-masonry-gap-x: var(--clay-gap-xl);
+    }
+    .masonry.cq-lg\:gap-y-xl {
+      --clay-masonry-gap-y: var(--clay-gap-xl);
+    }
+    .masonry.cq-lg\:cols-1 {
+      column-count: 1;
+      column-width: auto;
+    }
+    .masonry.cq-lg\:cols-2 {
+      column-count: 2;
+      column-width: auto;
+    }
+    .masonry.cq-lg\:cols-3 {
+      column-count: 3;
+      column-width: auto;
+    }
+    .masonry.cq-lg\:cols-4 {
+      column-count: 4;
+      column-width: auto;
+    }
+    .masonry.cq-lg\:cols-5 {
+      column-count: 5;
+      column-width: auto;
+    }
+    .masonry.cq-lg\:cols-6 {
+      column-count: 6;
+      column-width: auto;
+    }
+    .masonry.cq-lg\:cols-7 {
+      column-count: 7;
+      column-width: auto;
+    }
+    .masonry.cq-lg\:cols-8 {
+      column-count: 8;
+      column-width: auto;
+    }
+    .masonry.cq-lg\:cols-9 {
+      column-count: 9;
+      column-width: auto;
+    }
+    .masonry.cq-lg\:cols-10 {
+      column-count: 10;
+      column-width: auto;
+    }
+    .masonry.cq-lg\:cols-11 {
+      column-count: 11;
+      column-width: auto;
+    }
+    .masonry.cq-lg\:cols-12 {
+      column-count: 12;
+      column-width: auto;
     }
     .cq-lg\:wrap {
       flex-wrap: wrap;

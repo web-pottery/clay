@@ -7,7 +7,11 @@
   <link rel="stylesheet" href="../clay.css">
   <style>
     /* Demo styling only — not part of Clay */
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+    /* In the reset layer, per Clay's cascade contract — an unlayered `* { margin: 0 }`
+       would outrank Clay's layered rules and kill `.masonry` child spacing. */
+    @layer reset {
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+    }
     body { font-family: system-ui, sans-serif; color: #1a1a2e; background: #f8f9fa; padding: 2rem; }
     h1 { font-size: 1.75rem; margin-bottom: 0.25rem; }
     h2 { font-size: 1.25rem; margin-top: 2.5rem; margin-bottom: 0.75rem; border-bottom: 2px solid #e0e0e0; padding-bottom: 0.25rem; }
@@ -66,6 +70,26 @@
       color: #4a6fa5;
       border-top: 1px solid #d4dde6;
       padding-top: 0.5rem;
+    .demo-masonry-item {
+      background: #4a6fa5;
+      color: white;
+      padding: 0.75rem;
+      border-radius: 4px;
+      font-size: 0.85rem;
+    }
+    .demo-masonry-item:nth-child(even) {
+      background: #6b8cae;
+    }
+    .demo-masonry-card {
+      background: white;
+      border: 1px solid #d5d9e0;
+      border-radius: 4px;
+      padding: 0.75rem;
+      font-size: 0.85rem;
+    }
+    .demo-masonry-card p {
+      color: #666;
+      margin-top: 0.25rem;
     }
     .tall-box {
       background: #4a6fa5;
@@ -609,6 +633,63 @@
         <p>Rows still shared with the sibling, so the footers stay aligned.</p>
         <footer>Footer</footer>
       </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<h2>Masonry (Multicol)</h2>
+<!-- ============================================ -->
+
+<section>
+  <h3>Intrinsic columns <code>.masonry .gap-md</code></h3>
+  <p class="note">Variable-height items packed into columns. Column count comes from <code>--clay-min-col-size</code> (default 16rem) — no breakpoints needed. Items fill column 1 top-to-bottom first, so order is column-major.</p>
+  <div class="demo">
+    <div class="masonry gap-md">
+      <div class="demo-masonry-item" style="height: 90px;">1</div>
+      <div class="demo-masonry-item" style="height: 150px;">2</div>
+      <div class="demo-masonry-item" style="height: 60px;">3</div>
+      <div class="demo-masonry-item" style="height: 120px;">4</div>
+      <div class="demo-masonry-item" style="height: 80px;">5</div>
+      <div class="demo-masonry-item" style="height: 170px;">6</div>
+      <div class="demo-masonry-item" style="height: 100px;">7</div>
+    </div>
+  </div>
+
+  <h3>Pinned count <code>.masonry .cols-1 .md:cols-3 .gap-sm</code></h3>
+  <p class="note">Same <code>.cols-*</code> names as the grid. Responsive prefixes work — one column on mobile, three at 768px.</p>
+  <div class="demo">
+    <div class="masonry cols-1 md:cols-3 gap-sm">
+      <div class="demo-masonry-item" style="height: 70px;">1</div>
+      <div class="demo-masonry-item" style="height: 130px;">2</div>
+      <div class="demo-masonry-item" style="height: 90px;">3</div>
+      <div class="demo-masonry-item" style="height: 110px;">4</div>
+      <div class="demo-masonry-item" style="height: 60px;">5</div>
+      <div class="demo-masonry-item" style="height: 140px;">6</div>
+    </div>
+  </div>
+
+  <h3>Per-axis gap <code>.masonry .gap-x-lg .gap-y-xs</code></h3>
+  <p class="note">Multicol has no <code>row-gap</code>, so Clay remaps the whole gap family onto <code>--clay-masonry-gap-x</code> / <code>--clay-masonry-gap-y</code> — the y token drives a <code>margin-block-end</code> on each child.</p>
+  <div class="demo">
+    <div class="masonry gap-x-lg gap-y-xs">
+      <div class="demo-masonry-item" style="height: 80px;">1</div>
+      <div class="demo-masonry-item" style="height: 120px;">2</div>
+      <div class="demo-masonry-item" style="height: 60px;">3</div>
+      <div class="demo-masonry-item" style="height: 100px;">4</div>
+      <div class="demo-masonry-item" style="height: 140px;">5</div>
+      <div class="demo-masonry-item" style="height: 70px;">6</div>
+    </div>
+  </div>
+
+  <h3>Cards stay intact</h3>
+  <p class="note"><code>break-inside: avoid</code> keeps a card from splitting across the column break. Text content flows fine.</p>
+  <div class="demo">
+    <div class="masonry gap-md">
+      <div class="demo-masonry-card"><strong>Short</strong><p>One line.</p></div>
+      <div class="demo-masonry-card"><strong>Longer</strong><p>Several lines of copy so the card grows taller than its neighbours and the columns end up uneven, which is the whole point of masonry.</p></div>
+      <div class="demo-masonry-card"><strong>Medium</strong><p>Two lines of copy here, roughly.</p></div>
+      <div class="demo-masonry-card"><strong>Tall</strong><p>More copy again, enough to push this card well past the others so the packing is visible without measuring anything.</p></div>
     </div>
   </div>
 </section>
