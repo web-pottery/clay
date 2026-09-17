@@ -24,14 +24,42 @@
     @include utility("cols-#{$i}", (grid-template-columns: repeat(#{$i}, minmax(0, 1fr))), $prefix);
   }
 
+  // Row tracks mirror the column ones. `1fr` rows only divide evenly when the grid
+  // has a definite height (`h-full` / `h-screen` / a spanning parent) — otherwise
+  // they all take the height of the tallest content. Subgrid card layouts want
+  // implicit auto rows, so they use `span-y-*` without `rows-*`.
+  @for $i from 1 through $grid-rows {
+    @include utility("rows-#{$i}", (grid-template-rows: repeat(#{$i}, minmax(0, 1fr))), $prefix);
+  }
+
   // Child-side placement. Deliberately not `col-*` — `.col` is the flex column
   // primitive, and `.col.col-span-4` reads as one system when it's two.
+  // Axis suffixes match the `-x` / `-y` alignment pair.
+  //
+  // `*-end` rather than the `grid-column` / `grid-row` shorthand: the shorthand also
+  // resets the start line, so `from-x-9 md:span-x-4` would drop back to auto-placement
+  // at `md` (the media block is emitted after the base `from-*` rule and wins). Setting
+  // only the end line lets `from-*` and `span-*` compose across breakpoints.
   @for $i from 1 through $grid-columns {
-    @include utility("span-#{$i}", (grid-column: span #{$i} / span #{$i}), $prefix);
+    @include utility("span-x-#{$i}", (grid-column-end: span #{$i}), $prefix);
+  }
+
+  @for $i from 1 through $grid-rows {
+    @include utility("span-y-#{$i}", (grid-row-end: span #{$i}), $prefix);
   }
 
   // `from-*` over `start-*` to keep clear of the `.start-x` / `.start-y` alignment pair.
   @for $i from 1 through ($grid-columns + 1) {
-    @include utility("from-#{$i}", (grid-column-start: #{$i}), $prefix);
+    @include utility("from-x-#{$i}", (grid-column-start: #{$i}), $prefix);
   }
+
+  @for $i from 1 through ($grid-rows + 1) {
+    @include utility("from-y-#{$i}", (grid-row-start: #{$i}), $prefix);
+  }
+
+  // Adopt the parent grid's tracks instead of defining new ones, so content inside
+  // siblings lines up. Only the tracks the element *spans* are inherited — pair with
+  // `span-y-*` / `span-x-*`. Gaps come from the parent unless overridden with `gap-*`.
+  @include utility("subgrid-x", (grid-template-columns: subgrid), $prefix);
+  @include utility("subgrid-y", (grid-template-rows: subgrid), $prefix);
 }

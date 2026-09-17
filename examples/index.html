@@ -52,6 +52,24 @@
     .demo-grid-item:nth-child(even) {
       background: #6b8cae;
     }
+    .demo-card {
+      background: #f0f4f8;
+      border: 1px solid #d4dde6;
+      border-radius: 4px;
+      padding: 1rem;
+      font-size: 0.85rem;
+    }
+    .demo-card h4 {
+      margin: 0;
+      font-size: 0.95rem;
+    }
+    .demo-card p {
+      margin: 0;
+    }
+    .demo-card footer {
+      color: #4a6fa5;
+      border-top: 1px solid #d4dde6;
+      padding-top: 0.5rem;
     .demo-masonry-item {
       background: #4a6fa5;
       color: white;
@@ -469,23 +487,46 @@
   </div>
 
   <h3>Column spanning <code>.grid .cols-12 .gap-sm</code></h3>
-  <p class="note">Using <code>.span-*</code> for variable widths</p>
+  <p class="note">Using <code>.span-x-*</code> for variable widths</p>
   <div class="demo">
     <div class="grid cols-12 gap-sm">
-      <div class="demo-grid-item span-8">span 8</div>
-      <div class="demo-grid-item span-4">span 4</div>
-      <div class="demo-grid-item span-3">span 3</div>
-      <div class="demo-grid-item span-6">span 6</div>
-      <div class="demo-grid-item span-3">span 3</div>
-      <div class="demo-grid-item span-12">span 12 (full width)</div>
+      <div class="demo-grid-item span-x-8">span 8</div>
+      <div class="demo-grid-item span-x-4">span 4</div>
+      <div class="demo-grid-item span-x-3">span 3</div>
+      <div class="demo-grid-item span-x-6">span 6</div>
+      <div class="demo-grid-item span-x-3">span 3</div>
+      <div class="demo-grid-item span-x-12">span 12 (full width)</div>
     </div>
   </div>
 
-  <h3>Column start <code>.from-*</code></h3>
+  <h3>Column start <code>.from-x-*</code></h3>
   <div class="demo">
     <div class="grid cols-12 gap-sm">
-      <div class="demo-grid-item span-4">1-4</div>
-      <div class="demo-grid-item from-9 span-4">9-12</div>
+      <div class="demo-grid-item span-x-4">1-4</div>
+      <div class="demo-grid-item from-x-9 span-x-4">9-12</div>
+    </div>
+  </div>
+
+  <h3>Row tracks <code>.grid .cols-3 .rows-2 .h-full</code></h3>
+  <p class="note">Row tracks are <code>1fr</code>, so they only divide evenly when the grid has a definite height — here from the wrapper. Without one, every row takes the height of the tallest content.</p>
+  <div class="demo" style="height: 220px;">
+    <div class="grid cols-3 rows-2 gap-sm h-full">
+      <div class="demo-grid-item">1</div>
+      <div class="demo-grid-item">2</div>
+      <div class="demo-grid-item">3</div>
+      <div class="demo-grid-item">4</div>
+      <div class="demo-grid-item">5</div>
+      <div class="demo-grid-item">6</div>
+    </div>
+  </div>
+
+  <h3>Explicit placement on both axes <code>.span-y-*</code> · <code>.from-y-*</code></h3>
+  <div class="demo" style="height: 220px;">
+    <div class="grid cols-3 rows-2 gap-sm h-full">
+      <div class="demo-grid-item span-y-2">span-y-2</div>
+      <div class="demo-grid-item span-x-2">span-x-2</div>
+      <div class="demo-grid-item from-x-2 from-y-2">from-x-2 from-y-2</div>
+      <div class="demo-grid-item">auto</div>
     </div>
   </div>
 </section>
@@ -525,6 +566,73 @@
       <div class="demo-grid-item">4</div>
       <div class="demo-grid-item">5</div>
       <div class="demo-grid-item">6</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<h2>Subgrid</h2>
+<!-- ============================================ -->
+
+<section>
+  <h3>Aligned cards <code>.span-y-3 .subgrid-y</code></h3>
+  <p class="note">Each card spans 3 rows of the parent and adopts those rows, so titles, bodies and footers line up across the row no matter how long the body text is. Only spanned tracks are inherited — <code>.subgrid-y</code> needs a <code>.span-y-*</code>.</p>
+  <div class="demo">
+    <div class="grid auto-fit gap-md">
+      <article class="demo-card grid span-y-3 subgrid-y">
+        <h4>Short</h4>
+        <p>One line.</p>
+        <footer>Footer</footer>
+      </article>
+      <article class="demo-card grid span-y-3 subgrid-y">
+        <h4>Longer card title that wraps</h4>
+        <p>A body with noticeably more text in it, enough to push the footer down if the rows were not shared between the cards.</p>
+        <footer>Footer</footer>
+      </article>
+      <article class="demo-card grid span-y-3 subgrid-y">
+        <h4>Medium</h4>
+        <p>Two lines of body copy, roughly speaking.</p>
+        <footer>Footer</footer>
+      </article>
+    </div>
+  </div>
+
+  <h3>Without subgrid — for comparison</h3>
+  <p class="note">Same markup, no <code>.span-y-*</code> / <code>.subgrid-y</code>: each card lays out its own rows and the footers drift apart.</p>
+  <div class="demo">
+    <div class="grid auto-fit gap-md">
+      <article class="demo-card col">
+        <h4>Short</h4>
+        <p>One line.</p>
+        <footer>Footer</footer>
+      </article>
+      <article class="demo-card col">
+        <h4>Longer card title that wraps</h4>
+        <p>A body with noticeably more text in it, enough to push the footer down if the rows were not shared between the cards.</p>
+        <footer>Footer</footer>
+      </article>
+      <article class="demo-card col">
+        <h4>Medium</h4>
+        <p>Two lines of body copy, roughly speaking.</p>
+        <footer>Footer</footer>
+      </article>
+    </div>
+  </div>
+
+  <h3>Inner gap override <code>.gap-lg</code></h3>
+  <p class="note">Gaps come from the parent by default. A <code>gap-*</code> on the card overrides its own row rhythm — note the parent's <code>gap-md</code> still sets the column gap between cards. Apply the override to every sibling: give one card a different gap and its content sits differently inside the shared tracks, losing the alignment.</p>
+  <div class="demo">
+    <div class="grid auto-fit gap-md">
+      <article class="demo-card grid span-y-3 subgrid-y gap-lg">
+        <h4>Roomy</h4>
+        <p>Own row gap.</p>
+        <footer>Footer</footer>
+      </article>
+      <article class="demo-card grid span-y-3 subgrid-y gap-lg">
+        <h4>Roomy too</h4>
+        <p>Rows still shared with the sibling, so the footers stay aligned.</p>
+        <footer>Footer</footer>
+      </article>
     </div>
   </div>
 </section>
@@ -833,19 +941,19 @@
   <p class="note">Identical markup — the card switches from stacked to side-by-side based on <em>its own</em> width, so the narrow column stays stacked no matter how wide the window is.</p>
   <div class="demo">
     <div class="grid cols-12 gap-md">
-      <div class="cq span-4">
+      <div class="cq span-x-4">
         <div class="cq-card grid gap-sm cq-sm:cols-3">
           <div class="demo-grid-item center">Media</div>
-          <div class="col center-y gap-xs cq-sm:span-2">
+          <div class="col center-y gap-xs cq-sm:span-x-2">
             <strong>Narrow container</strong>
             <span style="color: #777; font-size: 0.85rem;">Stays stacked.</span>
           </div>
         </div>
       </div>
-      <div class="cq span-8">
+      <div class="cq span-x-8">
         <div class="cq-card grid gap-sm cq-sm:cols-3">
           <div class="demo-grid-item center">Media</div>
-          <div class="col center-y gap-xs cq-sm:span-2">
+          <div class="col center-y gap-xs cq-sm:span-x-2">
             <strong>Wide container</strong>
             <span style="color: #777; font-size: 0.85rem;">Side-by-side past 480px of container width.</span>
           </div>
@@ -949,8 +1057,8 @@
   <p class="note"><code>.col .md:cols-12 .gap-md</code> — stacked on mobile, sidebar + content on md+</p>
   <div class="demo">
     <div class="grid cols-1 md:cols-12 gap-md">
-      <div class="demo-grid-item md:span-3">Sidebar</div>
-      <div class="demo-grid-item md:span-9">Main Content</div>
+      <div class="demo-grid-item md:span-x-3">Sidebar</div>
+      <div class="demo-grid-item md:span-x-9">Main Content</div>
     </div>
   </div>
 </section>
@@ -1020,8 +1128,8 @@
         </nav>
       </header>
       <div class="grid cols-1 md:cols-12 gap-md grow">
-        <aside class="md:span-3" style="background: #e8ecf1; padding: 1rem; border-radius: 4px;">Sidebar</aside>
-        <main class="md:span-9 grow" style="background: #f0f4f8; padding: 1rem; border-radius: 4px;">Main content area</main>
+        <aside class="md:span-x-3" style="background: #e8ecf1; padding: 1rem; border-radius: 4px;">Sidebar</aside>
+        <main class="md:span-x-9 grow" style="background: #f0f4f8; padding: 1rem; border-radius: 4px;">Main content area</main>
       </div>
       <footer style="background: #2a3d5c; color: white; padding: 0.75rem 1rem; border-radius: 4px; text-align: center;">
         Footer
