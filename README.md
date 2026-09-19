@@ -2,6 +2,27 @@
 
 A minimal CSS layout utility framework. Flexbox rows/columns, 12-column grid, responsive prefixes. Nothing else.
 
+## Install
+
+```bash
+pnpm add @pottery/clay
+```
+
+Use the compiled stylesheet:
+
+```css
+@import "@pottery/clay";      /* clay.css */
+@import "@pottery/clay/min";  /* clay.min.css */
+```
+
+Or compile from source to configure it — see [Configuration](#configuration):
+
+```scss
+@use "pkg:@pottery/clay/scss";
+```
+
+The `pkg:` scheme is Dart Sass's [package importer](https://sass-lang.com/documentation/at-rules/use/#pkg). Enable it with `sass --pkg-importer=node`, or `new NodePackageImporter()` via the JS API. Bundlers that resolve bare Sass specifiers themselves can use `@use "@pottery/clay/scss"` directly.
+
 ## Philosophy
 
 Clay handles **layout** — the spatial relationship between elements. Not how elements look internally.
@@ -9,6 +30,8 @@ Clay handles **layout** — the spatial relationship between elements. Not how e
 **Parent-owned spacing via `gap` only.** No margin utilities, no padding utilities. Spacing between children is controlled by the parent through `gap`. This eliminates margin collapsing, removes directional ambiguity, and means spacing decisions live in one place — the container — not scattered across children.
 
 **Why no margin?** Margin creates invisible coupling between siblings. It collapses unpredictably, depends on context, and forces children to know about their surroundings. Gap doesn't have these problems.
+
+The one exception is `.self-*-x` / `.self-*-y` on a container's main axis, where CSS offers no `*-self` property and auto margins are the only per-child control. That's placement, not spacing — no margin utility takes a scale value.
 
 **Why no padding?** Padding is internal to an element — it's styling, not layout. A card's internal padding is the card's concern, not the layout system's. Use your own CSS for padding.
 
@@ -58,7 +81,7 @@ Local overrides work too — set `--clay-gap-md` on a wrapper to retune `gap-md`
 **Compile-time — Sass `!default`.** Override breakpoints, the gap scale, grid column and row counts, etc. when consuming Clay's Sass directly. Required for breakpoints since browsers don't accept CSS variables in `@media` / `@container` queries.
 
 ```scss
-@use "clay/scss/variables" with (
+@use "pkg:@pottery/clay/scss/variables" with (
   $breakpoints: ("sm": 600px, "md": 900px, "lg": 1200px),
   $cq-breakpoints: ("sm": 360px, "md": 560px),
   $gap-scale: ("sm": 0.5rem, "md": 1rem, "lg": 2rem),
@@ -67,8 +90,10 @@ Local overrides work too — set `--clay-gap-md` on a wrapper to retune `gap-md`
   $grid-rows: 8,
   $min-col-size: 20rem,
 );
-@use "clay/scss/clay";
+@use "pkg:@pottery/clay/scss";
 ```
+
+The `variables` load must come first — `with()` only applies on a module's first load, and `scss/clay` pulls in `variables` itself.
 
 ## Cascade Layers
 
@@ -258,13 +283,34 @@ Pattern: `<div class="row hide md:show">` → hidden mobile, row layout md+.
 
 `.aspect-square` (1/1) · `.aspect-video` (16/9) · `.aspect-photo` (4/3)
 
+### Shell (full-viewport frame)
+
+`.shell` — `min-block-size: 100svh` plus a row template picked by child count, so the content track fills the viewport and header/footer hug their content:
+
+| Children | Template |
+|---|---|
+| 1 | `1fr` — the only child fills |
+| 2 | `auto 1fr` — header, main |
+| 3 | `auto 1fr auto` — header, main, footer |
+| 4+ | `auto 1fr auto`, extras fall through to `grid-auto-rows: auto` |
+
+```html
+<body class="shell">
+  <header>…</header>
+  <main class="page page-md">…</main>
+  <footer>…</footer>
+</body>
+```
+
+**On `<body>`, `.shell` assumes `margin: 0`.** Clay ships no reset, and the UA's default 8px body margin added to `100svh` produces a permanent vertical scrollbar. Pair it with [wedge](https://github.com/web-pottery/wedge) in the `reset` layer (see [Cascade Layers](#cascade-layers)) or zero the margin yourself.
+
 ### Page (centered pane + bleed)
 
 `.page` — centered content pane with responsive gutters. Implemented as a 3-track grid (`gutter | content | gutter`); children flow in the center column by default.
 
 Max-width: set `--clay-max` (default `100%`) or apply a preset — `.page-xs` (640px) · `.page-sm` (768px) · `.page-md` (1024px) · `.page-lg` (1280px) · `.page-xl` (1536px).
 
-Gutters scale with viewport (1rem default → 2rem at sm → 4rem at lg) using the `$spacing` scale. Override per-page with `--clay-gutter`, or pin one with a utility — `.gutter-0` · `.gutter-xs` · `.gutter-sm` · `.gutter-md` · `.gutter-lg` · `.gutter-xl`. Utilities take responsive prefixes, so `.gutter-0 md:gutter-md` opts out of gutters on small screens without hand-written media queries.
+Gutters scale with viewport (1rem default → 2rem at sm → 4rem at lg) using the `$gap-scale` steps. Override per-page with `--clay-gutter`, or pin one with a utility — `.gutter-0` · `.gutter-xs` · `.gutter-sm` · `.gutter-md` · `.gutter-lg` · `.gutter-xl`. Utilities take responsive prefixes, so `.gutter-0 md:gutter-md` opts out of gutters on small screens without hand-written media queries.
 
 Bleed (direct `.page` children only):
 
@@ -295,22 +341,7 @@ pnpm run dev          # watch mode with embedded source map
 pnpm run lint         # stylelint against browserslist targets
 ```
 
-## Migration
-
-Grid placement classes gained axis suffixes when row-axis utilities and subgrid landed. No aliases are emitted — the old names match nothing, so stale markup collapses items into a single track without any build or lint error. Rename with:
-
-```bash
-perl -pi.bak -e 's/(?<![-\w])span-(?=\d)/span-x-/g; s/(?<![-\w])from-(?=\d)/from-x-/g' <your files>
-```
-
-The lookbehind keeps hyphenated tokens of your own (`data-from-2024`, `--gap-from-2`, `slide-from-3`) untouched, and `-i.bak` leaves a backup — review the diff before deleting it.
-
-| Old | New |
-|---|---|
-| `.span-1` … `.span-12` | `.span-x-1` … `.span-x-12` |
-| `.from-1` … `.from-13` | `.from-x-1` … `.from-x-13` |
-
-Responsive and container variants rename the same way (`md:span-4` → `md:span-x-4`).
+`clay.css` and `clay.min.css` are committed build output — SCSS is the source of truth. CI rebuilds and fails on any diff, so always run `pnpm run build` before committing.
 
 ## Browser Support
 
