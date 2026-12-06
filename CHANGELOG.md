@@ -4,9 +4,9 @@ All notable changes to Clay are documented here.
 
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.1.0] - 2026-12-06
 
-Everything below is pre-release work toward `0.1.0`, the first published version. Nothing has shipped to a registry yet, so the breaking renames are listed under Changed rather than warranting a major bump.
+The first published version. Everything below is the work leading up to it; since nothing had shipped to a registry before, the breaking renames are listed under Changed rather than warranting a major bump.
 
 ### Added
 

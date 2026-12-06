@@ -3,6 +3,17 @@ name: Release
 on:
   release:
     types: [published]
+  # Called by auto-release.yml; a Release it creates carries the default token,
+  # which never triggers `release: published`, so the chain is explicit instead.
+  workflow_call:
+    inputs:
+      tag:
+        description: "Tag to publish, with the v prefix"
+        required: true
+        type: string
+
+env:
+  TAG: ${{ inputs.tag || github.event.release.tag_name }}
 
 jobs:
   publish:
@@ -15,7 +26,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.release.tag_name }}
+          ref: ${{ inputs.tag || github.event.release.tag_name }}
 
       - uses: pnpm/action-setup@v4
 
@@ -31,13 +42,29 @@ jobs:
       - run: pnpm install --frozen-lockfile
 
       - name: Verify the tag matches package.json
+        id: version
         run: |
-          tag="${{ github.event.release.tag_name }}"
-          version="v$(node -p "require('./package.json').version")"
-          if [ "$tag" != "$version" ]; then
-            echo "::error::release tag $tag does not match package.json $version"
+          version="$(node -p "require('./package.json').version")"
+          if [ "$TAG" != "v$version" ]; then
+            echo "::error::release tag $TAG does not match package.json v$version"
             exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      # 0.1.0 was published by hand to bootstrap trusted publishing, and a re-run
+      # of this workflow should never fail on a version that is already out.
+      - name: Skip versions already on the registry
+        id: published
+        run: |
+          name="$(node -p "require('./package.json').name")"
+          version="${{ steps.version.outputs.version }}"
+          if npm view "$name@$version" version > /dev/null 2>&1; then
+            echo "::notice::$name@$version is already published — skipping"
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
           fi
 
       # prepack runs build + lint, so a stale or unlintable tarball never ships.
       - run: npm publish
+        if: steps.published.outputs.exists == 'false'
