@@ -1,0 +1,66 @@
+name: Auto release
+
+# Merging a release/v* PR tags the merge commit and cuts the GitHub Release,
+# then calls the publish workflow directly.
+
+on:
+  pull_request:
+    types: [closed]
+
+jobs:
+  tag:
+    if: github.event.pull_request.merged && startsWith(github.event.pull_request.head.ref, 'release/')
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write
+
+    outputs:
+      tag: v${{ steps.version.outputs.version }}
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.ref }}
+
+      - name: Read the version the PR prepared
+        id: version
+        run: |
+          version="$(node -p "require('./package.json').version")"
+          branch="${{ github.event.pull_request.head.ref }}"
+          if [ "$branch" != "release/v$version" ]; then
+            echo "::error::branch $branch does not match package.json v$version"
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      # Everything between this version's heading and the next one.
+      - name: Extract the changelog section
+        run: |
+          awk '/^## \[${{ steps.version.outputs.version }}\]/{flag=1; next} /^## \[/{flag=0} flag' \
+            CHANGELOG.md > release-notes.md
+
+      - name: Tag and cut the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="${{ steps.version.outputs.version }}"
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git tag "v$version"
+          git push origin "v$version"
+
+          gh release create "v$version" \
+            --title "v$version" \
+            --notes-file release-notes.md
+
+  publish:
+    needs: tag
+    uses: ./.github/workflows/release.yml
+    permissions:
+      contents: read
+      id-token: write
+    with:
+      tag: ${{ needs.tag.outputs.tag }}
