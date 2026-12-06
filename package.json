@@ -1,16 +1,60 @@
 {
-  "name": "clay",
+  "name": "@pottery/clay",
   "version": "0.1.0",
-  "private": true,
-  "packageManager": "pnpm@11.18.0",
+  "packageManager": "pnpm@12.26.0",
   "description": "Composable layout engine — minimal CSS utility framework",
+  "license": "MIT",
+  "homepage": "https://github.com/web-pottery/clay#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/web-pottery/clay.git"
+  },
+  "bugs": {
+    "url": "https://github.com/web-pottery/clay/issues"
+  },
+  "keywords": [
+    "css",
+    "layout",
+    "flexbox",
+    "grid",
+    "utility",
+    "scss",
+    "sass",
+    "container-queries",
+    "elm-ui"
+  ],
+  "type": "module",
+  "sideEffects": [
+    "*.css",
+    "*.scss"
+  ],
+  "style": "./clay.css",
+  "sass": "./scss/clay.scss",
+  "exports": {
+    ".": "./clay.css",
+    "./min": "./clay.min.css",
+    "./scss": "./scss/clay.scss",
+    "./scss/*": "./scss/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "clay.css",
+    "clay.min.css",
+    "scss"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "build": "pnpm run build:expanded && pnpm run build:min",
     "build:expanded": "sass scss/clay.scss clay.css --no-source-map --style=expanded",
     "build:min": "sass scss/clay.scss clay.min.css --no-source-map --style=compressed",
     "build:dev": "sass scss/clay.scss clay.css --embed-source-map --style=expanded",
     "dev": "sass --watch scss/clay.scss:clay.css --embed-source-map --style=expanded",
-    "lint": "stylelint clay.css"
+    "lint": "stylelint clay.css clay.min.css",
+    "changelog": "git-cliff --unreleased --prepend CHANGELOG.md",
+    "changelog:release": "git-cliff --tag",
+    "prepack": "pnpm run build && pnpm run lint"
   },
   "browserslist": [
     ">0.5%",
