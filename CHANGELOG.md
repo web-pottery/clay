@@ -28,6 +28,7 @@ Everything below is pre-release work toward `0.1.0`, the first published version
 - Smart default: `min-width: 0` / `min-height: 0` on direct children of every flex/grid primitive, applied through `:where()` so it costs no specificity
 - Minified output `clay.min.css`
 - Browser-support linting through `stylelint-no-unsupported-browser-features` against the `browserslist` targets
+- Automated releases — publishing a GitHub Release triggers `npm publish` through npm trusted publishing (OIDC), with the tag checked against `package.json` first
 
 ### Changed
 

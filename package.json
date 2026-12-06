@@ -1,7 +1,7 @@
 {
   "name": "@pottery/clay",
   "version": "0.1.0",
-  "packageManager": "pnpm@11.18.0",
+  "packageManager": "pnpm@12.26.0",
   "description": "Composable layout engine — minimal CSS utility framework",
   "license": "MIT",
   "homepage": "https://github.com/web-pottery/clay#readme",
