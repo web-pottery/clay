@@ -52,6 +52,8 @@
     "build:dev": "sass scss/clay.scss clay.css --embed-source-map --style=expanded",
     "dev": "sass --watch scss/clay.scss:clay.css --embed-source-map --style=expanded",
     "lint": "stylelint clay.css clay.min.css",
+    "changelog": "git-cliff --unreleased --prepend CHANGELOG.md",
+    "changelog:release": "git-cliff --tag",
     "prepack": "pnpm run build && pnpm run lint"
   },
   "browserslist": [
